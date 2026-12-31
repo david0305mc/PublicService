@@ -305,6 +305,18 @@ extension LibraryStudy on StudyController {
       ).every((i) => current['ids'][i] == paper.questions[i].id);
   Map<String, dynamic>? paperCheckpoint(StudyPaper paper) {
     final current = state['mobilePaperSessions'][paper.id];
+    final remote = state['mobileResume'][paper.id];
+    if (remote != null && remote['i'] < paper.questions.length) {
+      final candidate =
+          current is Map<String, dynamic> &&
+              validPaperCheckpoint(paper, current)
+          ? Map<String, dynamic>.of(current)
+          : _newCheckpoint(paper);
+      if (paperHash(candidate) == remote['h']) {
+        candidate['index'] = remote['i'];
+        return candidate;
+      }
+    }
     return current is Map<String, dynamic> &&
             validPaperCheckpoint(paper, current)
         ? current
@@ -397,7 +409,7 @@ extension LibraryStudy on StudyController {
         : entry?['updatedAt'] as int? ?? 0;
   }
 
-  // Pinning is a device preference. It must not change the sync timestamp.
+  // A pin has its own sync mark and must not reorder the shelf.
   Future<void> pinPaper(StudyPaper paper, bool pinned) => change((s) {
     final entry = s['mobileLibrary'][paper.id];
     if (entry?['saved'] == true) entry['pinned'] = pinned;
@@ -429,31 +441,25 @@ extension LibraryStudy on StudyController {
     };
   }
 
+  Map<String, dynamic> _newCheckpoint(StudyPaper paper) => {
+    'ids': paper.questions.map((q) => q.id).toList(),
+    'index': 0,
+    'revisions': {for (final q in paper.questions) q.id: q.revision},
+    'answers': <String, dynamic>{},
+    'paperId': paper.id,
+    'label': paper.title,
+    'mode': 'paper',
+  };
   Future<void> openPaper(StudyPaper paper, {bool restart = false}) => change((
     s,
   ) {
     archivePaperSession(s);
-    final old = s['mobilePaperSessions'][paper.id];
-    final current = !restart && old is Map && validPaperCheckpoint(paper, old)
-        ? old
-        : {
-            'ids': paper.questions.map((q) => q.id).toList(),
-            'index': 0,
-            'revisions': {for (final q in paper.questions) q.id: q.revision},
-            'answers': <String, dynamic>{},
-            'paperId': paper.id,
-            'label': paper.title,
-            'mode': 'paper',
-          };
+    final prior = restart ? null : paperCheckpoint(paper);
+    final current = prior == null ? _newCheckpoint(paper) : copyRecords(prior);
+    s['mobileResume'].remove(paper.id);
     current['updatedAt'] = DateTime.now().millisecondsSinceEpoch;
     s['mobileSession'] = current;
     _rememberPaper(s, paper);
     archivePaperSession(s);
   }, needs: paper.questions);
-  Future<void> markBackupCreated({DateTime? now}) async {
-    final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
-    await storage.writeLastBackupAt(at);
-    lastBackupAt = at;
-    notifyDeviceMetadata();
-  }
 }

@@ -39,6 +39,32 @@ void main() {
   });
   tearDownAll(() => process?.stdin.close());
 
+  test(
+    'old API receives no session header or learning data on version check',
+    () async {
+      final old = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => old.close(force: true));
+      final seen = <String>[];
+      old.listen((request) async {
+        seen.add(request.uri.path);
+        expect(request.headers.value(HttpHeaders.authorizationHeader), isNull);
+        request.response.write('{"sync":{"schemaVersion":2}}');
+        await request.response.close();
+      });
+      final client = HttpSyncApi(Uri.parse('http://127.0.0.1:${old.port}'));
+      await expectLater(
+        client.sync(
+          'session',
+          cursor: 0,
+          generation: null,
+          items: const [SyncItem('pin:p', true, 1)],
+        ),
+        throwsA(isA<SyncException>()),
+      );
+      expect(seen, ['/v1/config']);
+    },
+  );
+
   final run = DateTime.now().microsecondsSinceEpoch;
   Future<(StudyController, SyncService)> phone() async {
     final c = await StudyController.load(MemoryStorage(), bank);
@@ -61,6 +87,7 @@ void main() {
             'correct': i.isEven,
             'confidence': ['sure', 'unsure', 'unknown'][i % 3],
             'count': i,
+            'wrongCount': i ~/ 2,
             'lastStudied': '2026-12-30',
           };
         }
@@ -74,8 +101,11 @@ void main() {
         s['bookmarks'] = ['q1', 'q2'];
         s['mobileLibrary']['national-9-2026::law::%EA%B0%80'] = {
           'saved': true,
+          'pinned': true,
           'updatedAt': 5,
         };
+        s['mobileResume']['paper'] = {'i': 3, 'h': 'abcdefgh'};
+        s['mobileDays']['2026-12-30:abcdefgh'] = {'n': 3, 'c': 2, 'u': 2};
         s['settings'].addAll({
           'trackId': 'tax-9',
           'dailyGoal': 30,

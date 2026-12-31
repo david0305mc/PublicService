@@ -30,6 +30,8 @@ Map<String, dynamic> initialState() => {
   'mobileMockHistory': <dynamic>[],
   'mobileMockArchive': <dynamic>[],
   'mobileMockSummaries': <String, dynamic>{},
+  'mobileResume': <String, dynamic>{},
+  'mobileDays': <String, dynamic>{},
   'mobilePoints': <String, dynamic>{},
 };
 
@@ -37,7 +39,7 @@ Map<String, dynamic> initialState() => {
 // key and never replace web sessions, mocks, annotations or account settings.
 Map<String, dynamic> parseState(String value) {
   if (value.length > 20 * 1024 * 1024) {
-    throw const FormatException('20MB 이하의 백업을 선택해 주세요.');
+    throw const FormatException('학습 기록이 20MB를 초과했습니다.');
   }
   final raw = jsonDecode(value);
   if (raw is! Map<String, dynamic> ||
@@ -46,7 +48,7 @@ Map<String, dynamic> parseState(String value) {
       raw['progress'] is! Map ||
       raw['attempts'] is! List ||
       raw['bookmarks'] is! List) {
-    throw const FormatException('스마트 기출 학습 백업 형식이 아닙니다.');
+    throw const FormatException('스마트 기출 학습 기록 형식이 아닙니다.');
   }
   final date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
   for (final item in (raw['progress'] as Map).entries) {
@@ -63,6 +65,7 @@ Map<String, dynamic> parseState(String value) {
       throw const FormatException('손상된 복습 기록입니다.');
     }
   }
+  final errors = <String, int>{};
   for (final a in raw['attempts']) {
     if (a is! Map ||
         a['questionId'] is! String ||
@@ -72,11 +75,41 @@ Map<String, dynamic> parseState(String value) {
         !['sure', 'unsure', 'unknown'].contains(a['confidence'])) {
       throw const FormatException('손상된 풀이 기록입니다.');
     }
+    if (!a['correct']) {
+      errors[a['questionId']] = (errors[a['questionId']] ?? 0) + 1;
+    }
     if (a['elapsedMs'] != null &&
         (a['elapsedMs'] is! int ||
             a['elapsedMs'] <= 0 ||
             a['elapsedMs'] > 7200000)) {
       throw const FormatException('손상된 풀이 시간입니다.');
+    }
+  }
+  for (final e in (raw['progress'] as Map).entries) {
+    final p = e.value;
+    if (p['wrongCount'] == null && errors.containsKey(e.key)) {
+      p['wrongCount'] = errors[e.key]!.clamp(
+        0,
+        p['count'] < 0 ? 0 : p['count'],
+      );
+    }
+    if (p['wrongCount'] != null &&
+        (p['wrongCount'] is! int ||
+            p['wrongCount'] < 0 ||
+            p['wrongCount'] > p['count'])) {
+      throw const FormatException('손상된 오답 횟수입니다.');
+    }
+  }
+  for (final e in {'mobileDays': 'day', 'mobileResume': 'resume'}.entries) {
+    final rows = raw[e.key];
+    if (rows != null &&
+        (rows is! Map ||
+            rows.entries.any(
+              (r) =>
+                  r.value == null ||
+                  !validSyncValue('${e.value}:${r.key}', r.value),
+            ))) {
+      throw const FormatException('손상된 학습 요약입니다.');
     }
   }
   if (!(raw['bookmarks'] as List).every((id) => id is String)) {

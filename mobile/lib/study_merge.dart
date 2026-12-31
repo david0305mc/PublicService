@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'study_state.dart';
-import 'sync_items.dart' show maxDayPoints;
+import 'sync_items.dart' show maxDayPoints, dayBucket;
 
 Map<String, dynamic> copyRecords(Map<String, dynamic> state) =>
     jsonDecode(jsonEncode(state)) as Map<String, dynamic>;
@@ -42,6 +42,8 @@ Map<String, dynamic> _review(
     'due': due,
     'correct': a['correct'],
     'confidence': a['confidence'],
+    'wrongCount':
+        (previous?['wrongCount'] ?? 0) + (a['correct'] == false ? 1 : 0),
     'count': ((previous?['count'] as int?) ?? 0) + 1,
     'lastStudied': a['day'],
   };
@@ -103,9 +105,11 @@ Map<String, dynamic> mergeStudyRecords(
 
   final events = <String, Map<String, dynamic>>{};
   for (final source in [remote, local]) {
+    final groups = <String, String>{};
     final occurrences = <String, int>{};
     for (final row in source['attempts'] as List) {
       final a = Map<String, dynamic>.from(row as Map);
+      a['dayBucket'] ??= groups.putIfAbsent(a['day'], () => dayBucket(a));
       final signature = _signature(a);
       final count = (occurrences[signature] ?? 0) + 1;
       occurrences[signature] = count;
@@ -256,6 +260,8 @@ Map<String, dynamic> mergeStudyRecords(
         ...remote['mobileMockSummaries'] as Map,
         ...local['mobileMockSummaries'] as Map,
       },
+      for (final field in ['mobileDays', 'mobileResume'])
+        field: {...remote[field] as Map, ...local[field] as Map},
       'mobilePoints': {
         for (final day in {
           ...(remote['mobilePoints'] as Map).keys,

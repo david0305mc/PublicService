@@ -99,18 +99,33 @@ class HttpSyncApi implements SyncApi {
     }
   }
 
+  // Check the protocol once per client. An old server would reject a mixed batch.
+  bool _supportsCore = false;
   Future<Map<String, dynamic>> _send(
     String path,
     String token,
     Object body,
   ) async {
+    if (path == '/v1/sync' && !_supportsCore) {
+      final check = await _client.getUrl(base.resolve('/v1/config'));
+      check.followRedirects = false;
+      final config = await _read(await check.close());
+      final version = config['sync']?['schemaVersion'];
+      if (version is! int || version < 3) {
+        throw const SyncException(SyncProblem.server);
+      }
+      _supportsCore = true;
+    }
     final request = await _client.postUrl(base.resolve(path));
     request
       ..followRedirects = false
       ..headers.contentType = ContentType.json
       ..headers.set(HttpHeaders.authorizationHeader, 'Bearer $token')
       ..add(utf8.encode(jsonEncode(body)));
-    final response = await request.close();
+    return _read(await request.close());
+  }
+
+  Future<Map<String, dynamic>> _read(HttpClientResponse response) async {
     final bytes = <int>[];
     await for (final part in response) {
       bytes.addAll(part);

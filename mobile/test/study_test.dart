@@ -10,7 +10,7 @@ import 'unsplit_bank.dart';
 class MemoryStorage implements StudyStorage {
   String? value;
   bool fail = false;
-  int? lastBackupAt;
+
   String? guestId;
   // Existing flow tests represent a returning guest. Login tests use false.
   bool guestEntryAccepted = true;
@@ -74,14 +74,6 @@ class MemoryStorage implements StudyStorage {
 
   @override
   Future<String?> readGuestId() async => guestId;
-  @override
-  Future<int?> readLastBackupAt() async => lastBackupAt;
-  @override
-  Future<void> writeLastBackupAt(int value) async {
-    if (fail) throw StateError('Disk full');
-    lastBackupAt = value;
-  }
-
   @override
   Future<void> writeGuestId(String value) async {
     if (fail) throw StateError('Disk full');

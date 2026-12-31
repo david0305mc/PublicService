@@ -379,8 +379,6 @@ abstract class StudyStorage {
   Future<String?> readGuestCopy();
   Future<String?> readGuestId();
   Future<void> writeGuestId(String value);
-  Future<int?> readLastBackupAt();
-  Future<void> writeLastBackupAt(int value);
   Future<bool> readGuestEntryAccepted();
   Future<bool> readGoogleEntryPreferred();
   Future<void> writeGuestEntryAccepted({
@@ -603,24 +601,6 @@ class SqliteStudyStorage implements StudyStorage {
   });
 
   @override
-  Future<int?> readLastBackupAt() async {
-    final rows = await database.query(
-      'local_metadata',
-      where: 'key = ?',
-      whereArgs: ['last_backup_at'],
-    );
-    return rows.isEmpty ? null : int.tryParse(rows.first['value'] as String);
-  }
-
-  @override
-  Future<void> writeLastBackupAt(int value) async {
-    await database.insert('local_metadata', {
-      'key': 'last_backup_at',
-      'value': '$value',
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
-  }
-
-  @override
   Future<bool> readGuestEntryAccepted() async {
     final rows = await database.query(
       'local_metadata',
@@ -678,7 +658,6 @@ class StudyController extends ChangeNotifier {
   // Guest records that are waiting beside an open account.
   bool guestHasRecords = false;
   Future<void> _tail = Future.value();
-  int? lastBackupAt;
   bool guestEntryAccepted = false;
   bool googleEntryPreferred = false;
   void notifyDeviceMetadata() => notifyListeners();
@@ -717,7 +696,6 @@ class StudyController extends ChangeNotifier {
     }
     final controller = StudyController(storage, bank, parsed, guestId);
     await controller._readAccountDetails(account);
-    controller.lastBackupAt = await storage.readLastBackupAt();
     controller.guestEntryAccepted = await storage.readGuestEntryAccepted();
     controller.googleEntryPreferred = await storage.readGoogleEntryPreferred();
     await controller.finishExpiredMock();
@@ -867,10 +845,14 @@ class StudyController extends ChangeNotifier {
       'due': due,
       'correct': correct,
       'confidence': confidence,
+      'wrongCount': (previous?['wrongCount'] ?? 0) + (correct ? 0 : 1),
       'count': ((previous?['count'] as int?) ?? 0) + 1,
       'lastStudied': today,
     };
     (s['attempts'] as List).add(attempt);
+    if (current['paperId'] != null) {
+      s['mobileResume'].remove(current['paperId']);
+    }
     current['answers'][q.id] = attempt;
     current['updatedAt'] = time.millisecondsSinceEpoch;
     archivePaperSession(s);
@@ -879,12 +861,18 @@ class StudyController extends ChangeNotifier {
     final current = s['mobileSession'] as Map;
     if ((current['index'] as int) + 1 >= current['ids'].length) {
       final paperId = current['paperId'];
-      if (paperId is String) (s['mobilePaperSessions'] as Map).remove(paperId);
+      if (paperId is String) {
+        s['mobilePaperSessions'].remove(paperId);
+        s['mobileResume'].remove(paperId);
+      }
       // Absent once that paper was finished or removed.
       s['mobileSession'] = paperId is String
           ? null
           : (s['mobilePaperSessions'] as Map)[current['returnTo']];
     } else {
+      if (current['paperId'] != null) {
+        s['mobileResume'].remove(current['paperId']);
+      }
       current['index'] = (current['index'] as int) + 1;
       current['updatedAt'] = DateTime.now().millisecondsSinceEpoch;
       archivePaperSession(s);
@@ -895,6 +883,7 @@ class StudyController extends ChangeNotifier {
     stars.contains(id) ? stars.remove(id) : stars.add(id);
     (s['edits'] as Map)['star:$id'] = DateTime.now().millisecondsSinceEpoch;
   });
+  @visibleForTesting
   Future<void> restore(String text) async {
     final incoming = parseState(text);
     await change((s) {
@@ -903,6 +892,7 @@ class StudyController extends ChangeNotifier {
     });
   }
 
+  @visibleForTesting
   Future<void> mergeBackup(String text) async {
     final incoming = parseState(text);
     await change((s) {
@@ -914,6 +904,7 @@ class StudyController extends ChangeNotifier {
     });
   }
 
+  @visibleForTesting
   String export() =>
       const JsonEncoder.withIndent('  ').convert(withoutRecovery(state));
 }

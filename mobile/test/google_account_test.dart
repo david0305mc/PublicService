@@ -48,7 +48,7 @@ void main() {
       await tester.tap(find.text('마이페이지'));
       await tester.pumpAndSettle();
       expect(find.text('Google 계정 연결됨'), findsOneWidget);
-      expect(find.text('learner@example.com'), findsOneWidget);
+      expect(find.text('l•••@example.com'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Google 연결 해제'),
         200,

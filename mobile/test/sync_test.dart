@@ -100,6 +100,8 @@ void main() {
         for (final p in laterFirst ? [b, a, b] : [a, b, a]) {
           expect(await p.sync.sync(), isTrue);
         }
+        expect(studyDays(a.c.state).values.single.total, 2);
+        expect(studyDays(b.c.state).values.single.correct, 1);
         expect(a.c.progress[q.id]['correct'], isFalse);
         expect(a.c.progress[q.id], b.c.progress[q.id]);
       }
@@ -116,10 +118,10 @@ void main() {
       expect(await a.sync.sync(), isFalse);
       expect(a.sync.status, SyncStatus.waiting);
       expect(a.sync.problem, SyncProblem.network);
-      expect(a.sync.pending, 2, reason: 'the review and the point');
+      expect(a.sync.pending, 3, reason: 'review, points and daily summary');
       expect(await a.sync.sync(), isTrue);
       expect(a.sync.pending, 0);
-      expect(server.accounts.values.single.rows, hasLength(2));
+      expect(server.accounts.values.single.rows, hasLength(3));
     },
   );
 
@@ -225,6 +227,39 @@ void main() {
     expect(first.c.points, 2);
   });
 
+  test(
+    'a pinned paper resumes at its position without transferring answers',
+    () async {
+      final a = await phone(), b = await phone();
+      await a.sync.connect('kim');
+      final paper = bank.papers.firstWhere(
+        (p) => p.questions.length > 1 && p.first.key.isNotEmpty,
+      );
+      await a.c.openPaper(paper);
+      await a.c.pinPaper(paper, true);
+      final q = paper.first;
+      await a.c.answer(q, q.key.first == 0 ? 1 : 0, 'unsure');
+      await a.c.next();
+      expect(await a.sync.sync(), isTrue);
+      expect(await b.sync.connect('kim'), isTrue);
+      expect(b.c.paperPinned(paper), isTrue);
+      expect(b.c.paperCheckpoint(paper)!['index'], 1);
+      expect(b.c.progress[q.id]['wrongCount'], 1);
+      expect(b.c.attempts, isEmpty);
+      expect(server.requests.join(), isNot(contains('"answer"')));
+      await b.c.openPaper(paper);
+      expect(b.c.session!['index'], 1);
+      expect(b.c.session!['answers'], isEmpty);
+      await b.c.pinPaper(paper, false);
+      await b.c.openPaper(paper, restart: true);
+      await b.sync.sync();
+      await a.sync.sync();
+      expect(a.c.paperPinned(paper), isFalse);
+      expect(a.c.paperCheckpoint(paper)!['index'], 0);
+      expect(a.c.attempts, hasLength(1));
+    },
+  );
+
   test('thousands of items go up and come down in parts', () async {
     server.pageSize = 700;
     final a = await phone();
@@ -271,6 +306,7 @@ void main() {
       expect(server.accounts[FakeSyncServer.idOf('kim')]!.rows.keys.toSet(), {
         'review:${q[0].id}',
         'points:$today',
+        'day:${dayBuckets(a.c.state).keys.single}',
       });
       await a.sync.disconnect();
       expect(a.keys.tokens, isEmpty);
@@ -290,6 +326,7 @@ void main() {
       expect(server.accounts[FakeSyncServer.idOf('kim')]!.rows.keys.toSet(), {
         'review:${q[0].id}',
         'points:$today',
+        'day:${dayBuckets(a.c.state).keys.single}',
         'star:${q[1].id}',
       });
     },
@@ -409,7 +446,7 @@ void main() {
     );
   });
 
-  test('uploads follow a finished set, at most every five minutes, and slow down on failure', () {
+  test('uploads batch core edits during study, at most every five minutes, and slow down on failure', () {
     fakeAsync((time) {
       late StudyController c;
       final start = DateTime(2026, 12, 30, 9);
@@ -428,11 +465,21 @@ void main() {
       c.start([q]);
       time.flushMicrotasks();
       c.change((s) => (s['bookmarks'] as List).add(q.id));
-      time.elapse(const Duration(minutes: 20));
+      time.elapse(const Duration(minutes: 4));
       expect(server.requests, hasLength(1), reason: 'not after every change');
+      time.elapse(const Duration(minutes: 1));
+      expect(
+        server.requests,
+        hasLength(2),
+        reason: 'a bookmark syncs without finishing the set',
+      );
       c.next();
       time.flushMicrotasks();
-      expect(server.requests, hasLength(2), reason: 'the set is finished');
+      expect(
+        server.requests,
+        hasLength(2),
+        reason: 'no duplicate request when finishing',
+      );
       c.start([q]);
       time.flushMicrotasks();
       c.star(q.id);

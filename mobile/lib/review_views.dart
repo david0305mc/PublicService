@@ -83,6 +83,7 @@ class _ReviewPlan {
       if (at is int && at > (lastError[id] ?? 0)) lastError[id] = at;
     }
     for (final id in {...c.progress.keys, ...stars}) {
+      errors[id] = c.progress[id]?['wrongCount'] ?? errors[id] ?? 0;
       final q = c.bank.byId[id];
       if (q == null) continue;
       final exam = q.official

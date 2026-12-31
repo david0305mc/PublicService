@@ -158,16 +158,17 @@ void main() {
       final expected = {
         'review:${q(0).id}',
         'points:${c.attempts.single['day']}',
+        'day:${dayBuckets(c.state).keys.single}',
         'star:${q(1).id}',
         'paper:${bank.papers.first.id}',
         'setting:dailyGoal',
       };
       expect(c.marks.keys.toSet(), expected);
-      expect(c.pendingCount, 5);
+      expect(c.pendingCount, expected.length);
       c = await reload();
       expect(c.account, accountA);
       expect(c.marks.keys.toSet(), expected);
-      expect(c.pendingCount, 5);
+      expect(c.pendingCount, expected.length);
       final sent = {for (final i in c.changedItems(10)) i.item: i.value};
       expect(sent['setting:dailyGoal'], 20);
       expect(jsonEncode(sent), isNot(contains('answer')));
@@ -261,6 +262,7 @@ void main() {
     expect(c.changedItems(100).map((i) => i.item).toSet(), {
       'review:${q(1).id}',
       'points:2026-12-20',
+      'day:${dayBuckets(c.state).keys.single}',
       'star:${q(2).id}',
       'setting:targetScore',
     });

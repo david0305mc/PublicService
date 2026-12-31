@@ -196,7 +196,7 @@ class SyncDetails extends StatelessWidget {
         if (problem != null)
           Text(syncProblemText(problem), style: const TextStyle(height: 1.7)),
         const Text(
-          '복습 상태·학습 포인트·즐겨찾기·내 시험 설정·모의고사 점수가 이어집니다. 풀이 이력과 이어 풀기는 이 기기에만 저장돼요. 2년 동안 동기화하지 않으면 서버 기록은 자동으로 삭제되고, 이 기기의 기록은 남아요.',
+          '복습·일별 학습 요약·포인트·즐겨찾기·책장·이어 풀기 위치·시험 설정·모의고사 점수는 자동 동기화됩니다. 개별 답안과 진행 중인 모의고사는 이 기기에만 남아요. 2년 동안 동기화하지 않으면 서버 기록은 자동으로 삭제되고, 이 기기의 기록은 남아요.',
           style: TextStyle(fontSize: 13, height: 1.7),
         ),
         const SizedBox(height: 8),

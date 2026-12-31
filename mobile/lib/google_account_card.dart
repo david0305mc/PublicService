@@ -68,7 +68,13 @@ class GoogleAccountCard extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         if (user?.displayName?.isNotEmpty ?? false) Text(user!.displayName!),
-        if (user != null) Text(user.email),
+        if (user != null)
+          Text(
+            user.email.replaceFirstMapped(
+              RegExp(r'^([^@])[^@]*@'),
+              (m) => '${m[1]}•••@',
+            ),
+          ),
         const SizedBox(height: 8),
         if (synced)
           SyncDetails(controller: controller, sync: sync!, session: session)

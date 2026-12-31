@@ -255,18 +255,15 @@ void main() {
       await tester.tap(find.text('마이페이지'));
       await tester.pumpAndSettle();
       expect(find.text('게스트로 학습 중'), findsOneWidget);
-      expect(find.textContaining('회원가입 없이 바로 학습'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('나중에 계정으로 기록 이어가기'),
-        350,
-        scrollable: find
-            .descendant(
-              of: find.byType(IndexedStack),
-              matching: find.byType(Scrollable),
-            )
-            .last,
-      );
-      expect(find.textContaining('클라우드 동기화와 기존 기록 합치기는 준비 중'), findsOneWidget);
+      expect(find.text('이 기기에만 저장 중'), findsOneWidget);
+      expect(find.text('학습 요약'), findsOneWidget);
+      expect(find.textContaining('백업'), findsNothing);
+      await tester.ensureVisible(find.byTooltip('이전 달'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('이전 달'));
+      await tester.pumpAndSettle();
+      final prev = DateTime(DateTime.now().year, DateTime.now().month - 1);
+      expect(find.text('${prev.year}년 ${prev.month}월'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

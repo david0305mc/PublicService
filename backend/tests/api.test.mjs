@@ -6,7 +6,7 @@ import {database} from './d1.mjs';
 import {createAuthenticator, authConfig} from '../src/auth.js';
 import {createWorker} from '../src/worker.js';
 import {createSession, deleteAccount, deleteInactiveAccounts, endSession, INACTIVE_DAYS, readSession, SESSION_DAYS} from '../src/session.js';
-import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_DAY_POINTS, MAX_ITEMS, PAGE_SIZE, sync} from '../src/sync.js';
+import {DAILY_ITEMS, MAX_BODY_BYTES, MAX_DAY_POINTS, MAX_ITEMS, PAGE_SIZE, sync, validateItem} from '../src/sync.js';
 
 const NOW = Date.parse('2026-12-30T03:00:00Z');
 const review = (over={}) => ({s:1,d:'2027-01-01',c:true,f:'sure',n:1,l:'2026-12-30',...over});
@@ -244,4 +244,20 @@ test('environment config has separate DBs and no credentials',async()=>{
   assert.deepEqual(config.env.production.vars.GOOGLE_CLIENT_IDS.split(','),[...ids,...play]);
   for(const stage of ['development','production'])assert.equal(config.env[stage].vars.APPLE_CLIENT_IDS,'');
   assert(!JSON.stringify(config).includes('CF_API_TOKEN'));assert.equal(config.preview_urls,false);
+});
+
+test('core study summaries reject extra fields, answers and impossible counts', () => {
+  for (const [item, value] of [
+    ['day:2026-12-30:abcdefgh', {n:10,c:7,u:8}],
+    ['resume:p', {i:3,h:'abcdefgh'}],
+    ['review:q',review({w:1})],
+  ]) {
+    assert.equal(validateItem(row(item,value)),true);
+    assert.equal(validateItem(row(item,{...value,answer:1})),false);
+  }
+  assert.equal(validateItem(row('pin:p',true)),true);
+  assert.equal(validateItem(row('pin:p',null)),true);
+  assert.equal(validateItem(row('day:2026-02-30:abcdefgh',{n:1,c:1,u:1})),false);
+  assert.equal(validateItem(row('day:2026-02-28:abcdefgh',{n:1,c:2,u:1})),false);
+  assert.equal(validateItem(row('review:q',review({w:2}))),false);
 });

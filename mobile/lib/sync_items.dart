@@ -116,7 +116,26 @@ bool validSyncValue(String item, Object? v) {
     return false;
   }
   switch (item.substring(0, split)) {
-    case 'star' || 'paper':
+    case 'day':
+      return key.length == 19 &&
+          _day(key.substring(0, 10)) &&
+          key[10] == ':' &&
+          _pointCode.hasMatch(key.substring(11)) &&
+          (v == null ||
+              v is Map &&
+                  v.length == 3 &&
+                  _whole(v['n'], 1000000) &&
+                  v['n'] > 0 &&
+                  _whole(v['c'], v['n']) &&
+                  _whole(v['u'], v['n']));
+    case 'resume':
+      return v == null ||
+          v is Map &&
+              v.length == 2 &&
+              _whole(v['i'], 9999) &&
+              v['h'] is String &&
+              _pointCode.hasMatch(v['h']);
+    case 'star' || 'paper' || 'pin':
       return v == null || v == true;
     case 'points':
       return _day(key) &&
@@ -133,6 +152,7 @@ bool validSyncValue(String item, Object? v) {
               v['c'] is bool &&
               _confidences.contains(v['f']) &&
               _whole(v['n'], 1000000) &&
+              (v['w'] == null || _whole(v['w'], v['n'])) &&
               (v['l'] == null || _day(v['l']));
     case 'setting':
       if (!_settingKeys.contains(key)) return false;
@@ -177,6 +197,7 @@ Map<String, dynamic> _reviewValue(Map p) => {
   'c': p['correct'],
   'f': _confidences.contains(p['confidence']) ? p['confidence'] : 'unsure',
   'n': p['count'],
+  'w': ?p['wrongCount'],
   if (p['lastStudied'] != null) 'l': p['lastStudied'],
 };
 
@@ -200,9 +221,68 @@ Map<String, dynamic> mockSummary(Map m) => {
   },
 };
 
+// An opaque day-specific bucket keeps offline devices independent.
+// Group IDs stay stable when guest attempts move into an account.
+String dayBucket(Map a) =>
+    a['dayBucket'] as String? ??
+    pointCode('${a['day']}|${a['id'] ?? a['at']}|${a['questionId']}');
+
+Map<String, Map> dayBuckets(Map state) {
+  final buckets = <String, Map>{
+    ...?(state['mobileDays'] as Map?)?.cast<String, Map>(),
+  };
+  final defaults = <String, String>{};
+  final unique = <String, Set<String>>{};
+  for (final a in state['attempts'] as List) {
+    final day = a['day'] as String;
+    final group =
+        a['dayBucket'] ?? defaults.putIfAbsent(day, () => dayBucket(a));
+    final key = '$day:$group';
+    final ids = unique.putIfAbsent(key, () => {});
+    if (ids.isEmpty) buckets[key] = {'n': 0, 'c': 0, 'u': 0};
+    final row = buckets[key]!;
+    row['n']++;
+    if (a['correct'] == true) row['c']++;
+    ids.add(a['questionId']);
+    row['u'] = ids.length;
+  }
+  return buckets;
+}
+
+class StudyDay {
+  int total = 0, correct = 0, unique = 0;
+  String get accuracy =>
+      total == 0 ? '—' : '${(100 * correct / total).round()}%';
+}
+
+Map<String, StudyDay> studyDays(Map state) {
+  final days = <String, StudyDay>{};
+  for (final e in dayBuckets(state).entries) {
+    final d = days.putIfAbsent(e.key.substring(0, 10), StudyDay.new);
+    d.total += e.value['n'] as int;
+    d.correct += e.value['c'] as int;
+    d.unique += e.value['u'] as int;
+  }
+  return days;
+}
+
+String paperHash(Map current) => pointCode(
+  jsonEncode([
+    for (final id in current['ids']) [id, current['revisions'][id]],
+  ]),
+);
+
 /// Every record that can be synced, by item name.
 Map<String, Object> syncItems(Map<String, dynamic> state) {
   final items = <String, Object>{
+    for (final e in dayBuckets(state).entries) 'day:${e.key}': e.value,
+    for (final e in (state['mobileLibrary'] as Map).entries)
+      if (e.value['saved'] == true && e.value['pinned'] == true)
+        'pin:${e.key}': true,
+    for (final e in (state['mobilePaperSessions'] as Map).entries)
+      'resume:${e.key}': {'i': e.value['index'], 'h': paperHash(e.value)},
+    for (final e in (state['mobileResume'] as Map).entries)
+      'resume:${e.key}': e.value,
     for (final e in (state['mobileMockSummaries'] as Map).entries)
       'mock:${e.key}': e.value as Object,
     for (final m in state['mobileMockHistory'] as List)
@@ -286,13 +366,21 @@ Map<String, SyncMark> derivedMarks(Map<String, dynamic> state) {
             : DateTime.parse('${day}T00:00:00').millisecondsSinceEpoch;
         final at = answered[key] ?? 0;
         result[e.key] = SyncMark(positive(at > dayTime ? at : dayTime));
+      case 'resume':
+        result[e.key] = SyncMark(
+          positive(state['mobilePaperSessions'][key]?['updatedAt']),
+        );
+      case 'day':
+        result[e.key] = SyncMark(
+          positive(DateTime.parse(key.substring(0, 10)).millisecondsSinceEpoch),
+        );
       case 'points':
         result[e.key] = SyncMark(
           positive(DateTime.parse('${key}T00:00:00').millisecondsSinceEpoch),
         );
       case 'star':
         result[e.key] = SyncMark(positive(edits['star:$key']));
-      case 'paper':
+      case 'paper' || 'pin':
         result[e.key] = SyncMark(
           positive(state['mobileLibrary'][key]['updatedAt']),
         );
@@ -331,6 +419,8 @@ void applySyncItem(
           'correct': value['c'],
           'confidence': value['f'],
           'count': value['n'],
+          'wrongCount':
+              value['w'] ?? (value['c'] == false && value['n'] > 0 ? 1 : 0),
           'lastStudied': ?value['l'],
         };
       }
@@ -341,15 +431,41 @@ void applySyncItem(
       stars.remove(key);
       if (value == true) stars.add(key);
       if (changedAt > 0) state['edits'][item] = changedAt;
-    case 'paper':
+    case 'day':
+      final days = state['mobileDays'] as Map;
+      if (value == null) {
+        days.remove(key);
+      } else {
+        days[key] = value;
+      }
+    case 'resume':
+      final positions = state['mobileResume'] as Map;
+      final sessions = state['mobilePaperSessions'] as Map;
+      if (value == null) {
+        positions.remove(key);
+        sessions.remove(key);
+      } else if (sessions[key] != null &&
+          sameSyncValue({
+            'i': sessions[key]['index'],
+            'h': paperHash(sessions[key]),
+          }, value)) {
+        positions.remove(key);
+      } else {
+        positions[key] = value;
+      }
+    case 'paper' || 'pin':
+      final pin = item.startsWith('pin:');
       final library = state['mobileLibrary'] as Map;
       if (library[key] == null && (value == null || library.length >= 5000)) {
         return;
       }
       library[key] = {
         ...?library[key] as Map?,
-        'saved': value == true,
-        'updatedAt': changedAt,
+        'saved': pin ? (library[key]?['saved'] == true) : value == true,
+        if (pin) 'pinned': value == true,
+        'updatedAt': pin
+            ? (library[key]?['updatedAt'] ?? changedAt)
+            : changedAt,
       };
     case 'setting':
       value == null

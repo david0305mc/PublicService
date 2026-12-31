@@ -1,15 +1,11 @@
-import 'dart:convert';
 import 'dart:math' show Random;
-import 'dart:io';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -27,6 +23,7 @@ import 'privacy_links.dart';
 import 'app_update.dart';
 part 'exam_picker.dart';
 part 'home_views.dart';
+part 'my_page.dart';
 part 'catalog_views.dart';
 part 'shelf_views.dart';
 part 'review_views.dart';
@@ -515,32 +512,36 @@ class _HomeState extends State<Home> {
             : tab == 1
             ? [if (!searching) catalogShortcuts(), catalogSearchButton()]
             : [
-                Tooltip(
-                  message: '$status · 마이페이지',
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(20),
-                    onTap: () => setState(() => tab = 4),
-                    child: SizedBox(
-                      height: 48,
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.person_outline,
-                            size: 19,
-                            color: pine,
-                          ),
-                          if (!compact) ...[
-                            const SizedBox(width: 4),
-                            Text(
-                              status,
-                              style: const TextStyle(fontSize: 12, color: pine),
+                if (tab != 4)
+                  Tooltip(
+                    message: '$status · 마이페이지',
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(20),
+                      onTap: () => setState(() => tab = 4),
+                      child: SizedBox(
+                        height: 48,
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.person_outline,
+                              size: 19,
+                              color: pine,
                             ),
+                            if (!compact) ...[
+                              const SizedBox(width: 4),
+                              Text(
+                                status,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: pine,
+                                ),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ),
                   ),
-                ),
                 Padding(
                   padding: const EdgeInsets.only(left: 10, right: 12),
                   child: OutlinedButton.icon(
@@ -819,421 +820,6 @@ class _HomeState extends State<Home> {
       ),
       onTap: c.busy ? null : () => begin([q]),
     ),
-  );
-  Widget stats() {
-    final attempts = c.attempts;
-    final correct = attempts.where((a) => a['correct'] == true).length;
-    final now = DateTime.now();
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        heading('MY PROGRESS', '쌓인 노력은 사라지지 않아요', '이 기기에 저장된 학습 기록입니다.'),
-        panel(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${attempts.length}번의 연습',
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                '학습한 문제 ${c.progress.length}개 · 정답률 ${attempts.isEmpty ? '—' : '${(100 * correct / attempts.length).round()}%'}',
-              ),
-              const SizedBox(height: 12),
-              Text(
-                '포인트 이번 주 ${c.pointsInWeek(now)}P · 누적 ${c.points}P',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '오늘 +${c.pointsOn(dayKey(now))}P · 지난주 ${c.pointsLastWeek(now)}P',
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                '정답을 맞히면 1P, 같은 문제는 하루에 한 번만 쌓여요. 주간 포인트는 월요일에 새로 시작하고 누적 포인트는 계속 쌓여요.',
-              ),
-            ],
-          ),
-        ),
-        ...c.bank.subjects.map((s) {
-          final ids = c.bank.questions
-              .where((q) => q.subject == s['id'])
-              .map((q) => q.id)
-              .toSet();
-          final done = ids.where(c.progress.containsKey).length;
-          return panel(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      s['name'] as String,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    Text('$done / ${ids.length}'),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                LinearProgressIndicator(
-                  value: ids.isEmpty ? 0 : done / ids.length,
-                  borderRadius: BorderRadius.circular(5),
-                  minHeight: 6,
-                ),
-              ],
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  Future<void> backup(BuildContext anchorContext) async {
-    try {
-      final directory = await getTemporaryDirectory();
-      final file = File(
-        '${directory.path}/gongbu-${dayKey(DateTime.now())}.json',
-      );
-      await file.writeAsString(c.export(), flush: true);
-      await c.markBackupCreated();
-      if (!anchorContext.mounted) return;
-      final box = anchorContext.findRenderObject() as RenderBox;
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path, mimeType: 'application/json')],
-          subject: '스마트 기출 학습 기록 백업',
-          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
-        ),
-      );
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('백업 파일을 공유하지 못했습니다.')));
-      }
-    }
-  }
-
-  Future<void> restore() async {
-    try {
-      final file = await openFile(
-        acceptedTypeGroups: [
-          const XTypeGroup(
-            label: '스마트 기출 백업 JSON',
-            extensions: ['json'],
-            uniformTypeIdentifiers: ['public.json'],
-          ),
-        ],
-      );
-      if (file == null) return;
-      if (await file.length() > 20 * 1024 * 1024) {
-        throw const FormatException('20MB 이하의 백업을 선택해 주세요.');
-      }
-      final text = await file.readAsString();
-      final incoming = parseState(text);
-      if (!mounted) return;
-      final action = await showDialog<String>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('백업 기록을 어떻게 가져올까요?'),
-          content: Text(
-            '현재 풀이 ${c.attempts.length}건 · 백업 풀이 ${(incoming['attempts'] as List).length}건\n\n합치기를 선택하면 중복 풀이를 제외하고 기록을 함께 보관합니다. 교체를 선택하면 백업 내용으로 바뀝니다. 작업 전 기록은 기기에 보관합니다.${c.account == null ? '' : '\n\n이 기록은 로그인한 계정의 기록입니다. 가져온 결과가 계정과 다른 기기에도 반영됩니다.'}',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('취소'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, 'replace'),
-              child: const Text('백업으로 교체'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, 'merge'),
-              child: const Text('현재 기록과 합치기'),
-            ),
-          ],
-        ),
-      );
-      if (action == null) return;
-      if (action == 'merge') {
-        await c.mergeBackup(text);
-      } else {
-        await c.change((s) {
-          final previous = withoutRecovery(s);
-          s.clear();
-          s.addAll(incoming);
-          s['mobileBeforeRestore'] = previous;
-        });
-      }
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              action == 'merge' ? '기존 기록과 백업을 합쳤습니다.' : '학습 기록을 가져왔습니다.',
-            ),
-          ),
-        );
-      }
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              error is FormatException
-                  ? error.message.toString()
-                  : '기록을 가져오지 못했습니다. 기존 기록을 유지합니다.',
-            ),
-          ),
-        );
-      }
-    }
-  }
-
-  Widget settings() => ListView(
-    padding: const EdgeInsets.all(20),
-    children: [
-      heading('MY PAGE', '나의 학습 공간', '내 시험과 학습 기록을 한곳에서 관리해요.'),
-      profileCardV2(),
-      summaryPanelV2(),
-      if ((GoogleAccountScope.maybeOf(context)?.signedIn ?? false) ||
-          (SyncScope.maybeOf(context)?.active ?? false))
-        panel(GoogleAccountCard(controller: c))
-      else if (c.account != null)
-        panel(const SignedOutAccountCard())
-      else
-        panel(
-          const Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.person_outline, color: pine),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      '게스트로 학습 중',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 8),
-              Text(
-                '회원가입 없이 바로 학습할 수 있어요.\n풀이·복습·즐겨찾기는 이 기기에 저장됩니다.',
-                style: TextStyle(height: 1.7),
-              ),
-              SizedBox(height: 8),
-              Text(
-                '앱 삭제·기기 분실 시 별도 백업이 없으면 기록을 복구하기 어렵습니다. 다른 기기로 자동 동기화되지는 않아요.',
-                style: TextStyle(height: 1.7),
-              ),
-            ],
-          ),
-        ),
-      panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              '하루 목표',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-            ),
-            goalChoices(),
-          ],
-        ),
-      ),
-      panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              '학습 기록 백업',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              backupLabelV2,
-              style: const TextStyle(color: pine, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              '웹사이트의 JSON 백업을 가져올 수 있어요. 앱 삭제나 기기 변경 전에는 백업을 보관해 주세요.',
-              style: TextStyle(height: 1.7),
-            ),
-            const SizedBox(height: 12),
-            Builder(
-              builder: (context) => OutlinedButton.icon(
-                onPressed: c.busy ? null : () => backup(context),
-                icon: const Icon(Icons.ios_share),
-                label: const Text('백업 파일 내보내기'),
-              ),
-            ),
-            OutlinedButton.icon(
-              onPressed: c.busy ? null : restore,
-              icon: const Icon(Icons.file_open_outlined),
-              label: const Text('백업 가져오기'),
-            ),
-            if (c.state['mobileBeforeRestore'] != null)
-              TextButton(
-                onPressed: c.busy
-                    ? null
-                    : () async {
-                        final confirmed = await showDialog<bool>(
-                          context: context,
-                          builder: (context) => AlertDialog(
-                            title: const Text('가져오기 전 기록으로 돌아갈까요?'),
-                            content: const Text(
-                              '현재 기록을 교체합니다. 필요한 경우 먼저 백업을 내보내 주세요.',
-                            ),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.pop(context, false),
-                                child: const Text('취소'),
-                              ),
-                              FilledButton(
-                                onPressed: () => Navigator.pop(context, true),
-                                child: const Text('되돌리기'),
-                              ),
-                            ],
-                          ),
-                        );
-                        if (confirmed == true) {
-                          await perform(
-                            () => c.restore(
-                              jsonEncode(c.state['mobileBeforeRestore']),
-                            ),
-                          );
-                        }
-                      },
-                child: const Text('가져오기 전 기록으로 되돌리기'),
-              ),
-            if (c.state['mobileBeforeMerge'] != null)
-              TextButton(
-                onPressed: c.busy
-                    ? null
-                    : () async {
-                        final confirmed = await showDialog<bool>(
-                          context: context,
-                          builder: (context) => AlertDialog(
-                            title: const Text('합치기 전 기록으로 돌아갈까요?'),
-                            content: Text(
-                              '합친 뒤 추가한 기록도 바뀝니다. 필요한 경우 먼저 백업을 내보내 주세요.${c.account == null ? '' : ' 로그인한 계정과 다른 기기에도 반영됩니다.'}',
-                            ),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.pop(context, false),
-                                child: const Text('취소'),
-                              ),
-                              FilledButton(
-                                onPressed: () => Navigator.pop(context, true),
-                                child: const Text('되돌리기'),
-                              ),
-                            ],
-                          ),
-                        );
-                        if (confirmed == true) {
-                          await perform(c.undoMerge);
-                        }
-                      },
-                child: const Text('합치기 전 기록으로 되돌리기'),
-              ),
-          ],
-        ),
-      ),
-      if (!(SyncScope.maybeOf(context)?.active ?? false))
-        panel(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                '나중에 계정으로 기록 이어가기',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                SyncScope.maybeOf(context)?.enabled ?? false
-                    ? '로그인하면 복습 상태·학습 포인트·즐겨찾기·내 시험 설정·모의고사 점수가 계정에 저장됩니다. 풀이 이력과 이어 풀기는 이 기기에만 남아요.'
-                    : '로그인 방법 보기에서 이 기기의 로그인 옵션을 확인할 수 있어요. 클라우드 동기화와 기존 기록 합치기는 준비 중이며, 지금은 서버로 자동 전송되지 않습니다.',
-                style: const TextStyle(height: 1.7),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: c.busy
-                    ? null
-                    : () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (routeContext) => LoginScreen(
-                            controller: c,
-                            onGoogleConnected: () {
-                              if (routeContext.mounted) {
-                                Navigator.of(routeContext).pop();
-                              }
-                            },
-                            onGuest: () async {
-                              await c.continueAsGuest();
-                              if (routeContext.mounted) {
-                                Navigator.of(routeContext).pop();
-                              }
-                            },
-                          ),
-                        ),
-                      ),
-                icon: const Icon(Icons.login),
-                label: const Text('로그인 방법 보기'),
-              ),
-            ],
-          ),
-        ),
-      if (AppUpdateScope.maybeOf(context) != null)
-        panel(const AppUpdateSettings()),
-      panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              '개인정보 보호',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              '개인정보 처리와 학습 기록 보관·삭제 방법을 확인할 수 있어요. 온라인에서 열립니다.',
-              style: TextStyle(height: 1.7),
-            ),
-            const SizedBox(height: 12),
-            const PrivacyLinks(),
-          ],
-        ),
-      ),
-      panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              '자료 안내',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              '스마트 기출은 정부 기관의 공식 앱이 아닙니다.\n기출 원문·공식 최종정답과 자체 해설을 구분합니다. 자체 해설은 전문 감수 완료를 뜻하지 않습니다.\n일부 문자 전사 문항은 표·그림 확인에 공식 원본이 필요합니다. 원본 링크는 온라인에서 열립니다.\n한능검 자료의 상업 이용 권한 확인은 미완료입니다.',
-              style: TextStyle(height: 1.8),
-            ),
-            const SizedBox(height: 12),
-            Text('자료 ${c.bank.version}', style: const TextStyle(fontSize: 12)),
-          ],
-        ),
-      ),
-    ],
   );
 }
 

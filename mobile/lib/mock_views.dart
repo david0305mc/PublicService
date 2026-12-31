@@ -21,8 +21,7 @@ class MockLobby extends StatelessWidget {
       final offered = c.offeredMocks;
       final canSkipHistory = offered.any((m) => m.withoutHistory != null);
       final papers = [
-        for (final m in offered)
-          c.skipsHistory ? m.withoutHistory ?? m : m,
+        for (final m in offered) c.skipsHistory ? m.withoutHistory ?? m : m,
       ];
       return Scaffold(
         appBar: AppBar(title: const Text('실전 모의고사')),
@@ -45,7 +44,7 @@ class MockLobby extends StatelessWidget {
                       Text(
                         c.validMock
                             ? '저장된 답안 ${current['answers'].length}개'
-                            : '문항 버전이 변경되었습니다. 원래 기록은 백업에 보존됩니다.',
+                            : '문항 버전이 변경되었습니다. 원래 기록은 이 기기에 남습니다.',
                       ),
                       FilledButton(
                         onPressed: c.busy || !c.validMock
@@ -397,7 +396,7 @@ class _TimedExamViewState extends State<_TimedExamView>
           body: const Center(
             child: Padding(
               padding: EdgeInsets.all(24),
-              child: Text('문항 버전이 바뀌어 이어 풀 수 없습니다. 기존 답안은 백업에 보존됩니다.'),
+              child: Text('문항 버전이 바뀌어 이어 풀 수 없습니다. 기존 답안은 이 기기에 남습니다.'),
             ),
           ),
         );

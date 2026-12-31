@@ -82,10 +82,7 @@ List<TimedExam> _civilExams(QuestionBank bank) {
       final listed = examSubjectsOf(track)
         ..remove(_otherBodySubject[track['id']]?[first.source]);
       const common = ['korean', 'english', 'history'];
-      final subjects = [
-        ...common,
-        ...listed.where((s) => !common.contains(s)),
-      ];
+      final subjects = [...common, ...listed.where((s) => !common.contains(s))];
       if (subjects.length != 5 || !subjects.every(entry.value.containsKey)) {
         continue;
       }
@@ -206,10 +203,7 @@ extension TimedStudy on StudyController {
           ? inExamScope(m.questions.first, ExamScope.category)
           : hasExam && m.trackId == examTrack!['id'],
     );
-    return [
-      ...offered.where(isMyMock),
-      ...offered.where((m) => !isMyMock(m)),
-    ];
+    return [...offered.where(isMyMock), ...offered.where((m) => !isMyMock(m))];
   }
 
   bool get skipsHistory => state['settings']['historyCertified'] == true;
@@ -423,6 +417,8 @@ extension TimedStudy on StudyController {
           'due': due,
           'correct': correct,
           'confidence': attempt['confidence'],
+          'wrongCount':
+              (s['progress'][id]?['wrongCount'] ?? 0) + (correct ? 0 : 1),
           'count': ((s['progress'][id]?['count'] as int?) ?? 0) + 1,
           'lastStudied': dayKey(time),
         };

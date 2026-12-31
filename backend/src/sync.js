@@ -10,7 +10,7 @@ export const MAX_DAY_POINTS = 700;
 
 const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const whole = (v, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(v) && v >= 0 && v <= max;
-const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v);
 const text = (v, max) => typeof v === 'string' && v.length <= max;
 const only = (v, keys) => Object.keys(v).every(k => keys.includes(k));
 const number = (v, max) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
@@ -23,12 +23,16 @@ const settings = {
 };
 // Only what the next phone needs. Answers, names and e-mail are not accepted.
 const kinds = {
-  review: v => object(v) && only(v, ['s', 'd', 'c', 'f', 'n', 'l']) && whole(v.s, 4) && day(v.d) &&
-    typeof v.c === 'boolean' && ['sure', 'unsure', 'unknown'].includes(v.f) && whole(v.n, 1e6) && (v.l === undefined || day(v.l)),
+  review: v => object(v) && only(v, ['s', 'd', 'c', 'f', 'n', 'l', 'w']) && whole(v.s, 4) && day(v.d) &&
+    typeof v.c === 'boolean' && ['sure', 'unsure', 'unknown'].includes(v.f) && whole(v.n, 1e6) && (v.w === undefined || whole(v.w, v.n)) && (v.l === undefined || day(v.l)),
   star: v => v === true,
   // Short codes of the questions that earned a point on one day.
   points: (v, key) => day(key) && Array.isArray(v) && v.length > 0 && v.length <= MAX_DAY_POINTS &&
     v.every(c => typeof c === 'string' && /^[\w-]{8}$/.test(c)) && new Set(v).size === v.length,
+  pin: v => v === true,
+  resume: v => object(v) && only(v, ['i', 'h']) && whole(v.i, 9999) && typeof v.h === 'string' && /^[\w-]{8}$/.test(v.h),
+  day: (v, key) => day(key.slice(0, 10)) && /^:[\w-]{8}$/.test(key.slice(10)) &&
+    object(v) && only(v, ['n', 'c', 'u']) && whole(v.n, 1e6) && v.n > 0 && whole(v.c, v.n) && whole(v.u, v.n),
   paper: v => v === true,
   setting: (v, key) => Object.hasOwn(settings, key) && settings[key](v),
   mock: v => object(v) && only(v, ['title', 'profile', 'paperId', 'finishedAt', 'score', 'thresholdMet', 'expired', 'usedMs', 'subjects']) &&

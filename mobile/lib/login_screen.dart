@@ -183,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         showApple
                             ? 'Apple 로그인은 연결 준비 중입니다. 지금은 게스트로 시작해 주세요.'
                             : (session?.supported ?? false) && syncOn
-                            ? '로그인하면 복습 상태·학습 포인트·즐겨찾기·내 시험 설정·모의고사 점수가 계정에 저장되어 다른 기기에서도 이어집니다. 이 기록은 미국에 있는 서버에 보관돼요.'
+                            ? '로그인하면 복습·일별 학습 요약·포인트·즐겨찾기·책장·이어 풀기 위치·시험 설정·모의고사 점수가 계정에 저장되어 다른 기기에서도 이어집니다. 이 기록은 미국에 있는 서버에 보관돼요.'
                             : (session?.supported ?? false)
                             ? 'Google 계정으로 연결할 수 있습니다. 학습 기록은 이 기기에 저장됩니다.'
                             : 'Google 로그인은 연결 준비 중입니다.',
@@ -245,7 +245,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                     const SizedBox(height: 18),
                     const Text(
-                      '앱 삭제·기기 분실 시 백업이 없으면 기록을 복구하기 어렵습니다. 마이페이지에서 백업 파일을 보관해 주세요.',
+                      '앱을 삭제하거나 기기를 잃어버리면 게스트 기록을 복구할 수 없어요.',
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 13, height: 1.6),
                     ),

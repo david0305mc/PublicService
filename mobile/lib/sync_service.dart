@@ -42,8 +42,6 @@ class SyncService extends ChangeNotifier {
   int _failures = 0;
   int _epoch = 0;
   bool _disposed = false;
-  bool _hadSession = false;
-  int _mocks = 0;
 
   bool get enabled => api != null;
   bool get connected => _token != null;
@@ -68,7 +66,6 @@ class SyncService extends ChangeNotifier {
     if (!enabled || identical(_controller, controller)) return;
     _controller?.removeListener(_watch);
     _controller = controller..addListener(_watch);
-    _remember();
     final account = controller.account;
     if (account == null) return;
     restoring = true;
@@ -84,18 +81,15 @@ class SyncService extends ChangeNotifier {
     if (connected) onForeground();
   }
 
-  void _remember() {
-    _hadSession = _controller!.session != null;
-    _mocks = _controller!.mockHistory.length;
-  }
-
-  // A finished paper, review or mock exam is a good moment to upload.
+  // Batch all core changes, including a single bookmark or goal change.
+  // A running exchange schedules its own follow-up. Respect retry backoff.
   void _watch() {
-    final finished =
-        _hadSession && _controller!.session == null ||
-        _controller!.mockHistory.length > _mocks;
-    _remember();
-    if (finished && pending > 0) _schedule();
+    if (pending > 0 &&
+        _running == null &&
+        !(_timer?.isActive ?? false) &&
+        status == SyncStatus.ready) {
+      _schedule();
+    }
     notifyListeners();
   }
 
@@ -254,7 +248,6 @@ class SyncService extends ChangeNotifier {
       await c.openAccount(session.account);
       if (epoch != _epoch) throw const SyncException(SyncProblem.login);
       _token = session.token;
-      _remember();
     } catch (_) {
       if (epoch == _epoch) _set(before);
       rethrow;
@@ -282,7 +275,6 @@ class SyncService extends ChangeNotifier {
       unawaited(api!.closeSession(token).catchError((Object _) {}));
     }
     await c.closeAccount();
-    _remember();
     _set(SyncStatus.signedOut);
   }
 
@@ -297,7 +289,6 @@ class SyncService extends ChangeNotifier {
     await api!.deleteAccount(token, account);
     _stop();
     await c.removeAccount(keepRecords: keepRecords);
-    _remember();
     _set(SyncStatus.signedOut);
     try {
       await sessions.delete(account);

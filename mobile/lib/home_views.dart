@@ -1,12 +1,6 @@
 part of 'main.dart';
 
 extension _HomeLibraryViews on _HomeState {
-  String get backupLabelV2 {
-    if (c.lastBackupAt == null) return '아직 만든 백업 파일이 없어요';
-    final at = DateTime.fromMillisecondsSinceEpoch(c.lastBackupAt!);
-    return '마지막 백업 파일 생성 · ${dayKey(at)} ${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
-  }
-
   Future<void> chooseExamV2() async {
     if (c.bank.tracks.isEmpty) return;
     final choice = await Navigator.push<ExamSelection>(
@@ -20,61 +14,6 @@ extension _HomeLibraryViews on _HomeState {
     );
     if (choice == null || !mounted) return;
     await perform(() => c.configureExam(choice.trackId, choice.sources));
-  }
-
-  Widget profileCardV2() => panel(
-    ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const CircleAvatar(
-        backgroundColor: Color(0xFFE5EFE7),
-        child: Icon(Icons.flag_outlined, color: pine),
-      ),
-      title: Text(
-        c.examTitle,
-        style: const TextStyle(fontWeight: FontWeight.w800),
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: 5),
-        child: Text(
-          c.examConfigured
-              ? '내 시험 기출부터 모아볼 수 있어요'
-              : '직렬과 시행처를 고르면 맞는 자료부터 보여드려요',
-          style: const TextStyle(fontSize: 13, height: 1.5),
-        ),
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: c.busy ? null : chooseExamV2,
-    ),
-  );
-
-  Widget summaryPanelV2() {
-    final correct = c.attempts.where((a) => a['correct'] == true).length;
-    return panel(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              const Expanded(
-                child: Text(
-                  '쌓아온 공부',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                ),
-              ),
-              TextButton(onPressed: showStats, child: const Text('자세히')),
-            ],
-          ),
-          Text(
-            '${c.progress.length}문제 학습 · ${c.attempts.isEmpty ? '정답률 집계 전' : '정답률 ${(correct * 100 / c.attempts.length).round()}%'}',
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '내 책장 ${c.savedPapers.length}권 · 오답 ${wrong.length}문제',
-            style: const TextStyle(color: pine),
-          ),
-        ],
-      ),
-    );
   }
 
   Widget sectionV2(
@@ -199,15 +138,8 @@ extension _HomeLibraryViews on _HomeState {
   );
 
   Widget homeStats(DateTime now) {
-    final attempts = c.attempts;
-    final correct = attempts.where((a) => a['correct'] == true).length;
-    final days = attempts.map((a) => a['day']).toSet();
-    // Keep yesterday's streak until the learner has missed a full day.
-    final end = days.contains(dayKey(now)) ? now.day : now.day - 1;
-    var streak = 0;
-    while (days.contains(dayKey(DateTime(now.year, now.month, end - streak)))) {
-      streak++;
-    }
+    final totals = _Totals(studyDays(c.state), now);
+    final streak = totals.streak;
     Widget metric(IconData icon, Color color, String label, String value) =>
         Expanded(
           child: Column(
@@ -258,9 +190,7 @@ extension _HomeLibraryViews on _HomeState {
                 Icons.track_changes_rounded,
                 pine,
                 '정답률',
-                attempts.isEmpty
-                    ? '—'
-                    : '${(100 * correct / attempts.length).round()}%',
+                totals.all.accuracy,
               ),
               metric(
                 Icons.stars_rounded,
@@ -283,11 +213,13 @@ extension _HomeLibraryViews on _HomeState {
   Widget dashboardV2(List<Question> review, int otherDue) {
     final now = DateTime.now();
     final day = dayKey(now);
-    final today = c.attempts
-        .where((a) => a['day'] == day)
-        .map((a) => a['questionId'])
-        .toSet()
-        .length;
+    // A question studied on two phones still counts once towards today's goal.
+    final today = {
+      for (final a in c.attempts)
+        if (a['day'] == day) a['questionId'],
+      for (final e in c.progress.entries)
+        if (e.value['lastStudied'] == day) e.key,
+    }.length;
     final goal = c.state['settings']['dailyGoal'] as int;
     final progress = (today / goal).clamp(0.0, 1.0);
     final batch = review.take(goal).toList();

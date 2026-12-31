@@ -23,7 +23,7 @@ export function createWorker(verify = authenticate) {
       if (request.method !== methods[pathname]) return Response.json({error:'METHOD_NOT_ALLOWED',requestId},{status:405,headers:{...headers,allow:methods[pathname]}});
       if (search) throw new ApiError(400, 'QUERY_NOT_SUPPORTED');
       if (pathname === '/healthz') return json({ok:true,service:'gongbu-api',environment:env.APP_ENV,version:env.APP_VERSION});
-      if (pathname === '/v1/config') return json({environment:env.APP_ENV,auth:authConfig(env),sessionDays:SESSION_DAYS,sync:{schemaVersion:2,mode:'changed-items',maxItems:MAX_ITEMS,maxBodyBytes:MAX_BODY_BYTES,dailyItems:DAILY_ITEMS}});
+      if (pathname === '/v1/config') return json({environment:env.APP_ENV,auth:authConfig(env),sessionDays:SESSION_DAYS,sync:{schemaVersion:3,mode:'changed-items',maxItems:MAX_ITEMS,maxBodyBytes:MAX_BODY_BYTES,dailyItems:DAILY_ITEMS}});
       if (pathname === '/readyz') {
         const db = env.DB.withSession('first-primary');
         const schema = await db.prepare("SELECT value FROM app_metadata WHERE key = 'schema_version'").first();

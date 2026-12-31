@@ -204,21 +204,4 @@ void main() {
       );
     },
   );
-
-  test(
-    'backup creation date stays on this device and survives import and restart',
-    () async {
-      final storage = MemoryStorage();
-      final c = await StudyController.load(storage, bank);
-      final at = DateTime(2026, 12, 26, 18);
-      await c.markBackupCreated(now: at);
-      expect(c.lastBackupAt, at.millisecondsSinceEpoch);
-      expect(c.export(), isNot(contains('lastBackupAt')));
-      await c.restore(jsonEncode(initialState()));
-      expect(
-        (await StudyController.load(storage, bank)).lastBackupAt,
-        at.millisecondsSinceEpoch,
-      );
-    },
-  );
 }
