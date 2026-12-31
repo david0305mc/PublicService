@@ -2433,3 +2433,9 @@
 - [2020-07-11 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777)와 [2020-07-20 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2020-management.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 18문항, 선지 해설 72개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
 - 앱 mobile-6316039b2ef7de734df1, 기존 18,590문항 원장 유지, 총 18,608문항. 9급 누적 13,709개. Python 155개, Node 5개, Flutter 1122개(360 폭 포함), 이미지 4,630개 및 웹 고정 4,291개 검사 통과.
 - 보류: 4번 제7차 국가산림자원조사 현지조사 지침서 원문을 확인하지 못함; 7번 지위지수곡선의 대체 적용을 정한 별표 원문을 확인하지 못함 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 345개 번호에 무효 문항 포함. 다음은 2020 국가직 네트워크보안 가책형 1번.
+
+### 2020년 국가직 네트워크보안 가책형
+
+- [2020-07-11 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777)와 [2020-07-20 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782) 2쪽, [검토 원장](mobile/content/reviews/nine-national-2020-network.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
+- 앱 mobile-9743f8b0d42145a81aea, 기존 18,608문항 원장 유지, 총 18,628문항. 9급 누적 13,729개. Python 155개, Node 5개, Flutter 1123개(360 폭 포함), 이미지 4,630개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 325개 번호에 무효 문항 포함. 다음은 2020 국가직 형사소송법 가책형 1번.
