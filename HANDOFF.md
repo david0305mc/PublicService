@@ -2415,3 +2415,9 @@
 - [2020-07-11 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777)와 [2020-07-20 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2020-landscape.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 18문항, 선지 해설 72개, 그림 0개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
 - 앱 mobile-5fd12a7f20a6a7c19d41, 기존 18,532문항 원장 유지, 총 18,550문항. 9급 누적 13,651개. Python 155개, Node 5개, Flutter 1119개(360 폭 포함), 이미지 4,623개 및 웹 고정 4,291개 검사 통과.
 - 보류: 14번 시험일 시행 조경공사 표준시방서 원문을 확인하지 못함; 16번 시험일 시행 시설물 유지관리 시방서 원문을 확인하지 못함 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 403개 번호에 무효 문항 포함. 다음은 2020 국가직 조경계획및설계 가책형 1번.
+
+### 2020년 국가직 조경계획및설계 가책형
+
+- [2020-07-11 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3777)와 [2020-07-20 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3782) 3쪽, [검토 원장](mobile/content/reviews/nine-national-2020-landscapeplan.json) 대조. 공식 ZIP·원본·정답 해시와 독립 추출 결과 확인. 20문항, 선지 해설 80개, 그림 7개 수록. 공공데이터포털 15168062 이용허락범위 제한 없음. 시험일 시행 법령 조문 대조. 별표와 고시 원문은 따로 열지 않음
+- 앱 mobile-32e6536cb45cb1ec6436, 기존 18,550문항 원장 유지, 총 18,570문항. 9급 누적 13,671개. Python 155개, Node 5개, Flutter 1120개(360 폭 포함), 이미지 4,630개 및 웹 고정 4,291개 검사 통과.
+- 과목 내 보류 없음. 전문감수·현행 전수검토 미완료. 2021·2020년 미수록 383개 번호에 무효 문항 포함. 다음은 2020 국가직 기계일반 가책형 1번.
