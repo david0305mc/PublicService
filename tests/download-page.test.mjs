@@ -20,6 +20,7 @@ test('download page follows a new public release without a website rebuild', asy
   for (const version of ['0.7.1', '0.7.2']) {
     const doc = await page(async () => ({ok: true, json: async () => ({
       tag_name: `android-v${version}-39-build123`, draft: false, prerelease: false,
+      published_at: '2026-12-30T15:09:26Z',
       assets: [{name: 'smart-gichul.apk', state: 'uploaded', size: 85600000,
         digest: 'sha256:' + 'a'.repeat(64),
         browser_download_url: `https://github.com/david0305mc/PublicService/releases/download/android-v${version}-39-build123/smart-gichul.apk`}],
@@ -27,6 +28,9 @@ test('download page follows a new public release without a website rebuild', asy
     assert.equal(doc.querySelector('#apk-download').href, latest);
     assert.equal(doc.querySelector('[data-version]').textContent, version);
     assert.equal(doc.querySelector('[data-size]').textContent, '85.6 MB');
+    // Korean time: already the next day.
+    assert.equal(doc.querySelector('[data-updated]').textContent, '업데이트 2026.12.31 00:09 · 빌드 123');
+    assert.equal(doc.querySelector('[data-updated]').hidden, false);
     assert.equal(doc.querySelector('#apk-checksum').textContent, 'a'.repeat(64));
   }
 });
@@ -36,5 +40,6 @@ test('download page keeps the permanent APK link when GitHub metadata is unavail
     const doc = await page(fetch);
     assert.equal(doc.querySelector('#apk-download').href, latest);
     assert.equal(doc.querySelector('[data-version]').textContent, '최신 공개 버전');
+    assert.equal(doc.querySelector('[data-updated]').hidden, true);
   }
 });

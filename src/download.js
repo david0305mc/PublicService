@@ -22,8 +22,20 @@ try {
       && item.browser_download_url.startsWith(`https://github.com/${repository}/releases/download/`)
       && item.browser_download_url.endsWith('/smart-gichul.apk'));
     if (asset && !release.draft && !release.prerelease) {
-      const version = /^android-v(\d+\.\d+\.\d+)-(\d+)-build\d+$/.exec(release.tag_name);
+      const version = /^android-v(\d+\.\d+\.\d+)-(\d+)-build(\d+)$/.exec(release.tag_name);
       document.querySelector('[data-version]').textContent = version ? version[1] : '최신 공개 버전';
+      const published = new Date(release.published_at);
+      if (release.published_at && !Number.isNaN(published.getTime())) {
+        // Always Korean time, whatever the visitor's device is set to.
+        const part = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Seoul', hourCycle: 'h23', year: 'numeric', month: '2-digit',
+          day: '2-digit', hour: '2-digit', minute: '2-digit',
+        }).formatToParts(published).map(({type, value}) => [type, value]));
+        const updated = document.querySelector('[data-updated]');
+        updated.textContent = `업데이트 ${part.year}.${part.month}.${part.day} ${part.hour}:${part.minute}`
+          + (version ? ` · 빌드 ${version[3]}` : '');
+        updated.hidden = false;
+      }
       if (Number.isFinite(asset.size) && asset.size > 0) {
         document.querySelector('[data-size]').textContent = `${(asset.size / 1e6).toFixed(1)} MB`;
       }
