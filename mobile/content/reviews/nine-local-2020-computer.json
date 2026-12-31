@@ -1,0 +1,321 @@
+{
+  "year": 2020,
+  "examType": "local",
+  "examId": "local-9-2020",
+  "examDate": "2020-06-13",
+  "answerPublished": "2020-06-22",
+  "booklet": "B",
+  "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+  "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+  "format": "hwp",
+  "sourceFile": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+  "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+  "stagingFile": "data/staging/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42/questions.json",
+  "stagingSha256": "c75ee85d339b31c0fb83e7f435b03c3b35801ec2c671a54656dc31d23e9ea2a5",
+  "subjectName": "컴퓨터일반",
+  "subjectId": "computer",
+  "catalogUrl": "https://www.data.go.kr/data/15168062/fileData.do",
+  "termsNote": "이용허락범위 제한 없음",
+  "answerFile": "public/exams/local-2020-answers.pdf",
+  "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+  "answerPage": 3,
+  "answers": [
+    2,
+    4,
+    2,
+    4,
+    1,
+    2,
+    1,
+    3,
+    3,
+    1,
+    4,
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    4,
+    1
+  ],
+  "checkedAt": "2026-12-31",
+  "expertReviewed": false,
+  "currentStandardReviewed": false,
+  "layout": {
+    "figures": [
+      [
+        "BinData/BIN0001.tif",
+        "1da06774f38ead7f344b961fa1cf8e6a8479f3ec80b880f9b52033c66d364ec9",
+        19,
+        "prompt"
+      ]
+    ],
+    "native": 1,
+    "alts": {
+      "19": [
+        "이진검색트리. 루트는 13이고 왼쪽 자식은 6, 오른쪽 자식은 28이다. 6의 왼쪽 자식은 1이다. 28의 왼쪽 자식은 17, 오른쪽 자식은 43이다. 43의 왼쪽 자식은 41, 오른쪽 자식은 51이다. 41의 왼쪽 자식은 30, 30의 오른쪽 자식은 37, 37의 왼쪽 자식은 32다. 51의 오른쪽 자식은 62다."
+      ]
+    },
+    "equations": {
+      "rmπ_AGE>20 (σ_SNO,NAME (STUDENT))": "π_{AGE>20}(σ_{SNO,NAME}(STUDENT))"
+    },
+    "lines": [
+      {
+        "number": 14,
+        "paragraph": 1,
+        "before": [
+          "FROM",
+          "WHERE"
+        ]
+      },
+      {
+        "number": 18,
+        "paragraph": 1,
+        "before": [
+          "수신측:"
+        ]
+      }
+    ],
+    "replacements": [
+      {
+        "number": 9,
+        "target": 0,
+        "paragraph": 1,
+        "source": "int func (int n) {        //재귀 함수\n    if (n == 0)\n        return 1;\n    else\n        return n * func (n – 1);\n}\nint iter_func (int n) {        //반복 함수\n    int f = 1;\n    while ( ㉠ )\n        ㉡\n    return f;\n}",
+        "text": "int func (int n) {        //재귀 함수\n    if (n == 0)\n        return 1;\n    else\n        return n * func (n – 1);\n}\nint iter_func (int n) {        //반복 함수\n    int f = 1;\n    while ( ㉠ )\n        ㉡\n    return f;\n}"
+      },
+      {
+        "number": 20,
+        "target": 0,
+        "paragraph": 1,
+        "source": "#include<stdio.h>\n#include<stdlib.h>\n#include<unistd.h>\n#include<sys/types.h>\n#include<errno.h>\n#include<sys/wait.h>\nint main(void) {\n    int i=0, v=1, n=5;\n    pid_t pid;\n    pid = fork();\n    if( pid < 0 ) {\n        for(i=0; i<n; i++) v+=(i+1);\n        printf(\"c = %d \", v);\n    } else if( pid == 0 ) {\n        for(i=0; i<n; i++) v*=(i+1);\n        printf(\"b = %d \", v);\n    } else {\n        wait(NULL);\n        for(i=0; i<n; i++) v+=1;\n        printf(\"a = %d \", v);\n    }\n    return 0;\n}",
+        "text": "#include<stdio.h>\n#include<stdlib.h>\n#include<unistd.h>\n#include<sys/types.h>\n#include<errno.h>\n#include<sys/wait.h>\nint main(void) {\n    int i=0, v=1, n=5;\n    pid_t pid;\n    pid = fork();\n    if( pid < 0 ) {\n        for(i=0; i<n; i++) v+=(i+1);\n        printf(\"c = %d \", v);\n    } else if( pid == 0 ) {\n        for(i=0; i<n; i++) v*=(i+1);\n        printf(\"b = %d \", v);\n    } else {\n        wait(NULL);\n        for(i=0; i<n; i++) v+=1;\n        printf(\"a = %d \", v);\n    }\n    return 0;\n}"
+      }
+    ]
+  },
+  "solutions": [
+    {
+      "number": 1,
+      "unit": "언어의 번역 방식",
+      "summary": "C 언어는 컴파일러로 원시 프로그램 전체를 기계어로 번역한 뒤 실행한다. 인터프리터 방식의 언어가 아니다.",
+      "choiceNotes": [
+        "브라우저가 코드를 해석하며 실행한다.",
+        "컴파일 방식의 대표적인 언어다.",
+        "한 줄씩 해석하여 실행하는 언어로 알려져 있다.",
+        "식을 입력하면 바로 해석하여 결과를 낸다."
+      ]
+    },
+    {
+      "number": 2,
+      "unit": "라운드 로빈 스케줄링",
+      "summary": "라운드 로빈은 응답시간을 고르게 하는 데 알맞다. 문맥 교환이 잦으므로 FIFO보다 처리량이 높다고 할 수 없다.",
+      "choiceNotes": [
+        "시간이 끝나면 CPU를 빼앗는다.",
+        "모든 프로세스가 같은 시간을 차례로 쓴다.",
+        "교환이 잦아져 관리에 드는 시간이 늘어난다.",
+        "문맥 교환의 부담 때문에 처리량은 떨어질 수 있다."
+      ]
+    },
+    {
+      "number": 3,
+      "unit": "병렬처리의 한계",
+      "summary": "암달의 법칙은 병렬로 바꿀 수 없는 부분이 전체 속도 향상의 한계를 정한다고 본다.",
+      "choiceNotes": [
+        "집적회로의 트랜지스터 수가 일정 기간마다 늘어난다는 내용이다.",
+        "순차 부분이 남아 있어 속도 향상에 한계가 있다.",
+        "문제의 크기를 키우면 병렬처리의 효과가 커진다는 내용이다.",
+        "프로그램과 데이터를 같은 기억장치에 두는 구조다."
+      ]
+    },
+    {
+      "number": 4,
+      "unit": "교착상태의 조건",
+      "summary": "순환 대기는 마지막 프로세스도 첫 프로세스가 점유한 자원을 기다려 고리를 이루는 것이다. 마지막 프로세스가 대기하지 않으면 고리가 끊어진다.",
+      "choiceNotes": [
+        "한 번에 한 프로세스만 자원을 쓰는 조건이다.",
+        "자원을 가진 채 다른 자원을 기다리는 조건이다.",
+        "자원을 강제로 빼앗을 수 없는 조건이다.",
+        "마지막 프로세스도 자원을 기다려야 한다."
+      ]
+    },
+    {
+      "number": 5,
+      "unit": "명령어 수준의 병렬처리",
+      "summary": "슈퍼스칼라는 여러 개의 실행 유닛을 두고 한 사이클에 여러 명령어를 동시에 실행하는 CPU 구조다.",
+      "choiceNotes": [
+        "하드웨어가 함께 실행할 명령어를 골라 처리한다.",
+        "조건 분기의 방향을 미리 짐작하는 기법이다.",
+        "컴파일러가 여러 연산을 하나의 긴 명령어로 묶는 방식이다.",
+        "하나의 명령어로 여러 데이터를 처리하는 방식이다."
+      ]
+    },
+    {
+      "number": 6,
+      "unit": "평균 기억장치 접근시간",
+      "summary": "평균 접근시간은 20 × 0.8 ＋ 150 × 0.2 ＝ 16 ＋ 30 ＝ 46 ns다.",
+      "choiceNotes": [
+        "바른 값보다 14 ns 짧게 구한 값이다.",
+        "적중률과 실패율로 두 접근시간을 평균한 값이다.",
+        "적중률과 실패율을 바꾸어 계산한 값이다.",
+        "두 접근시간을 그대로 더한 값이다."
+      ]
+    },
+    {
+      "number": 7,
+      "unit": "아날로그 컴퓨터",
+      "summary": "아날로그 컴퓨터는 전압이나 온도처럼 이어진 물리량을 입력으로 받는다. 부호와 숫자, 문자는 디지털 컴퓨터의 입력이다.",
+      "choiceNotes": [
+        "디지털 컴퓨터의 입력형식을 적었다.",
+        "연속된 값을 곡선이나 그래프로 보여 준다.",
+        "미적분의 연산에 알맞고 결과가 빨리 나온다.",
+        "연산 증폭기 등을 써서 회로를 만든다."
+      ]
+    },
+    {
+      "number": 8,
+      "unit": "RAID의 단계",
+      "summary": "RAID-4는 데이터를 블록 단위로 나누고 패리티 디스크를 따로 둔다. 비트 단위로 나누는 것은 RAID-2다.",
+      "choiceNotes": [
+        "속도는 빠르지만 한 디스크가 고장 나면 복구하지 못한다.",
+        "같은 내용을 두 디스크에 저장한다.",
+        "비트 단위가 아니라 블록 단위로 나눈다.",
+        "패리티를 나누어 두어 한 디스크에 몰리지 않는다."
+      ]
+    },
+    {
+      "number": 9,
+      "unit": "재귀 함수와 반복 함수",
+      "summary": "n이 0보다 큰 동안 f에 n을 곱하고 n을 1씩 줄인다. n이 0이 되면 멈추며 이때 f는 n!이다.",
+      "choiceNotes": [
+        "양수 n에서는 처음부터 반복하지 않아 1을 돌려준다.",
+        "조건이 거꾸로이고 n도 늘어난다.",
+        "n, n－1, …, 1을 차례로 곱한다.",
+        "n이 계속 커져 바른 값에서 멈추지 못한다."
+      ]
+    },
+    {
+      "number": 10,
+      "unit": "데이터의 종류",
+      "summary": "웹문서에서 긁어 온 텍스트는 정해진 구조가 없는 비정형 데이터다. 정형 데이터는 표처럼 형식이 정해진 데이터다.",
+      "choiceNotes": [
+        "대표적인 비정형 데이터에 해당한다.",
+        "태그로 구조를 나타내는 반정형 데이터다.",
+        "데이터 안에 구조를 설명하는 정보가 들어 있다.",
+        "크고 구조가 일정하지 않은 데이터를 다루기 좋다."
+      ]
+    },
+    {
+      "number": 11,
+      "unit": "페이지 부재율과 스래싱",
+      "summary": "다중 프로그램의 정도가 지나치게 높으면 프로세스마다 쓸 프레임이 모자란다. 페이지 교체가 잦아져 스래싱이 늘어난다.",
+      "choiceNotes": [
+        "부재율이 크면 스래싱이 더 많이 일어난다.",
+        "잦은 페이지 부재가 스래싱의 원인이다.",
+        "스래싱이 일어나면 페이지 부재율이 높다.",
+        "프레임이 부족해져 교체에 시간을 다 쓴다."
+      ]
+    },
+    {
+      "number": 12,
+      "unit": "전자상거래의 정보시스템",
+      "summary": "원료의 조달부터 생산, 유통, 판매까지 공급사슬 전체를 통합하고 최적화하는 것은 SCM이다.",
+      "choiceNotes": [
+        "한 기업 안의 자원을 통합하여 관리하는 시스템이다.",
+        "기업 사이에 문서를 표준 형식의 전자 자료로 주고받는 것이다.",
+        "공급사슬 전체를 하나로 이어 관리한다.",
+        "조직이 가진 지식을 모으고 나누는 시스템이다."
+      ]
+    },
+    {
+      "number": 13,
+      "unit": "프로토콜의 계층",
+      "summary": "SMTP는 전자우편을 보내는 프로토콜로 응용 계층에 속한다. 데이터링크 계층이라는 연결이 틀렸다.",
+      "choiceNotes": [
+        "웹 문서를 주고받는 응용 계층의 프로토콜이다.",
+        "SMTP는 데이터링크 계층이 아니라 응용 계층에 있다.",
+        "패킷의 주소 지정과 경로 선택에 쓰인다.",
+        "비연결형 전송을 제공하는 전송 계층의 프로토콜이다."
+      ]
+    },
+    {
+      "number": 14,
+      "unit": "SQL과 관계대수",
+      "summary": "WHERE 절의 조건 AGE > 20은 셀렉트 σ로, SELECT 절의 SNO와 NAME은 프로젝트 π로 옮긴다. 먼저 행을 고른 뒤 열을 뽑는다.",
+      "choiceNotes": [
+        "σ와 π에 붙일 내용을 서로 바꾸었다.",
+        "조건으로 행을 고르고 두 속성을 뽑아낸다.",
+        "먼저 두 속성만 뽑으면 AGE가 없어 조건을 적용할 수 없다.",
+        "π에는 조건이 아니라 속성의 목록이 와야 한다."
+      ]
+    },
+    {
+      "number": 15,
+      "unit": "OSI 참조 모델",
+      "summary": "전송 계층은 양 끝의 프로세스 사이에서 메시지를 전달하고 흐름과 오류를 제어한다. 연결형과 비연결형의 서비스를 제공한다.",
+      "choiceNotes": [
+        "이웃한 두 노드 사이의 전송을 맡는다.",
+        "패킷의 경로를 정하여 목적지까지 보낸다.",
+        "TCP와 UDP가 이 계층의 두 운용모드를 보여 준다.",
+        "사용자가 쓰는 프로그램에 네트워크 서비스를 제공한다."
+      ]
+    },
+    {
+      "number": 16,
+      "unit": "소프트웨어 개발 언어",
+      "summary": "Kotlin은 JVM에서 동작하는 범용 언어로 안드로이드 앱 개발 등에 널리 쓴다. 게임 개발 전용 언어가 아니다.",
+      "choiceNotes": [
+        "마이크로소프트가 닷넷과 함께 내놓은 언어다.",
+        "변수의 타입을 실행할 때 정한다.",
+        "게임 전용이 아니라 범용 프로그래밍 언어다.",
+        "바이트코드로 컴파일하여 JVM이 있는 곳에서 실행한다."
+      ]
+    },
+    {
+      "number": 17,
+      "unit": "시스템 관점과 도구",
+      "summary": "자료 흐름도는 자료가 어떤 기능을 거쳐 처리되는지 보여 주는 기능 관점의 도구다.",
+      "choiceNotes": [
+        "시간에 따른 사건의 차례를 나타낸다.",
+        "동적 관점이 아니라 기능 관점의 도구다.",
+        "사건에 따라 상태가 바뀌는 모습을 나타낸다.",
+        "동시에 일어나는 사건과 상태의 변화를 나타낸다."
+      ]
+    },
+    {
+      "number": 18,
+      "unit": "오류 검출 방법",
+      "summary": "n＋1비트의 제수로 모듈로-2 나눗셈을 하고 n비트의 나머지를 붙이는 방법은 순환 중복 검사(CRC)다.",
+      "choiceNotes": [
+        "문자마다 패리티 비트를 하나씩 붙이는 방법이다.",
+        "블록의 같은 자리 비트를 모아 패리티를 만드는 방법이다.",
+        "나머지가 0인지를 보고 오류를 가려낸다.",
+        "데이터를 더한 값의 보수를 붙여 검사하는 방법이다."
+      ]
+    },
+    {
+      "number": 19,
+      "unit": "이진검색트리의 삭제",
+      "summary": "28의 오른쪽 서브트리에서 가장 작은 원소는 30이다. 30이 28의 자리로 가면 30의 오른쪽 자식이던 37이 41의 왼쪽 자식이 된다.",
+      "choiceNotes": [
+        "트리의 루트로 자리가 바뀌지 않는다.",
+        "28의 자리에 온 30의 왼쪽 자식으로 남는다.",
+        "37의 왼쪽 자식으로 그대로 남는다.",
+        "30이 빠진 자리를 이어받는다."
+      ]
+    },
+    {
+      "number": 20,
+      "unit": "fork 시스템 호출",
+      "summary": "자식은 v에 1부터 5까지를 곱하여 120을 출력한다. 부모는 wait로 자식이 끝나기를 기다린 뒤 v에 1을 다섯 번 더해 6을 출력한다.",
+      "choiceNotes": [
+        "자식의 출력이 먼저 나오고 부모의 출력이 뒤를 잇는다.",
+        "pid가 음수일 때의 출력인 c는 나오지 않는다.",
+        "부모는 c가 아니라 a를 출력한다.",
+        "fork에 성공했으므로 c의 출력은 없다."
+      ]
+    }
+  ]
+}

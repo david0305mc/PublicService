@@ -1,0 +1,4159 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2020-local-computer-01",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "언어의 번역 방식",
+      "prompt": "인터프리터(Interpreter) 방식의 언어로 옳지 않은 것은?",
+      "options": [
+        "JavaScript",
+        "C",
+        "Basic",
+        "LISP"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "인터프리터("
+            },
+            {
+              "type": "text",
+              "text": "Interpreter) "
+            },
+            {
+              "type": "text",
+              "text": "방식의 언어로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "JavaScript"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "C"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Basic"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "LISP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "인터프리터(Interpreter) 방식의 언어로 옳지 않은 것은?\n①JavaScript\n②C\n③Basic\n④LISP",
+      "answer": 1,
+      "explanation": "C 언어는 컴파일러로 원시 프로그램 전체를 기계어로 번역한 뒤 실행한다. 인터프리터 방식의 언어가 아니다.",
+      "choiceNotes": [
+        "브라우저가 코드를 해석하며 실행한다.",
+        "컴파일 방식의 대표적인 언어다.",
+        "한 줄씩 해석하여 실행하는 언어로 알려져 있다.",
+        "식을 입력하면 바로 해석하여 결과를 낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 1,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-02",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "라운드 로빈 스케줄링",
+      "prompt": "CPU 스케줄링 기법 중 라운드 로빈(Round Robin) 방식에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "선점 스케줄링 기법이다.",
+        "여러 프로세스에 일정한 시간을 할당한다.",
+        "시간할당량이 작으면 문맥 교환수와 오버헤드가 증가한다.",
+        "FIFO(First-In-First-Out) 방식 대비 높은 처리량을 제공한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "CPU "
+            },
+            {
+              "type": "text",
+              "text": "스케줄링 기법 중 라운드 로빈("
+            },
+            {
+              "type": "text",
+              "text": "Round Robin) "
+            },
+            {
+              "type": "text",
+              "text": "방식에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "선점 스케줄링 기법이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "여러 프로세스에 일정한 시간을 할당한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "시간할당량이 작으면 문맥 교환수와 오버헤드가 증가한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "FIFO(First-In-First-Out) "
+              },
+              {
+                "type": "text",
+                "text": "방식 대비 높은 처리량을 제공한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "CPU 스케줄링 기법 중 라운드 로빈(Round Robin) 방식에 대한 설명으로 옳지 않은 것은?\n①선점 스케줄링 기법이다.\n②여러 프로세스에 일정한 시간을 할당한다.\n③시간할당량이 작으면 문맥 교환수와 오버헤드가 증가한다.\n④FIFO(First-In-First-Out) 방식 대비 높은 처리량을 제공한다.",
+      "answer": 3,
+      "explanation": "라운드 로빈은 응답시간을 고르게 하는 데 알맞다. 문맥 교환이 잦으므로 FIFO보다 처리량이 높다고 할 수 없다.",
+      "choiceNotes": [
+        "시간이 끝나면 CPU를 빼앗는다.",
+        "모든 프로세스가 같은 시간을 차례로 쓴다.",
+        "교환이 잦아져 관리에 드는 시간이 늘어난다.",
+        "문맥 교환의 부담 때문에 처리량은 떨어질 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 2,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-03",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "병렬처리의 한계",
+      "prompt": "프로세서의 수를 늘려도 속도를 개선하는 데 한계가 있다는 주장으로서, 병렬처리 프로세서의 성능 향상의 한계를 지적한 법칙은?",
+      "options": [
+        "무어의 법칙(Moore’s Law)",
+        "암달의 법칙(Amdahl’s Law)",
+        "구스타프슨의 법칙(Gustafson’s Law)",
+        "폰노이만 아키텍처(von Neumann Architecture)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "프로세서의 수를 늘려도 속도를 개선하는 데 한계가 있다는 "
+            },
+            {
+              "type": "text",
+              "text": "주장으로서, 병렬처리 프로세서의 성능 향상의 한계를 지적한 법칙은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "무어의 법칙("
+              },
+              {
+                "type": "text",
+                "text": "Moore"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "s Law)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "암달의 법칙("
+              },
+              {
+                "type": "text",
+                "text": "Amdahl"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "s Law)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "구스타프슨의 법칙("
+              },
+              {
+                "type": "text",
+                "text": "Gustafson"
+              },
+              {
+                "type": "text",
+                "text": "’"
+              },
+              {
+                "type": "text",
+                "text": "s Law)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "폰노이만 아키텍처("
+              },
+              {
+                "type": "text",
+                "text": "von Neumann Architecture)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "프로세서의 수를 늘려도 속도를 개선하는 데 한계가 있다는 주장으로서, 병렬처리 프로세서의 성능 향상의 한계를 지적한 법칙은?\n①무어의 법칙(Moore’s Law)\n②암달의 법칙(Amdahl’s Law)\n③구스타프슨의 법칙(Gustafson’s Law)\n④폰노이만 아키텍처(von Neumann Architecture)",
+      "answer": 1,
+      "explanation": "암달의 법칙은 병렬로 바꿀 수 없는 부분이 전체 속도 향상의 한계를 정한다고 본다.",
+      "choiceNotes": [
+        "집적회로의 트랜지스터 수가 일정 기간마다 늘어난다는 내용이다.",
+        "순차 부분이 남아 있어 속도 향상에 한계가 있다.",
+        "문제의 크기를 키우면 병렬처리의 효과가 커진다는 내용이다.",
+        "프로그램과 데이터를 같은 기억장치에 두는 구조다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 3,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-04",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "교착상태의 조건",
+      "prompt": "교착상태 발생의 조건에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "상호 배제 조건:  최소한 하나의 자원이 비공유 모드로 점유되며, 비공유 모드에서는 한 번에 한 프로세스만 해당 자원을 사용할 수 있다.",
+        "점유와 대기 조건:  프로세스는 최소한 하나의 자원을 점유한 채, 현재 다른 프로세스에 의해 점유된 자원을 추가로 얻기 위해 반드시 대기해야 한다.",
+        "비선점 조건:  프로세스에 할당된 자원은 사용이 끝날 때까지 다른 프로세스가 강제로 빼앗을 수 없다.",
+        "순환 대기 조건:  대기 체인 내 프로세스들의 집합에서 이전 프로세스는 다음 프로세스가 점유한 자원을 대기하고, 마지막 프로세스는 자원을 대기하지 않아야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "교착상태 발생의 조건에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "상호 배제 조건:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "최소한 하나의 자원이 비공유 모드로 점유되며, "
+              },
+              {
+                "type": "text",
+                "text": "비공유 모드에서는 한 번에 한 프로세스만 해당 자원을 "
+              },
+              {
+                "type": "text",
+                "text": "사용할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "점유와 대기 조건:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "프로세스는 최소한 하나의 자원을 "
+              },
+              {
+                "type": "text",
+                "text": "점유한 "
+              },
+              {
+                "type": "text",
+                "text": "채, 현재 다른 프로세스에 의해 점유된 자원을 추가로 얻기 "
+              },
+              {
+                "type": "text",
+                "text": "위해 반드시 대기해야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "비선점 조건:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "프로세스에 할당된 자원은 사용이 끝날 때까지 "
+              },
+              {
+                "type": "text",
+                "text": "다른 프로세스가 강제로 빼앗을 수 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "순환 대기 조건:"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "대기 체인 내 프로세스들의 집합에서 이전 "
+              },
+              {
+                "type": "text",
+                "text": "프로세스는 다음 프로세스가 점유한 자원을 대기하고, 마지막 "
+              },
+              {
+                "type": "text",
+                "text": "프로세스는 자원을 대기하지 않아야 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "교착상태 발생의 조건에 대한 설명으로 옳지 않은 것은?\n①상호 배제 조건:  최소한 하나의 자원이 비공유 모드로 점유되며, 비공유 모드에서는 한 번에 한 프로세스만 해당 자원을 사용할 수 있다.\n②점유와 대기 조건:  프로세스는 최소한 하나의 자원을 점유한 채, 현재 다른 프로세스에 의해 점유된 자원을 추가로 얻기 위해 반드시 대기해야 한다.\n③비선점 조건:  프로세스에 할당된 자원은 사용이 끝날 때까지 다른 프로세스가 강제로 빼앗을 수 없다.\n④순환 대기 조건:  대기 체인 내 프로세스들의 집합에서 이전 프로세스는 다음 프로세스가 점유한 자원을 대기하고, 마지막 프로세스는 자원을 대기하지 않아야 한다.",
+      "answer": 3,
+      "explanation": "순환 대기는 마지막 프로세스도 첫 프로세스가 점유한 자원을 기다려 고리를 이루는 것이다. 마지막 프로세스가 대기하지 않으면 고리가 끊어진다.",
+      "choiceNotes": [
+        "한 번에 한 프로세스만 자원을 쓰는 조건이다.",
+        "자원을 가진 채 다른 자원을 기다리는 조건이다.",
+        "자원을 강제로 빼앗을 수 없는 조건이다.",
+        "마지막 프로세스도 자원을 기다려야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 4,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-05",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "명령어 수준의 병렬처리",
+      "prompt": "CPU(중앙처리장치)의 성능 향상을 위해 한 명령어 사이클 동안 여러 개의 명령어를 동시에 처리할 수 있도록 설계한 CPU구조는?",
+      "options": [
+        "슈퍼스칼라(Superscalar)",
+        "분기 예측(Branch Prediction)",
+        "VLIW(Very Long Instruction Word)",
+        "SIMD(Single Instruction Multiple Data)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "CPU("
+            },
+            {
+              "type": "text",
+              "text": "중앙처리장치)의 성능 향상을 위해 한 명령어 사이클 동안 "
+            },
+            {
+              "type": "text",
+              "text": "여러 개의 명령어를 동시에 처리할 수 있도록 설계한 "
+            },
+            {
+              "type": "text",
+              "text": "CPU"
+            },
+            {
+              "type": "text",
+              "text": "구조는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "슈퍼스칼라("
+              },
+              {
+                "type": "text",
+                "text": "Superscalar)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "분기 예측("
+              },
+              {
+                "type": "text",
+                "text": "Branch Prediction)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "VLIW(Very Long Instruction Word)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SIMD(Single Instruction Multiple Data)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "CPU(중앙처리장치)의 성능 향상을 위해 한 명령어 사이클 동안 여러 개의 명령어를 동시에 처리할 수 있도록 설계한 CPU구조는?\n①슈퍼스칼라(Superscalar)\n②분기 예측(Branch Prediction)\n③VLIW(Very Long Instruction Word)\n④SIMD(Single Instruction Multiple Data)",
+      "answer": 0,
+      "explanation": "슈퍼스칼라는 여러 개의 실행 유닛을 두고 한 사이클에 여러 명령어를 동시에 실행하는 CPU 구조다.",
+      "choiceNotes": [
+        "하드웨어가 함께 실행할 명령어를 골라 처리한다.",
+        "조건 분기의 방향을 미리 짐작하는 기법이다.",
+        "컴파일러가 여러 연산을 하나의 긴 명령어로 묶는 방식이다.",
+        "하나의 명령어로 여러 데이터를 처리하는 방식이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 5,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-06",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "평균 기억장치 접근시간",
+      "prompt": "캐시기억장치 접근시간이 20 ns, 주기억장치 접근시간이 150 ns, 캐시기억장치 적중률이 80 %인 경우에 평균 기억장치 접근시간은? (단, 기억장치는 캐시와 주기억장치로만 구성된다)",
+      "options": [
+        "32 ns",
+        "46 ns",
+        "124 ns",
+        "170 ns"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "캐시기억장치 접근시간이 20"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ns, "
+            },
+            {
+              "type": "text",
+              "text": "주기억장치 접근시간이 150"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "ns, "
+            },
+            {
+              "type": "text",
+              "text": "캐시기억장치 적중률이 80"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "%인 경우에 평균 기억장치 접근시간은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, 기억장치는 캐시와 주기억장치로만 구성된다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "32"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "ns"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "46"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "ns"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "124"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "ns"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "170"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "ns"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "캐시기억장치 접근시간이 20 ns, 주기억장치 접근시간이 150 ns, 캐시기억장치 적중률이 80 %인 경우에 평균 기억장치 접근시간은? (단, 기억장치는 캐시와 주기억장치로만 구성된다)\n①32 ns\n②46 ns\n③124 ns\n④170 ns",
+      "answer": 1,
+      "explanation": "평균 접근시간은 20 × 0.8 ＋ 150 × 0.2 ＝ 16 ＋ 30 ＝ 46 ns다.",
+      "choiceNotes": [
+        "바른 값보다 14 ns 짧게 구한 값이다.",
+        "적중률과 실패율로 두 접근시간을 평균한 값이다.",
+        "적중률과 실패율을 바꾸어 계산한 값이다.",
+        "두 접근시간을 그대로 더한 값이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 6,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-07",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "아날로그 컴퓨터",
+      "prompt": "아날로그 컴퓨터에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "입력형식은 부호, 코드화된 숫자, 문자, 기호이다.",
+        "출력형식은 곡선, 그래프 등이다.",
+        "미적분 연산방식을 가지며, 정보처리속도가 빠르다.",
+        "증폭회로 등으로 회로 구성을 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "아날로그 컴퓨터에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "입력형식은 부호, 코드화된 숫자, 문자, 기호이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "출력형식은 곡선, 그래프 등이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "미적분 연산방식을 가지며, 정보처리속도가 빠르다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "증폭회로 등으로 회로 구성을 한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "아날로그 컴퓨터에 대한 설명으로 옳지 않은 것은?\n①입력형식은 부호, 코드화된 숫자, 문자, 기호이다.\n②출력형식은 곡선, 그래프 등이다.\n③미적분 연산방식을 가지며, 정보처리속도가 빠르다.\n④증폭회로 등으로 회로 구성을 한다.",
+      "answer": 0,
+      "explanation": "아날로그 컴퓨터는 전압이나 온도처럼 이어진 물리량을 입력으로 받는다. 부호와 숫자, 문자는 디지털 컴퓨터의 입력이다.",
+      "choiceNotes": [
+        "디지털 컴퓨터의 입력형식을 적었다.",
+        "연속된 값을 곡선이나 그래프로 보여 준다.",
+        "미적분의 연산에 알맞고 결과가 빨리 나온다.",
+        "연산 증폭기 등을 써서 회로를 만든다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 7,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-08",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "RAID의 단계",
+      "prompt": "RAID(Redundant Array of Inexpensive Disks)에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "RAID-0은 디스크 스트라이핑(Disk Striping) 방식으로 중복 저장과 오류 검출 및 교정이 없는 방식이다.",
+        "RAID-1은 디스크 미러링(Disk Mirroring) 방식으로 높은 신뢰도를 갖는다.",
+        "RAID-4는 데이터를 비트(bit) 단위로 여러 디스크에 분할하여 저장하는 방식이며, 별도의 패리티(parity) 디스크를 사용한다.",
+        "RAID-5는 별도의 패리티 디스크 대신 모든 디스크에 패리티 정보를 나누어 기록하는 방식이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "RAID(Redundant Array of Inexpensive Disks)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RAID-0"
+              },
+              {
+                "type": "text",
+                "text": "은 디스크 스트라이핑("
+              },
+              {
+                "type": "text",
+                "text": "Disk Striping) "
+              },
+              {
+                "type": "text",
+                "text": "방식으로 중복 "
+              },
+              {
+                "type": "text",
+                "text": "저장과 오류 검출 및 교정이 없는 방식이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RAID-1"
+              },
+              {
+                "type": "text",
+                "text": "은 디스크 미러링("
+              },
+              {
+                "type": "text",
+                "text": "Disk Mirroring) "
+              },
+              {
+                "type": "text",
+                "text": "방식으로 높은 "
+              },
+              {
+                "type": "text",
+                "text": "신뢰도를 갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RAID-4"
+              },
+              {
+                "type": "text",
+                "text": "는 데이터를 비트("
+              },
+              {
+                "type": "text",
+                "text": "bit) "
+              },
+              {
+                "type": "text",
+                "text": "단위로 여러 디스크에 분할하여 "
+              },
+              {
+                "type": "text",
+                "text": "저장하는 방식이며, 별도의 패리티("
+              },
+              {
+                "type": "text",
+                "text": "parity) "
+              },
+              {
+                "type": "text",
+                "text": "디스크를 사용한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "RAID-5"
+              },
+              {
+                "type": "text",
+                "text": "는 별도의 패리티 디스크 대신 모든 디스크에 패리티 "
+              },
+              {
+                "type": "text",
+                "text": "정보를 나누어 기록하는 방식이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "RAID(Redundant Array of Inexpensive Disks)에 대한 설명으로 옳지 않은 것은?\n①RAID-0은 디스크 스트라이핑(Disk Striping) 방식으로 중복 저장과 오류 검출 및 교정이 없는 방식이다.\n②RAID-1은 디스크 미러링(Disk Mirroring) 방식으로 높은 신뢰도를 갖는다.\n③RAID-4는 데이터를 비트(bit) 단위로 여러 디스크에 분할하여 저장하는 방식이며, 별도의 패리티(parity) 디스크를 사용한다.\n④RAID-5는 별도의 패리티 디스크 대신 모든 디스크에 패리티 정보를 나누어 기록하는 방식이다.",
+      "answer": 2,
+      "explanation": "RAID-4는 데이터를 블록 단위로 나누고 패리티 디스크를 따로 둔다. 비트 단위로 나누는 것은 RAID-2다.",
+      "choiceNotes": [
+        "속도는 빠르지만 한 디스크가 고장 나면 복구하지 못한다.",
+        "같은 내용을 두 디스크에 저장한다.",
+        "비트 단위가 아니라 블록 단위로 나눈다.",
+        "패리티를 나누어 두어 한 디스크에 몰리지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 8,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-09",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "재귀 함수와 반복 함수",
+      "prompt": "다음 재귀 함수를 동일한 기능의 반복 함수로 바꿀 때, ㉠과 ㉡에 들어갈 내용을 바르게 연결한 것은?\nint func (int n) {        //재귀 함수\n    if (n == 0)\n        return 1;\n    else\n        return n * func (n – 1);\n}\nint iter_func (int n) {        //반복 함수\n    int f = 1;\n    while ( ㉠ )\n        ㉡\n    return f;\n}\n㉠    ㉡",
+      "options": [
+        "n < 0  f = f * n--;",
+        "n < 0  f = f * n++;",
+        "n > 0  f = f * n--;",
+        "n > 0  f = f * n++;"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 재귀 함수를 동일한 기능의 반복 함수로 바꿀 때, "
+            },
+            {
+              "type": "text",
+              "text": "㉠"
+            },
+            {
+              "type": "text",
+              "text": "과 "
+            },
+            {
+              "type": "text",
+              "text": "㉡"
+            },
+            {
+              "type": "text",
+              "text": "에 "
+            },
+            {
+              "type": "text",
+              "text": "들어갈 내용을 바르게 연결한 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "int func (int n) {        //재귀 함수\n    if (n == 0)\n        return 1;\n    else\n        return n * func (n – 1);\n}\nint iter_func (int n) {        //반복 함수\n    int f = 1;\n    while ( ㉠ )\n        ㉡\n    return f;\n}"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "㉠",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "㉡",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "n < 0"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "f = f * n--;"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "n < 0"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "f = f * n++;"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "n > 0"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "f = f * n--;"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "n > 0"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "f = f * n++;"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음 재귀 함수를 동일한 기능의 반복 함수로 바꿀 때, ㉠과 ㉡에 들어갈 내용을 바르게 연결한 것은?\nint func (int n) {        //재귀 함수\n    if (n == 0)\n        return 1;\n    else\n        return n * func (n – 1);\n}\nint iter_func (int n) {        //반복 함수\n    int f = 1;\n    while ( ㉠ )\n        ㉡\n    return f;\n}\n㉠    ㉡\n①n < 0  f = f * n--;\n②n < 0  f = f * n++;\n③n > 0  f = f * n--;\n④n > 0  f = f * n++;",
+      "answer": 2,
+      "explanation": "n이 0보다 큰 동안 f에 n을 곱하고 n을 1씩 줄인다. n이 0이 되면 멈추며 이때 f는 n!이다.",
+      "choiceNotes": [
+        "양수 n에서는 처음부터 반복하지 않아 1을 돌려준다.",
+        "조건이 거꾸로이고 n도 늘어난다.",
+        "n, n－1, …, 1을 차례로 곱한다.",
+        "n이 계속 커져 바른 값에서 멈추지 못한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 9,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-10",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "데이터의 종류",
+      "prompt": "데이터의 종류 및 처리에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "크롤링(Crawling)을 통해 얻은 웹문서의 텍스트 데이터는 대표적인 정형 데이터(Structured Data)이다.",
+        "XML로 작성된 IoT 센서 데이터는 반정형 데이터(Semi-structured Data)로 분류할 수 있다.",
+        "반정형 데이터는 데이터 구조에 대한 메타 데이터(Meta-data)를 포함한다.",
+        "NoSQL과 Hadoop은 대규모 비정형 데이터(Unstructured Data) 처리에 적합하다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "데이터의 종류 및 처리에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "크롤링("
+              },
+              {
+                "type": "text",
+                "text": "Crawling)"
+              },
+              {
+                "type": "text",
+                "text": "을 통해 얻은 웹문서의 텍스트 데이터는 "
+              },
+              {
+                "type": "text",
+                "text": "대표적인 정형 데이터("
+              },
+              {
+                "type": "text",
+                "text": "Structured Data)"
+              },
+              {
+                "type": "text",
+                "text": "이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "XML"
+              },
+              {
+                "type": "text",
+                "text": "로 작성된 "
+              },
+              {
+                "type": "text",
+                "text": "IoT "
+              },
+              {
+                "type": "text",
+                "text": "센서 데이터는 반정형 데이터("
+              },
+              {
+                "type": "text",
+                "text": "Semi-"
+              },
+              {
+                "type": "text",
+                "text": "structured Data)"
+              },
+              {
+                "type": "text",
+                "text": "로 분류할 수 있다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "반정형 데이터는 데이터 구조에 대한 메타 데이터("
+              },
+              {
+                "type": "text",
+                "text": "Meta-data)"
+              },
+              {
+                "type": "text",
+                "text": "를 "
+              },
+              {
+                "type": "text",
+                "text": "포함한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "NoSQL"
+              },
+              {
+                "type": "text",
+                "text": "과 "
+              },
+              {
+                "type": "text",
+                "text": "Hadoop"
+              },
+              {
+                "type": "text",
+                "text": "은 대규모 비정형 데이터("
+              },
+              {
+                "type": "text",
+                "text": "Unstructured Data) "
+              },
+              {
+                "type": "text",
+                "text": "처리에 적합하다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "데이터의 종류 및 처리에 대한 설명으로 옳지 않은 것은?\n①크롤링(Crawling)을 통해 얻은 웹문서의 텍스트 데이터는 대표적인 정형 데이터(Structured Data)이다.\n②XML로 작성된 IoT 센서 데이터는 반정형 데이터(Semi-structured Data)로 분류할 수 있다.\n③반정형 데이터는 데이터 구조에 대한 메타 데이터(Meta-data)를 포함한다.\n④NoSQL과 Hadoop은 대규모 비정형 데이터(Unstructured Data) 처리에 적합하다.",
+      "answer": 0,
+      "explanation": "웹문서에서 긁어 온 텍스트는 정해진 구조가 없는 비정형 데이터다. 정형 데이터는 표처럼 형식이 정해진 데이터다.",
+      "choiceNotes": [
+        "대표적인 비정형 데이터에 해당한다.",
+        "태그로 구조를 나타내는 반정형 데이터다.",
+        "데이터 안에 구조를 설명하는 정보가 들어 있다.",
+        "크고 구조가 일정하지 않은 데이터를 다루기 좋다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 10,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-11",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "페이지 부재율과 스래싱",
+      "prompt": "페이지 부재율(Page Fault Ratio)과 스래싱(Trashing)에 대한 설명으로 옳은 것은?",
+      "options": [
+        "페이지 부재율이 크면 스래싱이 적게 일어난다.",
+        "페이지 부재율과 스래싱은 전혀 관계가 없다.",
+        "스래싱이 많이 발생하면 페이지 부재율이 감소한다.",
+        "다중 프로그램의 정도가 높을수록 스래싱이 증가한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "페이지 부재율("
+            },
+            {
+              "type": "text",
+              "text": "Page Fault Ratio)"
+            },
+            {
+              "type": "text",
+              "text": "과 스래싱("
+            },
+            {
+              "type": "text",
+              "text": "Trashing)"
+            },
+            {
+              "type": "text",
+              "text": "에 대한 "
+            },
+            {
+              "type": "text",
+              "text": "설명으로 옳은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "페이지 부재율이 크면 스래싱이 적게 일어난다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "페이지 부재율과 스래싱은 전혀 관계가 없다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "스래싱이 많이 발생하면 페이지 부재율이 감소한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "다중 프로그램의 정도가 높을수록 스래싱이 증가한다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "페이지 부재율(Page Fault Ratio)과 스래싱(Trashing)에 대한 설명으로 옳은 것은?\n①페이지 부재율이 크면 스래싱이 적게 일어난다.\n②페이지 부재율과 스래싱은 전혀 관계가 없다.\n③스래싱이 많이 발생하면 페이지 부재율이 감소한다.\n④다중 프로그램의 정도가 높을수록 스래싱이 증가한다.",
+      "answer": 3,
+      "explanation": "다중 프로그램의 정도가 지나치게 높으면 프로세스마다 쓸 프레임이 모자란다. 페이지 교체가 잦아져 스래싱이 늘어난다.",
+      "choiceNotes": [
+        "부재율이 크면 스래싱이 더 많이 일어난다.",
+        "잦은 페이지 부재가 스래싱의 원인이다.",
+        "스래싱이 일어나면 페이지 부재율이 높다.",
+        "프레임이 부족해져 교체에 시간을 다 쓴다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 11,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-12",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "전자상거래의 정보시스템",
+      "prompt": "전자상거래 관련 기술 중 고객의 요구에 맞춰 자재조달에서부터 생산, 판매, 유통에 이르기까지 공급사슬 전체의 기능통합과 최적화를 지향하는 정보시스템은?",
+      "options": [
+        "ERP(Enterprise Resource Planning)",
+        "EDI(Electronic Data Interchange)",
+        "SCM(Supply Chain Management)",
+        "KMS(Knowledge Management System)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "전자상거래 관련 기술 중 고객의 요구에 맞춰 자재조달에서부터 "
+            },
+            {
+              "type": "text",
+              "text": "생산, 판매, 유통에 이르기까지 공급사슬 전체의 기능통합과 "
+            },
+            {
+              "type": "text",
+              "text": "최적화를 지향하는 정보시스템은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "ERP(Enterprise Resource Planning)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "EDI(Electronic Data Interchange)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SCM(Supply Chain Management)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "KMS(Knowledge Management System)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "전자상거래 관련 기술 중 고객의 요구에 맞춰 자재조달에서부터 생산, 판매, 유통에 이르기까지 공급사슬 전체의 기능통합과 최적화를 지향하는 정보시스템은?\n①ERP(Enterprise Resource Planning)\n②EDI(Electronic Data Interchange)\n③SCM(Supply Chain Management)\n④KMS(Knowledge Management System)",
+      "answer": 2,
+      "explanation": "원료의 조달부터 생산, 유통, 판매까지 공급사슬 전체를 통합하고 최적화하는 것은 SCM이다.",
+      "choiceNotes": [
+        "한 기업 안의 자원을 통합하여 관리하는 시스템이다.",
+        "기업 사이에 문서를 표준 형식의 전자 자료로 주고받는 것이다.",
+        "공급사슬 전체를 하나로 이어 관리한다.",
+        "조직이 가진 지식을 모으고 나누는 시스템이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 12,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-13",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "프로토콜의 계층",
+      "prompt": "프로토콜과 이에 대응하는 TCP/IP 프로토콜 계층 사이의 연결이 옳지 않은 것은?",
+      "options": [
+        "HTTP － 응용 계층",
+        "SMTP － 데이터링크 계층",
+        "IP － 네트워크 계층",
+        "UDP － 전송 계층"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "프로토콜과 이에 대응하는 "
+            },
+            {
+              "type": "text",
+              "text": "TCP/IP "
+            },
+            {
+              "type": "text",
+              "text": "프로토콜 계층 사이의 연결이 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "HTTP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "응용 계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "SMTP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "데이터링크 계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "IP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "네트워크 계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "UDP"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "－"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "전송 계층"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "프로토콜과 이에 대응하는 TCP/IP 프로토콜 계층 사이의 연결이 옳지 않은 것은?\n①HTTP － 응용 계층\n②SMTP － 데이터링크 계층\n③IP － 네트워크 계층\n④UDP － 전송 계층",
+      "answer": 1,
+      "explanation": "SMTP는 전자우편을 보내는 프로토콜로 응용 계층에 속한다. 데이터링크 계층이라는 연결이 틀렸다.",
+      "choiceNotes": [
+        "웹 문서를 주고받는 응용 계층의 프로토콜이다.",
+        "SMTP는 데이터링크 계층이 아니라 응용 계층에 있다.",
+        "패킷의 주소 지정과 경로 선택에 쓰인다.",
+        "비연결형 전송을 제공하는 전송 계층의 프로토콜이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 13,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-14",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "SQL과 관계대수",
+      "prompt": "관계 데이터베이스 스키마 STUDENT( SNO, NAME, AGE )에 대하여 다음과 같은 SQL 질의 문장을 사용한다고 할 때, 이 SQL 문장과 동일한 의미의 관계대수식은? (단, STUDENT 스키마에서 밑줄 친 속성은 기본키 속성을, 관계대수식에서 사용하는 관계대수 연산자 기호 π는 프로젝트 연산자를, σ는 셀렉트 연산자를 나타낸다)\n<SQL 질의문> SELECT SNO, NAME  \nFROM STUDENT  \nWHERE AGE > 20;",
+      "options": [
+        "σSNO,NAME(πAGE>20(STUDENT))",
+        "πSNO,NAME(σAGE>20(STUDENT))",
+        "σAGE>20(πSNO,NAME(STUDENT))",
+        "πAGE>20(σSNO,NAME(STUDENT))"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "관계 데이터베이스 스키마 "
+            },
+            {
+              "type": "text",
+              "text": "STUDENT( "
+            },
+            {
+              "type": "text",
+              "text": "SNO",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": ", NAME, AGE )"
+            },
+            {
+              "type": "text",
+              "text": "에 "
+            },
+            {
+              "type": "text",
+              "text": "대하여 다음과 같은 "
+            },
+            {
+              "type": "text",
+              "text": "SQL "
+            },
+            {
+              "type": "text",
+              "text": "질의 문장을 사용한다고 할 때, "
+            },
+            {
+              "type": "text",
+              "text": "이 "
+            },
+            {
+              "type": "text",
+              "text": "SQL "
+            },
+            {
+              "type": "text",
+              "text": "문장과 동일한 의미의 관계대수식은? (단, "
+            },
+            {
+              "type": "text",
+              "text": "STUDENT "
+            },
+            {
+              "type": "text",
+              "text": "스키마에서 밑줄 친 속성은 기본키 속성을, 관계대수식에서 "
+            },
+            {
+              "type": "text",
+              "text": "사용하는 관계대수 연산자 기호 "
+            },
+            {
+              "type": "text",
+              "text": "π",
+              "sourceScript": "pi "
+            },
+            {
+              "type": "text",
+              "text": "는 프로젝트 연산자를, "
+            },
+            {
+              "type": "text",
+              "text": "σ",
+              "sourceScript": "sigma"
+            },
+            {
+              "type": "text",
+              "text": "는 "
+            },
+            {
+              "type": "text",
+              "text": "셀렉트 연산자를 나타낸다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "<"
+            },
+            {
+              "type": "text",
+              "text": "SQL "
+            },
+            {
+              "type": "text",
+              "text": "질의문"
+            },
+            {
+              "type": "text",
+              "text": ">"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "SELECT SNO, NAME "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nFROM STUDENT "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\nWHERE AGE"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": ">"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "20;"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "σ",
+                "sourceScript": "rm sigma   _{SNO,NAME} ( pi   _{AGE>20} (STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": "SNO,NAME",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(π"
+              },
+              {
+                "type": "text",
+                "text": "AGE>20",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "π",
+                "sourceScript": "rm pi   _{SNO,NAME} ( sigma   _{AGE>20} (STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": "SNO,NAME",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(σ"
+              },
+              {
+                "type": "text",
+                "text": "AGE>20",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "σ",
+                "sourceScript": "rm sigma   _{AGE>20} ( pi   _{SNO,NAME} (STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": "AGE>20",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(π"
+              },
+              {
+                "type": "text",
+                "text": "SNO,NAME",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "π",
+                "sourceScript": "rmπ_AGE>20 (σ_SNO,NAME (STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": "AGE>20",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(σ"
+              },
+              {
+                "type": "text",
+                "text": "SNO,NAME",
+                "sub": true
+              },
+              {
+                "type": "text",
+                "text": "(STUDENT))"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "관계 데이터베이스 스키마 STUDENT( SNO, NAME, AGE )에 대하여 다음과 같은 SQL 질의 문장을 사용한다고 할 때, 이 SQL 문장과 동일한 의미의 관계대수식은? (단, STUDENT 스키마에서 밑줄 친 속성은 기본키 속성을, 관계대수식에서 사용하는 관계대수 연산자 기호 π는 프로젝트 연산자를, σ는 셀렉트 연산자를 나타낸다)\n<SQL 질의문> SELECT SNO, NAME  \nFROM STUDENT  \nWHERE AGE > 20;\n①σSNO,NAME(πAGE>20(STUDENT))\n②πSNO,NAME(σAGE>20(STUDENT))\n③σAGE>20(πSNO,NAME(STUDENT))\n④πAGE>20(σSNO,NAME(STUDENT))",
+      "answer": 1,
+      "explanation": "WHERE 절의 조건 AGE > 20은 셀렉트 σ로, SELECT 절의 SNO와 NAME은 프로젝트 π로 옮긴다. 먼저 행을 고른 뒤 열을 뽑는다.",
+      "choiceNotes": [
+        "σ와 π에 붙일 내용을 서로 바꾸었다.",
+        "조건으로 행을 고르고 두 속성을 뽑아낸다.",
+        "먼저 두 속성만 뽑으면 AGE가 없어 조건을 적용할 수 없다.",
+        "π에는 조건이 아니라 속성의 목록이 와야 한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 14,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-15",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "OSI 참조 모델",
+      "prompt": "두 프로토콜 개체 사이에서 흐름제어와 오류제어 및 메시지 전달 등의 기능을 수행하며, 연결성과 비연결성의 두 가지 운용모드를 제공하는 OSI 참조 모델 계층은?",
+      "options": [
+        "데이터링크 계층(Datalink Layer)",
+        "네트워크 계층(Network Layer)",
+        "전송 계층(Transport Layer)",
+        "응용 계층(Application Layer)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 프로토콜 개체 사이에서 흐름제어와 오류제어 및 메시지 "
+            },
+            {
+              "type": "text",
+              "text": "전달 등의 기능을 수행하며, 연결성과 비연결성의 두 가지 운용"
+            },
+            {
+              "type": "text",
+              "text": "모드를 제공하는 "
+            },
+            {
+              "type": "text",
+              "text": "OSI "
+            },
+            {
+              "type": "text",
+              "text": "참조 모델 계층은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "데이터링크 계층("
+              },
+              {
+                "type": "text",
+                "text": "Datalink Layer)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "네트워크 계층("
+              },
+              {
+                "type": "text",
+                "text": "Network Layer)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "전송 계층("
+              },
+              {
+                "type": "text",
+                "text": "Transport Layer)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "응용 계층("
+              },
+              {
+                "type": "text",
+                "text": "Application Layer)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 프로토콜 개체 사이에서 흐름제어와 오류제어 및 메시지 전달 등의 기능을 수행하며, 연결성과 비연결성의 두 가지 운용모드를 제공하는 OSI 참조 모델 계층은?\n①데이터링크 계층(Datalink Layer)\n②네트워크 계층(Network Layer)\n③전송 계층(Transport Layer)\n④응용 계층(Application Layer)",
+      "answer": 2,
+      "explanation": "전송 계층은 양 끝의 프로세스 사이에서 메시지를 전달하고 흐름과 오류를 제어한다. 연결형과 비연결형의 서비스를 제공한다.",
+      "choiceNotes": [
+        "이웃한 두 노드 사이의 전송을 맡는다.",
+        "패킷의 경로를 정하여 목적지까지 보낸다.",
+        "TCP와 UDP가 이 계층의 두 운용모드를 보여 준다.",
+        "사용자가 쓰는 프로그램에 네트워크 서비스를 제공한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 15,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-16",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "소프트웨어 개발 언어",
+      "prompt": "소프트웨어 개발 언어에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "C#은 마이크로소프트 닷넷 프레임워크를 지원하는 객체지향 언어이다.",
+        "Python은 인터프리터 방식의 객체지향 언어로서 실행시점에 데이터 타입을 결정하는 동적 타이핑 기능을 갖는다.",
+        "Kotlin은 그래픽 요소를 강화한 게임 개발 전용 언어이다.",
+        "Java는 컴파일된 프로그램이 JVM상에서 인터프리터 방식으로 실행되는 플랫폼 독립적 프로그래밍 언어이다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "소프트웨어 개발 언어에 대한 설명으로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "C#"
+              },
+              {
+                "type": "text",
+                "text": "은 마이크로소프트 닷넷 프레임워크를 지원하는 객체지향 "
+              },
+              {
+                "type": "text",
+                "text": "언어이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Python"
+              },
+              {
+                "type": "text",
+                "text": "은 인터프리터 방식의 객체지향 언어로서 실행시점에 "
+              },
+              {
+                "type": "text",
+                "text": "데이터 타입을 결정하는 동적 타이핑 기능을 갖는다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Kotlin"
+              },
+              {
+                "type": "text",
+                "text": "은 그래픽 요소를 강화한 게임 개발 전용 언어이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "Java"
+              },
+              {
+                "type": "text",
+                "text": "는 컴파일된 프로그램이 "
+              },
+              {
+                "type": "text",
+                "text": "JVM"
+              },
+              {
+                "type": "text",
+                "text": "상에서 인터프리터 방식으로 "
+              },
+              {
+                "type": "text",
+                "text": "실행되는 플랫폼 독립적 프로그래밍 언어이다."
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "소프트웨어 개발 언어에 대한 설명으로 옳지 않은 것은?\n①C#은 마이크로소프트 닷넷 프레임워크를 지원하는 객체지향 언어이다.\n②Python은 인터프리터 방식의 객체지향 언어로서 실행시점에 데이터 타입을 결정하는 동적 타이핑 기능을 갖는다.\n③Kotlin은 그래픽 요소를 강화한 게임 개발 전용 언어이다.\n④Java는 컴파일된 프로그램이 JVM상에서 인터프리터 방식으로 실행되는 플랫폼 독립적 프로그래밍 언어이다.",
+      "answer": 2,
+      "explanation": "Kotlin은 JVM에서 동작하는 범용 언어로 안드로이드 앱 개발 등에 널리 쓴다. 게임 개발 전용 언어가 아니다.",
+      "choiceNotes": [
+        "마이크로소프트가 닷넷과 함께 내놓은 언어다.",
+        "변수의 타입을 실행할 때 정한다.",
+        "게임 전용이 아니라 범용 프로그래밍 언어다.",
+        "바이트코드로 컴파일하여 JVM이 있는 곳에서 실행한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 16,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-17",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "시스템 관점과 도구",
+      "prompt": "소프트웨어 시스템은 기능 관점, 동적 관점 및 정보 관점으로 분류할 수 있다. 동적 관점에서 시스템을 기술할 때 사용할 수 있는 도구로 옳지 않은 것은?",
+      "options": [
+        "사건 추적도(Event Trace Diagram)",
+        "자료 흐름도(Data Flow Diagram)",
+        "상태 변화도(State Transition Diagram)",
+        "페트리넷(Petri Net)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "소프트웨어 시스템은 기능 관점, 동적 관점 및 정보 관점으로 "
+            },
+            {
+              "type": "text",
+              "text": "분류할 수 있다. 동적 관점에서 시스템을 기술할 때 사용할 수 "
+            },
+            {
+              "type": "text",
+              "text": "있는 도구로 옳지 않은 것은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사건 추적도("
+              },
+              {
+                "type": "text",
+                "text": "Event Trace Diagram)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "자료 흐름도("
+              },
+              {
+                "type": "text",
+                "text": "Data Flow Diagram)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "상태 변화도("
+              },
+              {
+                "type": "text",
+                "text": "State Transition Diagram)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "페트리넷("
+              },
+              {
+                "type": "text",
+                "text": "Petri Net)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "소프트웨어 시스템은 기능 관점, 동적 관점 및 정보 관점으로 분류할 수 있다. 동적 관점에서 시스템을 기술할 때 사용할 수 있는 도구로 옳지 않은 것은?\n①사건 추적도(Event Trace Diagram)\n②자료 흐름도(Data Flow Diagram)\n③상태 변화도(State Transition Diagram)\n④페트리넷(Petri Net)",
+      "answer": 1,
+      "explanation": "자료 흐름도는 자료가 어떤 기능을 거쳐 처리되는지 보여 주는 기능 관점의 도구다.",
+      "choiceNotes": [
+        "시간에 따른 사건의 차례를 나타낸다.",
+        "동적 관점이 아니라 기능 관점의 도구다.",
+        "사건에 따라 상태가 바뀌는 모습을 나타낸다.",
+        "동시에 일어나는 사건과 상태의 변화를 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 17,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-18",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "오류 검출 방법",
+      "prompt": "다음에서 설명하는 네트워크 데이터 오류 검출 방법은?\n송신측:  첫 번째 비트가 1로 시작하는 임의의 n+1비트의 제수를 결정한다. 그리고 전송하고자 하는 데이터 끝에 n비트의 0을 추가한 후 제수로 모듈로-2 연산을 한다. 그러면 n비트의 나머지가 구해지는데 이 나머지가 중복 정보가 된다. \n수신측:  계산된 중복 정보를 데이터와 함께 전송하면 수신측에서는 전송받은 정보를 동일한 n+1제수로 모듈로-2 연산을 한다. 나머지가 0이면 오류가 없는 것으로 판단하고, 나머지가 0이 아니면 오류로 간주한다.",
+      "options": [
+        "수직 중복 검사(Vertical Redundancy Check)",
+        "세로 중복 검사(Longitudinal Redundancy Check)",
+        "순환 중복 검사(Cyclic Redundancy Check)",
+        "체크섬(Checksum)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음에서 설명하는 네트워크 데이터 오류 검출 방법은?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "송신측:"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "첫 번째 비트가 1로 시작하는 임의의 "
+            },
+            {
+              "type": "text",
+              "text": "n+1"
+            },
+            {
+              "type": "text",
+              "text": "비트의 "
+            },
+            {
+              "type": "text",
+              "text": "제수를 결정한다. 그리고 전송하고자 하는 데이터 "
+            },
+            {
+              "type": "text",
+              "text": "끝에 "
+            },
+            {
+              "type": "text",
+              "text": "n"
+            },
+            {
+              "type": "text",
+              "text": "비트의 0을 추가한 후 제수로 모듈로-2 "
+            },
+            {
+              "type": "text",
+              "text": "연산을 한다. 그러면 "
+            },
+            {
+              "type": "text",
+              "text": "n"
+            },
+            {
+              "type": "text",
+              "text": "비트의 나머지가 구해지는데 "
+            },
+            {
+              "type": "text",
+              "text": "이 나머지가 중복 정보가 된다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "\n수신측:"
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": "계산된 중복 정보를 데이터와 함께 전송하면 "
+            },
+            {
+              "type": "text",
+              "text": "수신측에서는 전송받은 정보를 동일한 "
+            },
+            {
+              "type": "text",
+              "text": "n+1"
+            },
+            {
+              "type": "text",
+              "text": "제수로 "
+            },
+            {
+              "type": "text",
+              "text": "모듈로-2 연산을 한다. 나머지가 0이면 오류가 없는 "
+            },
+            {
+              "type": "text",
+              "text": "것으로 판단하고, 나머지가 0이 아니면 오류로 "
+            },
+            {
+              "type": "text",
+              "text": "간주한다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "수직 중복 검사("
+              },
+              {
+                "type": "text",
+                "text": "Vertical Redundancy Check)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "세로 중복 검사("
+              },
+              {
+                "type": "text",
+                "text": "Longitudinal Redundancy Check)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "순환 중복 검사("
+              },
+              {
+                "type": "text",
+                "text": "Cyclic Redundancy Check)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "체크섬("
+              },
+              {
+                "type": "text",
+                "text": "Checksum)"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음에서 설명하는 네트워크 데이터 오류 검출 방법은?\n송신측:  첫 번째 비트가 1로 시작하는 임의의 n+1비트의 제수를 결정한다. 그리고 전송하고자 하는 데이터 끝에 n비트의 0을 추가한 후 제수로 모듈로-2 연산을 한다. 그러면 n비트의 나머지가 구해지는데 이 나머지가 중복 정보가 된다. \n수신측:  계산된 중복 정보를 데이터와 함께 전송하면 수신측에서는 전송받은 정보를 동일한 n+1제수로 모듈로-2 연산을 한다. 나머지가 0이면 오류가 없는 것으로 판단하고, 나머지가 0이 아니면 오류로 간주한다.\n①수직 중복 검사(Vertical Redundancy Check)\n②세로 중복 검사(Longitudinal Redundancy Check)\n③순환 중복 검사(Cyclic Redundancy Check)\n④체크섬(Checksum)",
+      "answer": 2,
+      "explanation": "n＋1비트의 제수로 모듈로-2 나눗셈을 하고 n비트의 나머지를 붙이는 방법은 순환 중복 검사(CRC)다.",
+      "choiceNotes": [
+        "문자마다 패리티 비트를 하나씩 붙이는 방법이다.",
+        "블록의 같은 자리 비트를 모아 패리티를 만드는 방법이다.",
+        "나머지가 0인지를 보고 오류를 가려낸다.",
+        "데이터를 더한 값의 보수를 붙여 검사하는 방법이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 18,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-19",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "이진검색트리의 삭제",
+      "prompt": "다음 이진검색트리에서 28을 삭제한 후, 28의 오른쪽 서브트리에 있는 가장 작은 원소로 28을 대치하여 만들어지는 이진검색트리에서 41의 왼쪽 자식 노드는?\n이진검색트리. 루트는 13이고 왼쪽 자식은 6, 오른쪽 자식은 28이다. 6의 왼쪽 자식은 1이다. 28의 왼쪽 자식은 17, 오른쪽 자식은 43이다. 43의 왼쪽 자식은 41, 오른쪽 자식은 51이다. 41의 왼쪽 자식은 30, 30의 오른쪽 자식은 37, 37의 왼쪽 자식은 32다. 51의 오른쪽 자식은 62다.",
+      "options": [
+        "13",
+        "17",
+        "32",
+        "37"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음 이진검색트리에서 28을 삭제한 후, 28의 오른쪽 서브트리에 "
+            },
+            {
+              "type": "text",
+              "text": "있는 가장 작은 원소로 28을 대치하여 만들어지는 이진검색트리에서 "
+            },
+            {
+              "type": "text",
+              "text": "41의 왼쪽 자식 노드는?"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "image",
+              "path": "images/local/2020/computer/1da06774f38ead7f344b961fa1cf8e6a8479f3ec80b880f9b52033c66d364ec9.webp",
+              "alt": "이진검색트리. 루트는 13이고 왼쪽 자식은 6, 오른쪽 자식은 28이다. 6의 왼쪽 자식은 1이다. 28의 왼쪽 자식은 17, 오른쪽 자식은 43이다. 43의 왼쪽 자식은 41, 오른쪽 자식은 51이다. 41의 왼쪽 자식은 30, 30의 오른쪽 자식은 37, 37의 왼쪽 자식은 32다. 51의 오른쪽 자식은 62다."
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "13"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "17"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "32"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "37"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [
+        {
+          "path": "images/local/2020/computer/1da06774f38ead7f344b961fa1cf8e6a8479f3ec80b880f9b52033c66d364ec9.webp",
+          "alt": "이진검색트리. 루트는 13이고 왼쪽 자식은 6, 오른쪽 자식은 28이다. 6의 왼쪽 자식은 1이다. 28의 왼쪽 자식은 17, 오른쪽 자식은 43이다. 43의 왼쪽 자식은 41, 오른쪽 자식은 51이다. 41의 왼쪽 자식은 30, 30의 오른쪽 자식은 37, 37의 왼쪽 자식은 32다. 51의 오른쪽 자식은 62다.",
+          "target": "prompt",
+          "optionIndex": null,
+          "afterParagraph": 1
+        }
+      ],
+      "text": "다음 이진검색트리에서 28을 삭제한 후, 28의 오른쪽 서브트리에 있는 가장 작은 원소로 28을 대치하여 만들어지는 이진검색트리에서 41의 왼쪽 자식 노드는?\n이진검색트리. 루트는 13이고 왼쪽 자식은 6, 오른쪽 자식은 28이다. 6의 왼쪽 자식은 1이다. 28의 왼쪽 자식은 17, 오른쪽 자식은 43이다. 43의 왼쪽 자식은 41, 오른쪽 자식은 51이다. 41의 왼쪽 자식은 30, 30의 오른쪽 자식은 37, 37의 왼쪽 자식은 32다. 51의 오른쪽 자식은 62다.\n①13\n②17\n③32\n④37",
+      "answer": 3,
+      "explanation": "28의 오른쪽 서브트리에서 가장 작은 원소는 30이다. 30이 28의 자리로 가면 30의 오른쪽 자식이던 37이 41의 왼쪽 자식이 된다.",
+      "choiceNotes": [
+        "트리의 루트로 자리가 바뀌지 않는다.",
+        "28의 자리에 온 30의 왼쪽 자식으로 남는다.",
+        "37의 왼쪽 자식으로 그대로 남는다.",
+        "30이 빠진 자리를 이어받는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 19,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    },
+    {
+      "id": "official-2020-local-computer-20",
+      "subjectId": "computer",
+      "kind": "official",
+      "unit": "fork 시스템 호출",
+      "prompt": "다음은 리눅스 환경에서 fork() 시스템 호출을 이용하여 자식 프로세스를 생성하는 C 프로그램이다. 출력 결과로 옳은 것은? (단, “pid = fork();” 문장의 수행 결과 자식 프로세스의 생성을 성공하였다고 가정한다)\n#include<stdio.h>\n#include<stdlib.h>\n#include<unistd.h>\n#include<sys/types.h>\n#include<errno.h>\n#include<sys/wait.h>\nint main(void) {\n    int i=0, v=1, n=5;\n    pid_t pid;\n    pid = fork();\n    if( pid < 0 ) {\n        for(i=0; i<n; i++) v+=(i+1);\n        printf(\"c = %d \", v);\n    } else if( pid == 0 ) {\n        for(i=0; i<n; i++) v*=(i+1);\n        printf(\"b = %d \", v);\n    } else {\n        wait(NULL);\n        for(i=0; i<n; i++) v+=1;\n        printf(\"a = %d \", v);\n    }\n    return 0;\n}",
+      "options": [
+        "b ＝ 120, a ＝ 6",
+        "c ＝ 16, b ＝ 120",
+        "b ＝ 120, c ＝ 16",
+        "a ＝ 6, c ＝ 16"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "다음은 리눅스 환경에서 "
+            },
+            {
+              "type": "text",
+              "text": "fork()"
+            },
+            {
+              "type": "text",
+              "text": " 시스템 호출을 이용하여 자식 "
+            },
+            {
+              "type": "text",
+              "text": "프로세스를 생성하는 "
+            },
+            {
+              "type": "text",
+              "text": "C "
+            },
+            {
+              "type": "text",
+              "text": "프로그램이다. 출력 결과로 옳은 것은? "
+            },
+            {
+              "type": "text",
+              "text": "(단, "
+            },
+            {
+              "type": "text",
+              "text": "“"
+            },
+            {
+              "type": "text",
+              "text": "pid = fork();"
+            },
+            {
+              "type": "text",
+              "text": "” "
+            },
+            {
+              "type": "text",
+              "text": "문장의 수행 결과 자식 프로세스의 생성을 "
+            },
+            {
+              "type": "text",
+              "text": "성공하였다고 가정한다)"
+            },
+            {
+              "type": "text",
+              "text": " "
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "#include<stdio.h>\n#include<stdlib.h>\n#include<unistd.h>\n#include<sys/types.h>\n#include<errno.h>\n#include<sys/wait.h>\nint main(void) {\n    int i=0, v=1, n=5;\n    pid_t pid;\n    pid = fork();\n    if( pid < 0 ) {\n        for(i=0; i<n; i++) v+=(i+1);\n        printf(\"c = %d \", v);\n    } else if( pid == 0 ) {\n        for(i=0; i<n; i++) v*=(i+1);\n        printf(\"b = %d \", v);\n    } else {\n        wait(NULL);\n        for(i=0; i<n; i++) v+=1;\n        printf(\"a = %d \", v);\n    }\n    return 0;\n}"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "b"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "120, a"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "6"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "c"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "16, b"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "120"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "b"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "120, c"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              },
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "a"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "6, c"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "＝"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "16"
+              },
+              {
+                "type": "text",
+                "text": " "
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "다음은 리눅스 환경에서 fork() 시스템 호출을 이용하여 자식 프로세스를 생성하는 C 프로그램이다. 출력 결과로 옳은 것은? (단, “pid = fork();” 문장의 수행 결과 자식 프로세스의 생성을 성공하였다고 가정한다)\n#include<stdio.h>\n#include<stdlib.h>\n#include<unistd.h>\n#include<sys/types.h>\n#include<errno.h>\n#include<sys/wait.h>\nint main(void) {\n    int i=0, v=1, n=5;\n    pid_t pid;\n    pid = fork();\n    if( pid < 0 ) {\n        for(i=0; i<n; i++) v+=(i+1);\n        printf(\"c = %d \", v);\n    } else if( pid == 0 ) {\n        for(i=0; i<n; i++) v*=(i+1);\n        printf(\"b = %d \", v);\n    } else {\n        wait(NULL);\n        for(i=0; i<n; i++) v+=1;\n        printf(\"a = %d \", v);\n    }\n    return 0;\n}\n①b ＝ 120, a ＝ 6\n②c ＝ 16, b ＝ 120\n③b ＝ 120, c ＝ 16\n④a ＝ 6, c ＝ 16",
+      "answer": 0,
+      "explanation": "자식은 v에 1부터 5까지를 곱하여 120을 출력한다. 부모는 wait로 자식이 끝나기를 기다린 뒤 v에 1을 다섯 번 더해 6을 출력한다.",
+      "choiceNotes": [
+        "자식의 출력이 먼저 나오고 부모의 출력이 뒤를 잇는다.",
+        "pid가 음수일 때의 출력인 c는 나오지 않는다.",
+        "부모는 c가 아니라 a를 출력한다.",
+        "fork에 성공했으므로 c의 출력은 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2020,
+      "number": 20,
+      "booklet": "B",
+      "examDate": "2020-06-13",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2020",
+      "answerPublished": "2020-06-22",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3759",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=3765",
+      "sourceSha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+      "answerSha256": "6aec1f03f5d72b3add11a399d436b5b3c2468f13189cc475901fb18eb567888e",
+      "original": {
+        "file": "data/originals/archives/567b99d4bff89eeba51e5430c58dfee2b8d92b799d60bfb29e2d39e2e540792e/146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42.hwp",
+        "sha256": "146fc98dd97b687f9ac2eae8a351ac491d488895e61ce1234a73947ec3ac5c42",
+        "format": "hwp"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwp"
+      },
+      "publishReady": true,
+      "answerPage": 3,
+      "licenseUrl": "https://www.data.go.kr/data/15168062/fileData.do"
+    }
+  ]
+}

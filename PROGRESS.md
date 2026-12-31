@@ -3733,3 +3733,5 @@ AGENTS.md → 최신 사용자 지침 → PROGRESS.md → COVERAGE.md → LOCAL_
 [지방직 화학공학일반](mobile/content/reviews/nine-local-2020-chemicalengineering.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,979개 수록.
 
 [지방직 화학](mobile/content/reviews/nine-local-2020-chemistry.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 1,999개 수록.
+
+[지방직 컴퓨터일반](mobile/content/reviews/nine-local-2020-computer.json) 2020년 B책형 20문항과 선지 해설 80개를 추가했다. 2021·2020년 3,160개 번호 중 2,019개 수록.
