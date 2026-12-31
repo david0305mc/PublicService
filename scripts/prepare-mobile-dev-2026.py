@@ -2370,6 +2370,30 @@ def hwpx_paper(r, name, *, extract_root=ROOT, check_images=False):
             for option, description in zip(options, labels[n]):
                 figure, = [t for line in option for t in line if t['type'] == 'image']
                 figure['alt'] = description
+        if folder == 'images/local/2024/cadastralcomputing/' and n == 17:
+            for option in options:
+                frac, = [t for line in option for t in line if t['type'] == 'table']
+                assert frac['rows'] in ([['1'], ['10,000']], [['1'], ['20,000']])
+                value = '1/' + frac['rows'][1][0]
+                frac.clear()
+                frac.update(type='text', text=value)
+            for line in prompt:
+                for t in line:
+                    if 'm2이내' in t.get('text', ''):
+                        t['text'] = t['text'].replace('m2이내', 'm² 이내')
+        if folder == 'images/local/2024/cadastralcomputing/' and n == 18:
+            # Each input layer is a nested grid. Preserve row and column positions.
+            obj, = [t for line in q['promptBlocks'] for t in line if t.get('objectType') == 'tbl']
+            grids = [[[''.join(c.itertext()) for c in tr.findall('./{*}tc')]
+                      for tr in grid.findall('./{*}tr')]
+                     for grid in ET.fromstring(obj['sourceXml']).iterfind('.//{*}tbl')]
+            assert len(grids) == 2 and all(len(g) == 3 for g in grids)
+            assert all(len(row) == 3 for g in grids for row in g)
+            prompt[1:] = [[dict(type='table', caption='입력 레이어 '+str(i), rows=g)]
+                          for i, g in enumerate(grids, 1)]
+            for option in options:
+                result, = [t for line in option for t in line if t['type'] == 'table']
+                result['caption'] = '중첩 결과'
         if folder == 'images/local/2025/libraryreference/' and n == 2:
             for mark, code, choice in zip('①②③④', ['BY NC SA', 'BY NC ND', 'BY SA', 'BY ND'], options):
                 icon, = [t for line in choice for t in line if t['type'] == 'image']

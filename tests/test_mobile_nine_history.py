@@ -979,6 +979,17 @@ class ReviewedNineHistory(unittest.TestCase):
         self.assertIn('100분의 80', rows[15]['options'][2])
         self.assertIn('합유물', rows[16]['options'][3])
 
+    def test_2024_local_cadastralcomputing(self):
+        rows = read('mobile/content/nine-history/local-2024-cadastralcomputing.json')['questions']
+        self.assertEqual([q['answer'] + 1 for q in rows], [1, 4, 3, 3, 2, 2, 3, 2, 2, 4, 1, 2, 4, 2, 3, 3, 1, 1, 2, 4])
+        self.assertEqual(rows[16]['options'][0].split(), ['10', '1/10,000'])
+        self.assertIn('m²', rows[16]['prompt'])
+        q = rows[17]
+        a, b = [t['rows'] for line in q['content']['prompt'] for t in line if t['type'] == 'table']
+        expected = [[str(int((x == 'B') != (y == '8'))) for x, y in zip(u, v)] for u, v in zip(a, b)]
+        answers = [t['rows'] for option in q['content']['options'] for line in option for t in line if t['type'] == 'table']
+        self.assertEqual([i for i, grid in enumerate(answers) if grid == expected], [q['answer']])
+
     def test_bad_review(self):
         review = read('mobile/content/reviews/nine-national-2025-machine.json')
         for k, v in [('booklet', '가'), ('answers', [1]*20), ('sourceSha256', 'a'*64),

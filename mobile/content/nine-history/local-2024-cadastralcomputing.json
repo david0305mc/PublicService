@@ -1,0 +1,2477 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "official-2024-local-cadastralcomputing-01",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "주소의 좌표 변환",
+      "prompt": "주소정보를 평면직각좌표 또는 경위도좌표로 변환하는 과정은?",
+      "options": [
+        "지오코딩(geocoding)",
+        "지오태깅(geotagging)",
+        "지오펜스(geofence)",
+        "지오이드(geoid)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "주소정보를 평면직각좌표 또는 경위도좌표로 변환하는 과정은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  지오코딩(geocoding)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  지오태깅(geotagging)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  지오펜스(geofence)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  지오이드(geoid)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "주소정보를 평면직각좌표 또는 경위도좌표로 변환하는 과정은?\n①지오코딩(geocoding)\n②지오태깅(geotagging)\n③지오펜스(geofence)\n④지오이드(geoid)",
+      "answer": 0,
+      "explanation": "주소를 지도의 특정 위치와 대응시켜 좌표를 얻는 과정을 지오코딩이라고 한다. 반대로 좌표에서 주소를 찾으면 역지오코딩이다.",
+      "choiceNotes": [
+        "주소 문자열을 좌표값으로 바꾸는 과정이다.",
+        "지오태깅은 사진 등의 자료에 위치를 기록한다.",
+        "지오펜스는 지도 위에 설정한 가상 경계다.",
+        "지오이드는 평균해수면을 육지 아래로 연장한 중력 등퍼텐셜면이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 1,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-02",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "기본측량과 지적공부",
+      "prompt": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 (가), (나)의 설명에 해당하는 것을 바르게 연결한 것은?\n(가)  모든 측량의 기초가 되는 공간정보를 제공하기 위하여 국토교통부장관이 실시하는 측량\n(나)  토지대장, 임야대장, 공유지연명부, 대지권등록부, 지적도, 임야도 및 경계점좌표등록부 등 지적측량 등을 통하여 조사된 토지의 표시와 해당 토지의 소유자 등을 기록한 대장 및 도면\n(가)    (나)",
+      "options": [
+        "공공측량  부동산종합공부",
+        "공공측량  지적공부",
+        "기본측량  부동산종합공부",
+        "기본측량  지적공부"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 "
+            },
+            {
+              "type": "text",
+              "text": "(가), (나)의 설명에 해당하는 것을 바르게 연결한 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "(가)  모든 측량의 기초가 되는 공간정보를 제공하기 위하여 국토교통부장관이 실시하는 측량\n(나)  토지대장, 임야대장, 공유지연명부, 대지권등록부, 지적도, 임야도 및 경계점좌표등록부 등 지적측량 등을 통하여 조사된 토지의 표시와 해당 토지의 소유자 등을 기록한 대장 및 도면"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "      "
+            },
+            {
+              "type": "text",
+              "text": " (가) ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " (나) ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  공공측량  부동산종합공부"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  공공측량  지적공부"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  기본측량  부동산종합공부"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  기본측량  지적공부"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 (가), (나)의 설명에 해당하는 것을 바르게 연결한 것은?\n(가)  모든 측량의 기초가 되는 공간정보를 제공하기 위하여 국토교통부장관이 실시하는 측량\n(나)  토지대장, 임야대장, 공유지연명부, 대지권등록부, 지적도, 임야도 및 경계점좌표등록부 등 지적측량 등을 통하여 조사된 토지의 표시와 해당 토지의 소유자 등을 기록한 대장 및 도면\n(가)    (나)\n①공공측량  부동산종합공부\n②공공측량  지적공부\n③기본측량  부동산종합공부\n④기본측량  지적공부",
+      "answer": 3,
+      "explanation": "공간정보관리법 제2조의 기본측량은 다른 측량에 필요한 기초를 제공한다. 토지의 표시와 소유자 등을 기록한 지적 관련 대장과 도면이 지적공부다.",
+      "choiceNotes": [
+        "공공측량은 시행 목적과 범위가 다르고 부동산종합공부는 더 넓은 정보까지 통합한다.",
+        "두 번째 용어만 맞고 첫 번째는 기본측량이다.",
+        "토지대장·임야도 등 열거한 기록을 부르는 명칭은 지적공부다.",
+        "측량의 목적과 대장·도면의 범위를 모두 맞췄다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 2,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-03",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "GIS 입출력장치",
+      "prompt": "지리정보시스템(GIS)에서 사용하는 데이터 입력장치가 아닌 것은?",
+      "options": [
+        "키보드",
+        "디지타이저",
+        "플로터",
+        "마우스"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "지리정보시스템(GIS)에서 사용하는 데이터 입력장치가 아닌 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  키보드"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  디지타이저"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  플로터"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  마우스"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "지리정보시스템(GIS)에서 사용하는 데이터 입력장치가 아닌 것은?\n①키보드\n②디지타이저\n③플로터\n④마우스",
+      "answer": 2,
+      "explanation": "입력장치는 외부의 자료나 사용자의 동작을 시스템으로 보낸다. 플로터는 시스템에서 작성한 지도를 종이에 그려 내보낸다.",
+      "choiceNotes": [
+        "문자와 수치를 입력할 수 있다.",
+        "도면에서 점의 좌표를 읽어 입력한다.",
+        "대형 도면을 출력하는 장치다.",
+        "화면 위치와 선택 명령을 입력한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 3,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-04",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "지적원도의 속성 입력",
+      "prompt": "｢지적원도 데이터베이스 구축 작업기준｣상 좌표독취 및 속성정보 입력에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "필지경계선 중 직선경계는 각 굴곡점에 하나씩의 점 데이터만 있어야 한다.",
+        "연속되는 모든 선형데이터는 연결되어야 한다.",
+        "속성정보는 필지 하단 부분에 일렬로 입력한다.",
+        "지적원도에 소유자가 기록되어 있는 경우 지번ㆍ지목 아래에 한글로 소유자를 입력한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢지적원도 데이터베이스 구축 작업기준｣상 좌표독취 및 속성정보 입력에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  필지경계선 중 직선경계는 각 굴곡점에 하나씩의 점 데이터만 있어야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  연속되는 모든 선형데이터는 연결되어야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  속성정보는 필지 하단 부분에 일렬로 입력한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적원도에 소유자가 기록되어 있는 경우 지번ㆍ지목 아래에 "
+              },
+              {
+                "type": "text",
+                "text": "한글로 소유자를 입력한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적원도 데이터베이스 구축 작업기준｣상 좌표독취 및 속성정보 입력에 대한 설명으로 옳지 않은 것은?\n①필지경계선 중 직선경계는 각 굴곡점에 하나씩의 점 데이터만 있어야 한다.\n②연속되는 모든 선형데이터는 연결되어야 한다.\n③속성정보는 필지 하단 부분에 일렬로 입력한다.\n④지적원도에 소유자가 기록되어 있는 경우 지번ㆍ지목 아래에 한글로 소유자를 입력한다.",
+      "answer": 2,
+      "explanation": "지적원도 작업기준은 필지별 속성정보를 중앙에 배치하고 경계 등과 겹치지 않게 하도록 한다.",
+      "choiceNotes": [
+        "직선경계의 같은 굴곡점에 중복 점을 두지 않는다.",
+        "이어지는 경계의 선 데이터는 단절되지 않아야 한다.",
+        "필지 하단에 일렬로 배치한다는 부분이 기준과 다르다.",
+        "기록된 소유자는 지번·지목 아래에 한글로 입력한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 4,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-05",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "위성항법시스템",
+      "prompt": "범지구위성항법시스템(GNSS)이 아닌 것은?",
+      "options": [
+        "GPS",
+        "GMS",
+        "GLONASS",
+        "GALILEO"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  범지구위성항법시스템(GNSS)이 아닌 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  GPS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  GMS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  GLONASS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  GALILEO"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "범지구위성항법시스템(GNSS)이 아닌 것은?\n①GPS\n②GMS\n③GLONASS\n④GALILEO",
+      "answer": 1,
+      "explanation": "GNSS는 위성 신호로 위치와 시각 등을 구하는 체계다. GMS는 정지기상위성을 가리켜 목적이 다르다.",
+      "choiceNotes": [
+        "GPS는 미국의 위성항법 체계다.",
+        "GMS의 주 임무는 기상관측이다.",
+        "GLONASS는 러시아의 위성항법 체계다.",
+        "Galileo는 유럽의 위성항법 체계다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 5,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-06",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "토지 고유번호의 자리수",
+      "prompt": "｢부동산종합공부시스템 운영 및 관리규정｣상 토지 고유번호를 구성하는 코드 각각의 자릿수로 옳지 않은 것은?",
+      "options": [
+        "행정구역:  10",
+        "대장구분:  2",
+        "본번:  4",
+        "부번:  4"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢부동산종합공부시스템 운영 및 관리규정｣상 토지 고유번호를 구성하는 "
+            },
+            {
+              "type": "text",
+              "text": "코드 각각의 자릿수로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  행정구역:  10"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  대장구분:  2"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  본번:  4"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부번:  4"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢부동산종합공부시스템 운영 및 관리규정｣상 토지 고유번호를 구성하는 코드 각각의 자릿수로 옳지 않은 것은?\n①행정구역:  10\n②대장구분:  2\n③본번:  4\n④부번:  4",
+      "answer": 1,
+      "explanation": "토지 고유번호는 행정구역 10자리, 대장구분 1자리, 본번과 부번 각각 4자리로 총 19자리다.",
+      "choiceNotes": [
+        "행정구역의 세부 코드를 합쳐 10자리다.",
+        "대장구분을 두 자리로 잡으면 전체가 20자리가 된다.",
+        "본번에는 네 자리를 배정한다.",
+        "부번도 네 자리로 나타낸다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 6,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-07",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "벡터의 위상 요소",
+      "prompt": "벡터 데이터의 위상구조에서 선의 시작점이나 끝점을 의미하는 것은?",
+      "options": [
+        "아크(arc)",
+        "체인(chain)",
+        "노드(node)",
+        "버텍스(vertex)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "벡터 데이터의 위상구조에서 선의 시작점이나 끝점을 의미하는 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  아크(arc)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  체인(chain)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  노드(node)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  버텍스(vertex)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "벡터 데이터의 위상구조에서 선의 시작점이나 끝점을 의미하는 것은?\n①아크(arc)\n②체인(chain)\n③노드(node)\n④버텍스(vertex)",
+      "answer": 2,
+      "explanation": "노드는 선의 시작과 끝에서 다른 선과의 연결관계를 나타낸다. 도중에 선의 모양만 바꾸는 점과 구별한다.",
+      "choiceNotes": [
+        "아크는 두 노드 사이를 잇는 선 요소다.",
+        "체인은 연결된 선분의 연속을 뜻한다.",
+        "선의 시점과 종점이 노드다.",
+        "버텍스는 선의 굴곡 등을 나타내는 꼭짓점으로 끝점에 한정되지 않는다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 7,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-08",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "부동산종합공부 정보관리",
+      "prompt": "｢부동산종합공부시스템 운영 및 관리규정｣상 용어에 대한 정의로 옳지 않은 것은?",
+      "options": [
+        "운영지침서란 국토교통부장관이 부동산종합공부시스템을 통한 업무처리의 절차 및 방법에 대하여 체계적으로 정한 지침으로서 ‘운영자 전산처리지침서’와 ‘사용자 업무처리지침서’를 말한다.",
+        "정보관리체계란 국토교통부장관이 지적공부 및 부동산종합공부 정보를 지방자치단체 단위로 별도 관리ㆍ운영하는 체계를 말한다.",
+        "부동산종합공부시스템이란 지방자치단체가 지적공부 및 부동산종합공부 정보를 전자적으로 관리ㆍ운영하는 시스템을 말한다.",
+        "사용자란 부동산종합공부시스템을 이용하여 업무를 처리하는 업무담당자로서 부동산종합공부시스템에 사용자로 등록된 자를 말한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢부동산종합공부시스템 운영 및 관리규정｣상 용어에 대한 정의로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  운영지침서란 국토교통부장관이 부동산종합공부시스템을 통한 업무처리의 절차 및 방법에 대하여 체계적으로 정한 지침으로서 ‘운영자 전산처리지침서’와 ‘사용자 업무처리지침서’를 말한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  정보관리체계란 국토교통부장관이 지적공부 및 부동산종합공부 "
+              },
+              {
+                "type": "text",
+                "text": "정보를 지방자치단체 단위로 별도 관리ㆍ운영하는 체계를 말한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부동산종합공부시스템이란 지방자치단체가 지적공부 및 부동산종합공부 정보를 전자적으로 관리ㆍ운영하는 시스템을 말한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "사용자란 부동산종합공부시스템을 이용하여 업무를 처리하는 "
+              },
+              {
+                "type": "text",
+                "text": "업무담당자로서 부동산종합공부시스템에 사용자로 등록된 자를 말한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢부동산종합공부시스템 운영 및 관리규정｣상 용어에 대한 정의로 옳지 않은 것은?\n①운영지침서란 국토교통부장관이 부동산종합공부시스템을 통한 업무처리의 절차 및 방법에 대하여 체계적으로 정한 지침으로서 ‘운영자 전산처리지침서’와 ‘사용자 업무처리지침서’를 말한다.\n②정보관리체계란 국토교통부장관이 지적공부 및 부동산종합공부 정보를 지방자치단체 단위로 별도 관리ㆍ운영하는 체계를 말한다.\n③부동산종합공부시스템이란 지방자치단체가 지적공부 및 부동산종합공부 정보를 전자적으로 관리ㆍ운영하는 시스템을 말한다.\n④사용자란 부동산종합공부시스템을 이용하여 업무를 처리하는 업무담당자로서 부동산종합공부시스템에 사용자로 등록된 자를 말한다.",
+      "answer": 1,
+      "explanation": "지방자치단체가 전자적으로 업무를 처리하는 시스템과 국토교통부장관이 전국 단위에서 통합하는 관리체계를 구분한다.",
+      "choiceNotes": [
+        "운영자용 전산처리지침과 사용자용 업무처리지침을 포괄한다.",
+        "전국 통합 관리를 자치단체별 별도 관리로 잘못 설명했다.",
+        "지방자치단체가 지적공부와 부동산종합공부를 전자적으로 관리하는 시스템이다.",
+        "업무를 처리하기 위해 등록한 담당자를 가리킨다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 8,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-09",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "지리정보 국제표준",
+      "prompt": "지리정보에 대한 국제표준을 결정하는 국제표준화기구는?",
+      "options": [
+        "IGS",
+        "ISO/TC211",
+        "NGIS",
+        "USGS"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  지리정보에 대한 국제표준을 결정하는 국제표준화기구는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  IGS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  ISO/TC211"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  NGIS"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  USGS"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "지리정보에 대한 국제표준을 결정하는 국제표준화기구는?\n①IGS\n②ISO/TC211\n③NGIS\n④USGS",
+      "answer": 1,
+      "explanation": "ISO에서 지리정보와 지리정보학의 표준화를 전담하는 기술위원회가 TC 211이다.",
+      "choiceNotes": [
+        "IGS는 위성항법 관측자료 등을 제공하는 국제 서비스다.",
+        "ISO 19100 계열의 지리정보 표준을 담당한다.",
+        "NGIS는 국가 차원의 지리정보시스템이다.",
+        "USGS는 미국 지질조사기관이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 9,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-10",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "도면 데이터베이스 검수",
+      "prompt": "｢지적원도 데이터베이스 구축 작업기준｣상 도면데이터베이스 전환이 완료되면, 파악하여야 하는 도면 및 속성정보의 현황이 아닌 것은?",
+      "options": [
+        "지적측량기준점 통계",
+        "폴리건, 지번, 지목, 도면번호의 갯수",
+        "중복 지번수, 무지번수 현황",
+        "좌표계산에 의한 체적 통계"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢지적원도 데이터베이스 구축 작업기준｣상 도면데이터베이스 전환이 "
+            },
+            {
+              "type": "text",
+              "text": "완료되면, 파악하여야 하는 도면 및 속성정보의 현황이 아닌 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  지적측량기준점 통계"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  폴리건, 지번, 지목, 도면번호의 갯수"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  중복 지번수, 무지번수 현황"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  좌표계산에 의한 체적 통계"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적원도 데이터베이스 구축 작업기준｣상 도면데이터베이스 전환이 완료되면, 파악하여야 하는 도면 및 속성정보의 현황이 아닌 것은?\n①지적측량기준점 통계\n②폴리건, 지번, 지목, 도면번호의 갯수\n③중복 지번수, 무지번수 현황\n④좌표계산에 의한 체적 통계",
+      "answer": 3,
+      "explanation": "필지 폴리건과 지번 등 평면 자료의 수량·누락·중복을 확인한다. 좌표로 산출한 면적과 입체의 부피를 구별해야 한다.",
+      "choiceNotes": [
+        "지적측량기준점의 통계는 확인 대상이다.",
+        "공간객체와 대응하는 속성의 개수를 비교할 수 있다.",
+        "중복 지번과 지번이 없는 필지를 파악해 오류를 찾는다.",
+        "체적은 높이까지 필요한 입체량이므로 해당 도면의 점검 항목이 아니다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 10,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-11",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "버퍼 분석",
+      "prompt": "지적도의 특정 공간사상에서 일정 거리 이내의 영역을 설정하는 GIS 기능은?",
+      "options": [
+        "버퍼링(buffering)",
+        "항공삼각측량(aerial triangulation)",
+        "기하보정(geometric correction)",
+        "보간(interpolation)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "지적도의 특정 공간사상에서 일정 거리 이내의 영역을 설정하는 GIS "
+            },
+            {
+              "type": "text",
+              "text": "기능은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  버퍼링(buffering)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  항공삼각측량(aerial triangulation)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  기하보정(geometric correction)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  보간(interpolation)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "지적도의 특정 공간사상에서 일정 거리 이내의 영역을 설정하는 GIS 기능은?\n①버퍼링(buffering)\n②항공삼각측량(aerial triangulation)\n③기하보정(geometric correction)\n④보간(interpolation)",
+      "answer": 0,
+      "explanation": "도로 중심선에서 양쪽으로 50m 이내처럼 대상과의 거리를 기준으로 구역을 만드는 연산이 버퍼링이다.",
+      "choiceNotes": [
+        "점·선·면에서 지정한 거리의 영역을 생성한다.",
+        "항공사진 여러 장으로 지상점 등의 위치를 결정한다.",
+        "영상의 위치나 형태 왜곡을 보정하는 작업이다.",
+        "관측값 사이의 미지 값을 추정한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 11,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-12",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "벡터와 래스터의 구별",
+      "prompt": "벡터 구조에 해당하는 공간정보 데이터는?",
+      "options": [
+        "항공사진",
+        "디지타이저로 취득한 자료",
+        "인공위성 영상",
+        "스캐너로 취득한 자료"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  벡터 구조에 해당하는 공간정보 데이터는?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  항공사진"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  디지타이저로 취득한 자료"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  인공위성 영상"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  스캐너로 취득한 자료"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "벡터 구조에 해당하는 공간정보 데이터는?\n①항공사진\n②디지타이저로 취득한 자료\n③인공위성 영상\n④스캐너로 취득한 자료",
+      "answer": 1,
+      "explanation": "벡터 자료는 점의 좌표와 점들을 연결하는 순서로 형상을 표현한다. 디지타이저로 도면 경계를 따라 좌표를 취득하는 방식이 해당한다.",
+      "choiceNotes": [
+        "항공사진은 화소가 배열된 영상 자료다.",
+        "도면의 점과 선을 좌표열로 기록한다.",
+        "위성 영상은 일반적으로 격자별 관측값으로 구성된다.",
+        "스캔 직후의 영상은 래스터이며 선으로 만들려면 별도 변환이 필요하다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 12,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-13",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "래스터 자료 압축",
+      "prompt": "래스터 데이터의 압축기법이 아닌 것은?",
+      "options": [
+        "block code",
+        "quadtree",
+        "run-length code",
+        "conflation"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  래스터 데이터의 압축기법이 아닌 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  block code"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  quadtree"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  run-length code"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  conflation"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "래스터 데이터의 압축기법이 아닌 것은?\n①block code\n②quadtree\n③run-length code\n④conflation",
+      "answer": 3,
+      "explanation": "같은 값을 갖는 셀을 블록·구역·연속 길이로 표현하면 반복 저장을 줄일 수 있다. 서로 다른 지도 자료의 대응 객체를 맞추는 작업은 별개다.",
+      "choiceNotes": [
+        "블록 코드는 동일 값의 격자를 묶어 표현한다.",
+        "쿼드트리는 균일하지 않은 영역을 네 부분으로 재귀 분할한다.",
+        "런렝스는 연속된 값과 그 길이를 기록한다.",
+        "컨플레이션은 여러 출처의 공간자료를 대응시켜 통합하는 작업이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 13,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-14",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "종이 지적도의 수치화",
+      "prompt": "종이 형태의 지적도를 GIS 자료로 수치화하는 작업 순서로 옳은 것은?\n(가)  벡터라이징\t(나)  스캐닝\n(다)  정위치편집\t(라)  구조화편집",
+      "options": [
+        "(가) → (나) → (다) → (라)",
+        "(나) → (가) → (다) → (라)",
+        "(나) → (가) → (라) → (다)",
+        "(라) → (나) → (가) → (다)"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "종이 형태의 지적도를 GIS 자료로 수치화하는 작업 순서로 옳은 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "(가)  벡터라이징\t(나)  스캐닝\n(다)  정위치편집\t(라)  구조화편집"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  (가) → (나) → (다) → (라)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  (나) → (가) → (다) → (라)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  (나) → (가) → (라) → (다)"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  (라) → (나) → (가) → (다)"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "종이 형태의 지적도를 GIS 자료로 수치화하는 작업 순서로 옳은 것은?\n(가)  벡터라이징\t(나)  스캐닝\n(다)  정위치편집\t(라)  구조화편집\n①(가) → (나) → (다) → (라)\n②(나) → (가) → (다) → (라)\n③(나) → (가) → (라) → (다)\n④(라) → (나) → (가) → (다)",
+      "answer": 1,
+      "explanation": "도면을 스캔해 영상을 얻고 경계선을 벡터로 바꾼다. 그 뒤 정확한 위치에 맞춰 편집하고 위상과 속성을 구조화한다.",
+      "choiceNotes": [
+        "스캔 영상을 얻기 전에 벡터라이징을 배치했다.",
+        "스캐닝·벡터라이징·정위치편집·구조화편집의 순서다.",
+        "정위치편집과 구조화편집 순서를 바꿨다.",
+        "공간객체를 얻기 전에 구조화편집을 할 수 없다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 14,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-15",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "필지의 구조화편집",
+      "prompt": "｢지적원도 데이터베이스 구축 작업기준｣상 구조화편집에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "필지 내부에 다수의 필지가 연속되어 있는 경우에는 임의로 경계를 분리하여 폴리건을 형성하고, 지번ㆍ지목과 구분코드를 입력한다.",
+        "필지 내부에 독립된 폴리건이 있는 경우에는 내부에 속한 폴리건에 구분코드를 입력한다.",
+        "인접경계 표시선은 별도의 레이어로 구분하지 않는다.",
+        "구조화편집 데이터는 원점별ㆍ행정구역별ㆍ축척별로 하나의 파일로 제작하여야 한다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢지적원도 데이터베이스 구축 작업기준｣상 구조화편집에 대한 설명으로 "
+            },
+            {
+              "type": "text",
+              "text": "옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "필지 내부에 다수의 필지가 연속되어 있는 경우에는 임의로 "
+              },
+              {
+                "type": "text",
+                "text": "경계를 분리하여 폴리건을 형성하고, 지번ㆍ지목과 구분코드를 입력한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "필지 내부에 독립된 폴리건이 있는 경우에는 내부에 속한 폴리건에 "
+              },
+              {
+                "type": "text",
+                "text": "구분코드를 입력한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  인접경계 표시선은 별도의 레이어로 구분하지 않는다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "구조화편집 데이터는 원점별ㆍ행정구역별ㆍ축척별로 하나의 "
+              },
+              {
+                "type": "text",
+                "text": "파일로 제작하여야 한다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢지적원도 데이터베이스 구축 작업기준｣상 구조화편집에 대한 설명으로 옳지 않은 것은?\n①필지 내부에 다수의 필지가 연속되어 있는 경우에는 임의로 경계를 분리하여 폴리건을 형성하고, 지번ㆍ지목과 구분코드를 입력한다.\n②필지 내부에 독립된 폴리건이 있는 경우에는 내부에 속한 폴리건에 구분코드를 입력한다.\n③인접경계 표시선은 별도의 레이어로 구분하지 않는다.\n④구조화편집 데이터는 원점별ㆍ행정구역별ㆍ축척별로 하나의 파일로 제작하여야 한다.",
+      "answer": 2,
+      "explanation": "필지의 경계와 인접경계를 표시하는 보조선을 구별해야 잘못된 폴리건이 생기는 것을 막을 수 있다. 인접경계 표시선은 별도 레이어에 둔다.",
+      "choiceNotes": [
+        "연속된 내부 필지는 폴리건을 형성해 구분에 필요한 속성을 넣는다.",
+        "독립된 내부 폴리건에는 구분코드를 부여한다.",
+        "표시선을 별도의 레이어로 관리하지 않는다는 부분이 반대다.",
+        "원점·행정구역·축척을 기준으로 파일 단위를 구분한다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 15,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-16",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "부동산종합공부의 보존",
+      "prompt": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 부동산종합공부의 관리, 운영 및 열람에 대한 설명으로 옳지 않은 것은?",
+      "options": [
+        "지적소관청은 부동산종합공부를 관리ㆍ운영하며, 이를 영구히 보존하여야 한다.",
+        "부동산종합공부 등록사항을 관리하는 기관의 장은 지적소관청에 상시적으로 관련 정보를 제공하여야 한다.",
+        "부동산종합공부는 유일성을 확보하기 위하여 별도로 복제하여 관리하면 안 된다.",
+        "부동산종합공부를 열람하려는 자는 지적소관청이나 읍ㆍ면ㆍ동의 장에게 신청할 수 있다."
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 부동산종합공부의 관리, "
+            },
+            {
+              "type": "text",
+              "text": "운영 및 열람에 대한 설명으로 옳지 않은 것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "지적소관청은 부동산종합공부를 관리ㆍ운영하며, 이를 영구히 "
+              },
+              {
+                "type": "text",
+                "text": "보존하여야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부동산종합공부 등록사항을 관리하는 기관의 장은 지적소관청에 상시적으로 관련 정보를 제공하여야 한다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  부동산종합공부는 유일성을 확보하기 위하여 별도로 복제하여 관리하면 안 된다."
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "text",
+                "text": "부동산종합공부를 열람하려는 자는 지적소관청이나 읍ㆍ면ㆍ동의 "
+              },
+              {
+                "type": "text",
+                "text": "장에게 신청할 수 있다."
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢공간정보의 구축 및 관리 등에 관한 법률｣상 부동산종합공부의 관리, 운영 및 열람에 대한 설명으로 옳지 않은 것은?\n①지적소관청은 부동산종합공부를 관리ㆍ운영하며, 이를 영구히 보존하여야 한다.\n②부동산종합공부 등록사항을 관리하는 기관의 장은 지적소관청에 상시적으로 관련 정보를 제공하여야 한다.\n③부동산종합공부는 유일성을 확보하기 위하여 별도로 복제하여 관리하면 안 된다.\n④부동산종합공부를 열람하려는 자는 지적소관청이나 읍ㆍ면ㆍ동의 장에게 신청할 수 있다.",
+      "answer": 2,
+      "explanation": "공간정보관리법 제76조의2는 영구보존뿐 아니라 멸실이나 훼손에 대비해 별도 복제본을 관리하도록 한다.",
+      "choiceNotes": [
+        "관리·운영과 영구보존의 주체는 지적소관청이다.",
+        "등록사항 관리기관은 관련 정보를 상시 제공한다.",
+        "별도 복제 관리는 법에서 요구하는 보존 수단이다.",
+        "제76조의4에 따라 지적소관청이나 읍·면·동의 장에게 신청할 수 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 16,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-17",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "세계측지계 변환성과 검증",
+      "prompt": "(가), (나)에 들어갈 내용을 바르게 연결한 것은?\n｢지적공부 세계측지계 변환규정｣상 변환성과의 위치 검증 시 허용오차 범위는 경계점좌표등록부 시행지역에서 5 cm, 그 밖의 지역에서 (가) cm 이내로 하며, 변환성과의 면적 검증 시 허용면적 공차는 변환 전 산출면적 × (나) m² 이내로 한다.\n(가)    (나)",
+      "options": [
+        "10  1/10,000",
+        "10  1/20,000",
+        "15  1/10,000",
+        "15  1/20,000"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  (가), (나)에 들어갈 내용을 바르게 연결한 것은?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "｢지적공부 세계측지계 변환규정｣상 변환성과의 위치 검증 시 허용오차 범위는 경계점좌표등록부 시행지역에서 5 cm, 그 밖의 지역에서 (가) cm 이내로 하며, 변환성과의 면적 검증 시 허용면적 공차는 변환 전 산출면적 × (나) m² 이내로 한다."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " (가) ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " (나) ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  10  "
+              },
+              {
+                "type": "text",
+                "text": "1/10,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  10  "
+              },
+              {
+                "type": "text",
+                "text": "1/20,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  15  "
+              },
+              {
+                "type": "text",
+                "text": "1/10,000"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  15  "
+              },
+              {
+                "type": "text",
+                "text": "1/20,000"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "(가), (나)에 들어갈 내용을 바르게 연결한 것은?\n｢지적공부 세계측지계 변환규정｣상 변환성과의 위치 검증 시 허용오차 범위는 경계점좌표등록부 시행지역에서 5 cm, 그 밖의 지역에서 (가) cm 이내로 하며, 변환성과의 면적 검증 시 허용면적 공차는 변환 전 산출면적 × (나) m² 이내로 한다.\n(가)    (나)\n①10  1/10,000\n②10  1/20,000\n③15  1/10,000\n④15  1/20,000",
+      "answer": 0,
+      "explanation": "위치 허용오차는 경계점좌표등록부 시행지역 5cm, 그 밖의 지역 10cm다. 면적 검증에서는 변환 전 산출면적에 1/10,000을 곱한다.",
+      "choiceNotes": [
+        "10cm와 만분의 일을 각각 맞게 연결했다.",
+        "분모를 두 배로 잡아 면적 공차가 절반이 된다.",
+        "면적 계수는 맞지만 15cm는 허용오차보다 크다.",
+        "위치 한도와 면적 계수가 모두 다르다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 17,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-18",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "래스터의 논리 중첩",
+      "prompt": "두 개의 래스터 데이터 입력 레이어에서 ‘B’와 ‘8’을 찾아 논리적 XOR로 연산하여 중첩 분석한 결과는?\nB B A\nB B C\nC C A\n4 8 8\n5 8 8\n7 7 8",
+      "options": [
+        "1 0 1\n1 0 1\n0 0 1",
+        "1 1 1\n1 1 1\n0 0 1",
+        "0 1 0\n0 1 0\n0 0 0",
+        "1 1 0\n1 1 0\n0 0 0"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "두 개의 래스터 데이터 입력 레이어에서 ‘B’와 ‘8’을 찾아 논리적 "
+            },
+            {
+              "type": "text",
+              "text": "XOR로 연산하여 중첩 분석한 결과는?"
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "입력 레이어 1",
+              "rows": [
+                [
+                  "B",
+                  "B",
+                  "A"
+                ],
+                [
+                  "B",
+                  "B",
+                  "C"
+                ],
+                [
+                  "C",
+                  "C",
+                  "A"
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "type": "table",
+              "caption": "입력 레이어 2",
+              "rows": [
+                [
+                  "4",
+                  "8",
+                  "8"
+                ],
+                [
+                  "5",
+                  "8",
+                  "8"
+                ],
+                [
+                  "7",
+                  "7",
+                  "8"
+                ]
+              ]
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "table",
+                "caption": "중첩 결과",
+                "rows": [
+                  [
+                    "1",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "0",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "table",
+                "caption": "중첩 결과",
+                "rows": [
+                  [
+                    "1",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "1"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "table",
+                "caption": "중첩 결과",
+                "rows": [
+                  [
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "  "
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  "
+              },
+              {
+                "type": "table",
+                "caption": "중첩 결과",
+                "rows": [
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "1",
+                    "1",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0",
+                    "0"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "두 개의 래스터 데이터 입력 레이어에서 ‘B’와 ‘8’을 찾아 논리적 XOR로 연산하여 중첩 분석한 결과는?\nB B A\nB B C\nC C A\n4 8 8\n5 8 8\n7 7 8\n①1 0 1\n1 0 1\n0 0 1\n②1 1 1\n1 1 1\n0 0 1\n③0 1 0\n0 1 0\n0 0 0\n④1 1 0\n1 1 0\n0 0 0",
+      "answer": 0,
+      "explanation": "같은 위치의 두 셀에서 첫 값이 B라는 조건과 둘째 값이 8이라는 조건 중 하나만 참이면 1이다. 두 조건이 모두 맞는 첫 행 가운데는 0이다.",
+      "choiceNotes": [
+        "위 두 행은 각각 101이고 마지막 행은 001이다.",
+        "B와 8이 겹친 곳도 1로 처리한 OR 결과다.",
+        "두 조건을 동시에 만족하는 곳만 1로 만든 AND 결과다.",
+        "첫 레이어의 B만 표시해 둘째 레이어만 참인 칸이 빠졌다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 18,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-19",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "단일평면직각좌표계의 원점",
+      "prompt": "｢기본공간정보 구축규정｣상 기본공간정보 구축에 사용하는 단일평면직각좌표계 원점의 경위도는?\n경도(동경)    위도(북위)",
+      "options": [
+        "127도 00분  37도 00분",
+        "127도 30분  38도 00분",
+        "129도 00분  37도 00분",
+        "129도 30분  38도 00분"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "｢기본공간정보 구축규정｣상 기본공간정보 구축에 사용하는 단일"
+            },
+            {
+              "type": "text",
+              "text": "평면직각좌표계 원점의 경위도는?"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "    "
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " 경도(동경) ",
+              "underline": true
+            },
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": " 위도(북위) ",
+              "underline": true
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  127도 00분  37도 00분"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  127도 30분  38도 00분"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  129도 00분  37도 00분"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  129도 30분  38도 00분"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "｢기본공간정보 구축규정｣상 기본공간정보 구축에 사용하는 단일평면직각좌표계 원점의 경위도는?\n경도(동경)    위도(북위)\n①127도 00분  37도 00분\n②127도 30분  38도 00분\n③129도 00분  37도 00분\n④129도 30분  38도 00분",
+      "answer": 1,
+      "explanation": "전국을 한 좌표계로 표현하는 단일평면직각좌표계의 원점은 동경 127도 30분, 북위 38도다.",
+      "choiceNotes": [
+        "원점 경도가 30분 차이 나고 위도도 1도 작다.",
+        "경도 127.5도와 위도 38도를 도·분으로 표시했다.",
+        "경도와 위도가 모두 원점과 다르다.",
+        "북위 38도는 맞지만 경도가 기준보다 동쪽으로 2도 떨어져 있다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 19,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    },
+    {
+      "id": "official-2024-local-cadastralcomputing-20",
+      "subjectId": "cadastralcomputing",
+      "kind": "official",
+      "unit": "셰이프파일의 구성",
+      "prompt": "공간정보 데이터를 저장하는 shapefile 포맷을 구성하는 파일이 아닌 것은?",
+      "options": [
+        "prj",
+        "shx",
+        "dbf",
+        "dxf"
+      ],
+      "content": {
+        "prompt": [
+          [
+            {
+              "type": "text",
+              "text": "  "
+            },
+            {
+              "type": "text",
+              "text": "공간정보 데이터를 저장하는 shapefile 포맷을 구성하는 파일이 아닌 "
+            },
+            {
+              "type": "text",
+              "text": "것은?"
+            }
+          ]
+        ],
+        "options": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "  prj"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  shx"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  dbf"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "  dxf"
+              }
+            ]
+          ]
+        ]
+      },
+      "media": [],
+      "text": "공간정보 데이터를 저장하는 shapefile 포맷을 구성하는 파일이 아닌 것은?\n①prj\n②shx\n③dbf\n④dxf",
+      "answer": 3,
+      "explanation": "셰이프파일의 기본 묶음은 형상 shp, 위치 색인 shx, 속성 dbf다. 좌표계 정보는 prj를 함께 둘 수 있다.",
+      "choiceNotes": [
+        "투영법과 좌표계 정의를 저장하는 보조 파일이다.",
+        "개별 형상 레코드의 위치를 찾는 색인이다.",
+        "대상 객체의 속성을 표 형태로 저장한다.",
+        "DXF는 별도의 CAD 도면 교환 형식이다."
+      ],
+      "explanationSource": "공:부 자체 해설 · 출제 당시 기준 · 전문 감수 전",
+      "source": "인사혁신처",
+      "year": 2024,
+      "number": 20,
+      "booklet": "C",
+      "examDate": "2024-06-22",
+      "examType": "local",
+      "examName": "지방직 9급",
+      "examId": "local-9-2024",
+      "answerPublished": "2024-07-01",
+      "sourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4526",
+      "answerSourceUrl": "https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4531",
+      "sourceSha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+      "answerSha256": "3a8d4bdb2783cd4ec52ab0b019465506e163f98f8a901863f17e00a8ccad3a7e",
+      "original": {
+        "file": "data/originals/archives/10f8d3de3f8f11bc52b58101c3887346f805b959f4fe8535831dcd654faf34b3/fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4.hwpx",
+        "sha256": "fe686d4d847635ab6a9946ebdc1b1237b4e418fd0f18f2bea3146c04f09d4eb4",
+        "format": "hwpx"
+      },
+      "verification": {
+        "officialAnswersVerified": true,
+        "transcriptionSelfChecked": true,
+        "answer": "official-final-key-matched",
+        "figures": "lossless-source-pixels-matched",
+        "equations": "supported-subset-converted",
+        "explanation": "self-checked",
+        "paperReviewStatus": "complete-self-reviewed",
+        "publishedQuestionCount": 20,
+        "originalQuestionCount": 20,
+        "pendingOriginalNumbers": [],
+        "expertReviewed": false,
+        "currentStandardReviewed": false,
+        "checkedAt": "2026-12-31",
+        "sourceFormat": "hwpx"
+      },
+      "publishReady": true,
+      "answerPage": 2,
+      "licenseUrl": "https://www.data.go.kr/data/15060917/fileData.do"
+    }
+  ]
+}
