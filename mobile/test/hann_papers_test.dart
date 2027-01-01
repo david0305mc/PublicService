@@ -275,6 +275,47 @@ void main() {
       }
     }, timeout: const Timeout(Duration(minutes: 3)));
   }
+  test('all offline history notes exactly match playable questions and references', () async {
+    final notes = await HannNote.load(bundled);
+    final questions = bank.questions
+        .where((q) => q.official && isHannProfile(q.data['profileId']))
+        .toList();
+    bank.hold(questions);
+    try {
+      await bank.ensureLoaded(questions);
+      final ids = questions.map((q) => q.id).toSet();
+      var options = 0;
+      for (final r in notes) {
+        final id =
+            'hann-${r.round}-${r.level == '기본' ? 'basic' : 'advanced'}-${r.number}';
+        expect(ids.remove(id), isTrue, reason: id);
+        final q = bank.byId[id]!;
+        expect(
+          r.answer,
+          q.autoCredit ? '전원 정답' : q.key.map((v) => '${v + 1}번').join(' 또는 '),
+          reason: id,
+        );
+        expect(r.points, q.data['points'], reason: id);
+        expect(r.era, q.data['unit'], reason: id);
+        expect(r.summary, q.explanation, reason: id);
+        expect(r.notes, q.choiceNotes, reason: id);
+        expect(r.references, q.hannReferences, reason: id);
+        options += r.notes.length;
+      }
+      expect(ids, isEmpty);
+      expect(options, 9250);
+      for (final id in ['hann-58-advanced-23', 'hann-63-advanced-24']) {
+        final q = bank.byId[id]!;
+        expect(q.choiceNotes[4], contains('1607년'));
+        expect(
+          q.hannReferences.map((r) => r['url']),
+          contains(contains('km_029_0040_0010_0010')),
+        );
+      }
+    } finally {
+      bank.release(questions);
+    }
+  });
   test('history search reads all 2000 explanations with or without any original paper', () async {
     for (final current in [bundled, bank]) {
       final notes = await HannNote.load(current);
