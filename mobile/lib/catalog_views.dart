@@ -249,7 +249,7 @@ extension _CatalogViews on _HomeState {
                       Card(
                         margin: const EdgeInsets.symmetric(vertical: 8),
                         child: ListTile(
-                          title: const Text('문제지 보며 풀기 · 57~79회'),
+                          title: const Text('문제지 보며 풀기 · 55·57~79회'),
                           subtitle: const Text(
                             '공식 문제지를 열고 답을 입력하면 채점과 해설을 볼 수 있어요.',
                           ),

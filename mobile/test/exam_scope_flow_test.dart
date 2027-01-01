@@ -162,7 +162,7 @@ void main() {
     await open(tester, c);
     await tab(tester, 1);
     expect(find.text('앱에서 바로 풀기 · 80·81회'), findsOneWidget);
-    final entry = find.text('문제지 보며 풀기 · 57~79회');
+    final entry = find.text('문제지 보며 풀기 · 55·57~79회');
     await tester.ensureVisible(entry);
     await tester.pumpAndSettle();
     await tester.tap(entry);

@@ -150,6 +150,41 @@ def history(source, file):
                 subjects={level: answers}, points=points, choices=5 if code == 1 else 4, **extra)
 
 
+def practice(source, round_no, code):
+    """A round whose paper is only served question by question on the official practice pages."""
+    folder = source / f'ps5-q{round_no}-{code}'
+    lookup = source / f'ps5-a{round_no}-{code}'
+    exam = json.loads((folder / 'qitems.json').read_text())
+    listed = json.loads((folder / 'exams.json').read_text())
+    entry, = [t for level in listed['levels'] if level['levelCode'] == str(code)
+              for t in level['times'] if t['time'] == round_no]
+    official = json.loads(lookup.read_text())
+    level = exam['levelName']
+    if (exam['time'], exam['levelCode'], official['odrNo'], official['examKndNm']) != (
+            round_no, str(code), str(round_no), level) or level != {1: '심화', 3: '기본'}[code]:
+        raise ValueError(round_no)
+    answers = points = ''
+    if not len(exam['qitems']) == len(official['items']) == 50:
+        raise ValueError(round_no)
+    for i, (item, key) in enumerate(zip(exam['qitems'], official['items']), 1):
+        if (item['qitemNo'], item['answer'], str(item['points'])) != (key['qitemNo'], key['answer'], key['score']) \
+                or key['qitemNo'] != i or key['answer'] not in list('12345' if code == 1 else '1234'):
+            raise ValueError((round_no, i))
+        answers += key['answer']
+        points += key['score']
+    if sum(map(int, points)) != 100:
+        raise ValueError(round_no)
+    # One digest for the paper: the SHA-256 of the 50 image digests in question order.
+    images = ''.join(digest(folder / f'{i:02}.jpg') + '\n' for i in range(1, 51))
+    return dict(exam=f'{entry["examDate"][:4]}년 제{round_no}회 한국사능력검정시험',
+                agency='국사편찬위원회', examDate=entry['examDate'], booklet=None,
+                paperUrl=f'{HOST}/practice/exams/{"advanced" if code == 1 else "basic"}/{round_no}',
+                keyUrl=f'{HOST}/web/qbank/answer',
+                paperSha256=hashlib.sha256(images.encode()).hexdigest(), answerSha256=digest(lookup),
+                lookupUrl=f'{HOST}/api/site/exam/answers?odrId={round_no}&examKndCd={code}',
+                subjects={level: answers}, points=points, choices=5 if code == 1 else 4)
+
+
 def seoul():
     """Grade-seven papers set by Seoul itself; the final notice confirmed every provisional key."""
     review = json.loads((ROOT/'mobile/content/reviews/guide-localfinance.json').read_text())
@@ -204,7 +239,8 @@ def build(source):
                 sheets.append(history(source, file))
     if len(sheets) != 40:
         raise ValueError('missing papers')
-    return [seoul(), *sheets]
+    # Only the basic paper of round 55 is still offered for 2020 and 2021.
+    return [seoul(), *sheets, practice(source, 55, 3)]
 
 
 if __name__ == '__main__':
@@ -217,4 +253,4 @@ if __name__ == '__main__':
         TARGET.write_text(result)
     elif TARGET.read_text() != result:
         raise SystemExit('answer sheet mismatch')
-    print('41 official papers verified')
+    print(f'{len(json.loads(result))} official papers verified')

@@ -9,6 +9,10 @@ import mobile_past_sheets as sheets
 CONTENT = Path(__file__).resolve().parents[1] / 'mobile/content'
 # Advanced rounds whose five choices all have their own explanation.
 NOTED = set(range(57, 77))
+# Basic rounds with the same detail, four choices each.
+NOTED_BASIC = {55}
+# Served question by question on the official practice pages, so there are no page numbers.
+ONLINE = {'55'}
 NOTED_POLICE = {140811, 140531, 140237, 140028, 139902, 139716, 134406, 131517}
 
 
@@ -25,10 +29,10 @@ class PastSheets(unittest.TestCase):
             self.assertRegex(answers, '^[1-4]{20}$')
 
     def test_answer_keys(self):
-        self.assertEqual(len(self.sheets), 40)
-        self.assertEqual(len({s['paperUrl'] for s in self.sheets}), 40)
+        self.assertEqual(len(self.sheets), 41)
+        self.assertEqual(len({s['paperUrl'] for s in self.sheets}), 41)
         for sheet in self.sheets:
-            self.assertIn(int(sheet['examDate'][:4]), range(2022, 2026))
+            self.assertIn(int(sheet['examDate'][:4]), range(2021, 2026))
             for key in ('paperSha256', 'answerSha256'):
                 self.assertRegex(sheet[key], '^[a-f0-9]{64}$')
             for subject, answers in sheet['subjects'].items():
@@ -59,9 +63,13 @@ class PastSheets(unittest.TestCase):
             self.assertEqual(len(rows), len(sheet['subjects'][doc['subject']]))
             self.assertEqual(len(set(r['summary'] for r in rows)), len(rows))
             self.assertEqual([r['number'] for r in rows], list(range(1, len(rows)+1)))
-            self.assertEqual(sorted(set(r['page'] for r in rows)), list(range(1, 13)))
-            pages = [r['page'] for r in rows]
-            self.assertEqual(pages, sorted(pages), path.name)
+            if path.stem in ONLINE:
+                self.assertIn('/practice/exams/', doc['paperUrl'])
+                self.assertFalse([r for r in rows if 'page' in r])
+            else:
+                self.assertEqual(sorted(set(r['page'] for r in rows)), list(range(1, 13)))
+                pages = [r['page'] for r in rows]
+                self.assertEqual(pages, sorted(pages), path.name)
             for row in rows:
                 self.assertTrue(row['topic'])
                 self.assertGreater(len(row['summary']), 35)
@@ -69,6 +77,7 @@ class PastSheets(unittest.TestCase):
     def test_choice_notes(self):
         seen = {}
         rounds = set()
+        basic = set()
         police = set()
         for path in sorted((CONTENT / 'paper-notes').glob('*.json')):
             doc = json.loads(path.read_text())
@@ -81,8 +90,8 @@ class PastSheets(unittest.TestCase):
                 self.assertEqual([row['number'] for row in doc['items'] if 'notes' in row], scored)
                 police.add((int(path.stem.split('-')[1]), doc['subject']))
             else:
-                self.assertEqual(doc['subject'], '심화')
-                rounds.add(int(sheet['exam'].split('제')[1].split('회')[0]))
+                found = rounds if doc['subject'] == '심화' else basic
+                found.add(int(sheet['exam'].split('제')[1].split('회')[0]))
             for row in doc['items']:
                 where = (path.stem, row['number'])
                 self.assertEqual(len(row['notes']), sheet['choices'], where)
@@ -93,6 +102,7 @@ class PastSheets(unittest.TestCase):
                     self.assertNotIn(note, seen, (where, seen.get(note)))
                     seen[note] = where
         self.assertEqual(rounds, NOTED)
+        self.assertEqual(basic, NOTED_BASIC)
         self.assertEqual(police, {(post, subject) for post in NOTED_POLICE
                                   for subject in ('헌법', '형사법', '경찰학')})
 

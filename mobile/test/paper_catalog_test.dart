@@ -12,8 +12,8 @@ void main() {
     final old = sheets.where(
       (g) => g['paperUrl'] != null && g['agency'] != '서울특별시',
     );
-    expect(old.length, 56);
-    expect(old.expand((g) => g['items'] as List).length, 2399);
+    expect(old.length, 57);
+    expect(old.expand((g) => g['items'] as List).length, 2449);
     for (final g in old) {
       final items = (g['items'] as List).cast<ExamGuideData>();
       if (g['agency'] == '국사편찬위원회') {
@@ -46,11 +46,11 @@ void main() {
     final sheet = seoul.singleWhere((g) => g['subject'] == '환경공학');
     expect(sheet['hasSolutions'], isFalse);
   });
-  test('all 2022 to 2025 history sheets include paginated explanations', () {
+  test('every history sheet includes located explanations', () {
     final history = sheets.where(
       (g) => g['paperUrl'] != null && g['agency'] == '국사편찬위원회',
     );
-    expect(history.length, 32);
+    expect(history.length, 33);
     for (final sheet in history) {
       expect(sheet['hasSolutions'], isTrue);
       for (final q in sheet['items']) {
@@ -69,6 +69,16 @@ void main() {
         guide['subject'] == '심화' ? '송국리 유적과 청동기' : '전곡리의 구석기 문화',
       );
       expect(guide['items'][49]['summary'], contains('12쪽'));
+    }
+  });
+  test('the online 55th basic round shows question numbers, not pages', () {
+    final sheet = sheets.singleWhere((g) => g['exam'].contains('제55회'));
+    expect(sheet['examDate'], '2021-09-11');
+    expect(sheet['subject'], '기본');
+    expect(sheet['items'], hasLength(50));
+    expect(sheet['items'][49]['summary'], startsWith('문제지 50번 · 2점\n'));
+    for (final q in sheet['items']) {
+      expect(q['notes'], hasLength(4));
     }
   });
   testWidgets('history solution opens only after submission', (tester) async {
@@ -132,11 +142,13 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
-  test('choice notes cover whole papers and skip basic history', () {
+  test('choice notes cover whole papers and skip most basic history', () {
     for (final sheet in sheets.where((g) => g['paperUrl'] != null)) {
       if (sheet['guideId'] != null || sheet['subject'] == '심화') continue;
       final notes = [for (final q in sheet['items']) q['notes'] as List?];
-      if (sheet['agency'] != '경찰청' || notes.first == null) {
+      if (sheet['exam'].contains('제55회')) {
+        expect(notes, everyElement(hasLength(4)));
+      } else if (sheet['agency'] != '경찰청' || notes.first == null) {
         expect(notes, everyElement(isNull));
       } else {
         expect(notes, everyElement(hasLength(4)));
@@ -200,7 +212,8 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, '기본'));
     await tester.pumpAndSettle();
     expect(rounds().first, 79);
-    expect(rounds().length, 14);
+    expect(rounds().length, 15);
+    expect(rounds().last, 55);
     // Other agencies keep the year filter.
     await tester.tap(find.text('경찰'));
     await tester.pumpAndSettle();

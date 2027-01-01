@@ -25,6 +25,10 @@ Future<List<ExamGuideData>> loadPaperCatalog([
       final commentary = notes[(sheet['paperUrl'] as String, entry.key)];
       final readingPages = commentary?['pageSource'] == 'readingCopy';
       final pageLabel = readingPages ? '열람본' : '문제지';
+      // Round 55 is served question by question, so it has no page numbers.
+      String place(ExamGuideData note) => note['page'] == null
+          ? "$pageLabel ${note['number']}번"
+          : "$pageLabel ${note['page']}쪽";
       final solutions = <int, ExamGuideData>{
         for (final q in (commentary?['items'] as List? ?? const []))
           q['number'] as int: q as ExamGuideData,
@@ -51,8 +55,8 @@ Future<List<ExamGuideData>> loadPaperCatalog([
                 if (solutions[i + 1] case final note?) ...{
                   'topic': note['topic'],
                   'summary': points == null
-                      ? "$pageLabel ${note['page']}쪽 · 시험 당시 기준\n${note['summary']}"
-                      : "$pageLabel ${note['page']}쪽 · ${points[i]}점\n${note['summary']}",
+                      ? "${place(note)} · 시험 당시 기준\n${note['summary']}"
+                      : "${place(note)} · ${points[i]}점\n${note['summary']}",
                   'sources': note['sources'] ?? const <String>[],
                   if (note['notes'] != null) 'notes': note['notes'],
                 },
