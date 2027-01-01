@@ -107,7 +107,9 @@ class PastSheets(unittest.TestCase):
                 '건축구조학': [6, 12, 18, 20], '건축시공학': [7, 14, 20],
                 '응용역학': [6, 12, 16, 20], '토질역학': [7, 12, 16, 20],
                 '수리수문학': [10, 17, 20], '지적학': [10, 16, 20],
-                '지적측량학': [8, 15, 20], '지적전산학': [6, 14, 20]}
+                '지적측량학': [8, 15, 20], '지적전산학': [6, 14, 20],
+                '환경계획': [5, 11, 15, 20], '환경공학': [7, 14, 20],
+                '생태학': [9, 20]}
         files = list((CONTENT / 'paper-notes').glob('seoul-4028-*.json'))
         original = json.loads((CONTENT/'reviews/guide-localfinance.json').read_text())
         archive = sheets.ROOT / original['originals'][0]['archive']['path']
