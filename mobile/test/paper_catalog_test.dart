@@ -116,6 +116,9 @@ void main() {
       '응용역학': '13242322121342422134',
       '토질역학': '42111442133122243342',
       '수리수문학': '31412221211344334143',
+      '지적학': '13421321113443342421',
+      '지적측량학': '13322314242131423341',
+      '지적전산학': '13142343124124134243',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -264,6 +267,9 @@ void main() {
     '응용역학',
     '토질역학',
     '수리수문학',
+    '지적학',
+    '지적측량학',
+    '지적전산학',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
