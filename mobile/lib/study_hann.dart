@@ -174,6 +174,16 @@ enum HannPracticeFilter {
   final String label;
 }
 
+class HannEraProgress {
+  int correct = 0;
+  int wrong = 0;
+  int unseen = 0;
+  int get attempted => correct + wrong;
+  int get total => attempted + unseen;
+  int? get accuracy =>
+      attempted == 0 ? null : (100 * correct / attempted).round();
+}
+
 /// A short, untimed set from either the library selection or my history track.
 /// Never count automatic credits as practice or evidence of mastery.
 class HannPracticePool {
@@ -181,9 +191,11 @@ class HannPracticePool {
     Iterable<Question> candidates,
     String profile,
     HannPracticeFilter filter,
-    StudyController controller,
-  ) {
+    StudyController controller, {
+    String? kind,
+  }) {
     final stars = controller.bookmarks.toSet();
+    final seen = <String>{};
     for (final q in candidates) {
       final era = q.data['unit'];
       if (!isHannProfile(profile) ||
@@ -191,19 +203,51 @@ class HannPracticePool {
           !q.official ||
           q.autoCredit ||
           q.key.isEmpty ||
-          !HannPaper.eras.containsValue(era)) {
+          !HannPaper.eras.containsValue(era) ||
+          !seen.add(q.id)) {
         continue;
       }
+      final type = q.hannLayout?.kind ?? _bundledKind(q.id);
+      kinds[type] = (kinds[type] ?? 0) + 1;
+      if (kind != null && kind != type) continue;
       final progress = controller.progress[q.id];
+      final summary = results[era as String] ??= HannEraProgress();
+      final latest = progress?['correct'];
+      if (latest == true) {
+        summary.correct++;
+      } else if (latest == false) {
+        summary.wrong++;
+      } else {
+        summary.unseen++;
+      }
       final include = switch (filter) {
         HannPracticeFilter.all => true,
-        HannPracticeFilter.newOnly => progress == null,
-        HannPracticeFilter.wrong => progress?['correct'] == false,
+        HannPracticeFilter.newOnly => latest == null,
+        HannPracticeFilter.wrong => latest == false,
         HannPracticeFilter.saved => stars.contains(q.id),
       };
-      if (include) (groups[era as String] ??= []).add(q);
+      if (include) (groups[era] ??= []).add(q);
     }
   }
+  // Bundled papers have no image layout. Keep their classification available
+  // offline before the body text pack has been loaded.
+  static String _bundledKind(String id) =>
+      HannLayout.kinds[switch (id) {
+        'hann-80-advanced-44' ||
+        'hann-81-advanced-10' ||
+        'hann-81-advanced-20' ||
+        'hann-81-advanced-24' ||
+        'hann-81-advanced-32' ||
+        'hann-81-advanced-39' ||
+        'hann-81-advanced-43' => 1,
+        'hann-81-advanced-7' => 2,
+        'hann-81-advanced-21' => 4,
+        'hann-81-advanced-36' => 5,
+        _ => 0,
+      }];
+  final kinds = <String, int>{};
+  // Counts always cover the selected papers, even under a progress filter.
+  final results = <String, HannEraProgress>{};
   final groups = <String, List<Question>>{};
   int count(Set<String> eras) => groups.entries
       .where((e) => eras.isEmpty || eras.contains(e.key))

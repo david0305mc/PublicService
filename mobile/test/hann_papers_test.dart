@@ -164,6 +164,21 @@ void main() {
       }) => HannPracticePool(bank.questions, profile, filter, c);
       final all = pool(HannPracticeFilter.all);
       expect(all.count({}), 1249);
+      final duplicates = HannPracticePool(
+        [...bank.questions, ...bank.questions],
+        'hann-advanced',
+        HannPracticeFilter.all,
+        c,
+      );
+      expect(duplicates.count({}), 1249);
+      expect(
+        duplicates.results.values.fold<int>(0, (sum, r) => sum + r.unseen),
+        1249,
+      );
+      expect(
+        duplicates.results.values.every((r) => r.accuracy == null),
+        isTrue,
+      );
       expect(
         pool(HannPracticeFilter.all, profile: 'hann-basic').count({}),
         750,
@@ -191,6 +206,10 @@ void main() {
       await c.start([q], mode: 'quick');
       await c.answer(q, q.key.first, 'sure');
       expect(pool(HannPracticeFilter.wrong).count({}), 0);
+      final updated = pool(HannPracticeFilter.wrong).results[q.data['unit']]!;
+      expect(updated.attempted, 1);
+      expect(updated.wrong, 0);
+      expect(updated.accuracy, 100);
       expect(
         bank.byId['hann-64-advanced-37']!.choiceNotes[1],
         contains('민족 협동 전선'),
@@ -304,6 +323,104 @@ void main() {
       expect(c.session, isNull);
       expect(c.activeMock, isNull);
       expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'history progress retries only the missed era even when unseen filter is active',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 620);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bundled);
+      await c.configureExam('hann-advanced', ['hann']);
+      final sample = c.quickPool
+          .where((q) => q.data['unit'] == '고려')
+          .take(2)
+          .toList();
+      await c.start(sample, mode: 'quick');
+      await c.answer(sample.first, (sample.first.key.first + 1) % 5, 'unsure');
+      await c.next();
+      await c.answer(sample.last, sample.last.key.first, 'sure');
+      await c.next();
+      await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
+      await tester.pumpAndSettle();
+      Future<void> tap(String name) async {
+        final button = find.text(name);
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+      }
+
+      await tap('시대별 연습');
+      await tap('안 푼 문제');
+      await tap('시대별 풀이 현황');
+      expect(find.text('2/17문항 풀이 · 정답률 50%'), findsOneWidget);
+      expect(find.text('고려 안 푼 문제 15개'), findsOneWidget);
+      await tap('고려 오답 1개');
+      expect(c.sessionQuestions.single.id, sample.first.id);
+      expect(c.session!['mode'], 'quick');
+      expect(c.activeMock, isNull);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+  test(
+    'history kinds include the bundled papers and ignore automatic credits',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final counts = <int>[];
+      for (final kind in HannLayout.kinds) {
+        var count = 0;
+        for (final profile in ['hann-basic', 'hann-advanced']) {
+          final pool = HannPracticePool(
+            bank.questions,
+            profile,
+            HannPracticeFilter.all,
+            c,
+            kind: kind,
+          );
+          final items = pool.draw({}, 2000);
+          expect(items.length, pool.kinds[kind] ?? 0);
+          expect(
+            items.every(
+              (q) => q.hannLayout == null || q.hannLayout!.kind == kind,
+            ),
+            isTrue,
+          );
+          count += items.length;
+        }
+        counts.add(count);
+      }
+      expect(counts, [1734, 116, 53, 30, 56, 10]);
+    },
+  );
+  testWidgets(
+    'history type and unseen filters can start a one-question timeline drill',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 620);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bundled);
+      await c.configureExam('hann-advanced', ['hann']);
+      await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
+      await tester.pumpAndSettle();
+      Future<void> tap(String name) async {
+        final button = find.text(name);
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+      }
+
+      await tap('시대별 연습');
+      await tap('안 푼 문제');
+      await tap('문제 유형 · 전체');
+      await tap('연표 읽기 1');
+      await tap('1문항 중 1문항 풀기');
+      expect(c.sessionQuestions.single.id, 'hann-81-advanced-21');
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
     },
   );
   testWidgets('history home selects an era without starting a timed mock', (
