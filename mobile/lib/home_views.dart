@@ -328,7 +328,9 @@ extension _HomeLibraryViews on _HomeState {
                 ? '${c.examTitle} ${mocks.where((m) => m.available).length}회분'
                 : (c.examTrack?['id'] == 'driving-ko')
                 ? '운전면허 · 40문항'
-                : '공인중개사·한능검'
+                : isTechnicalProgram(c.examTrack?['programId'])
+                ? "${c.examTrack!['grade']} · 자체 연습"
+                : '공인중개사·한능검·기술자격'
           : '지난 모의고사 기록',
       () => Navigator.push(
         context,
@@ -788,7 +790,9 @@ extension _HomeLibraryViews on _HomeState {
         ),
         const SizedBox(height: 8),
         Text(
-          '공식 기출 · 책형 ${paper.booklet} · ${paper.coverageLabel}',
+          paper.first.technicalPractice
+              ? '자체 제작 · 실제 기출이 아닙니다 · ${paper.coverageLabel}'
+              : '공식 기출 · 책형 ${paper.booklet} · ${paper.coverageLabel}',
           style: const TextStyle(color: Colors.black54, height: 1.7),
         ),
         const SizedBox(height: 16),
@@ -835,25 +839,40 @@ extension _HomeLibraryViews on _HomeState {
             },
             child: const Text('처음부터 다시 풀기'),
           ),
-        Wrap(
-          spacing: 8,
-          children: [
-            TextButton.icon(
-              onPressed: () => perform(
-                () => openSource(paper.first.data['sourceUrl'] as String?),
+        if (paper.first.technicalPractice)
+          TextButton.icon(
+            onPressed: () => perform(
+              () => openSource(
+                c.bank.examRules['profiles'][paper
+                        .first
+                        .data['profileId']]['sourceUrl']
+                    as String,
               ),
-              icon: const Icon(Icons.open_in_new, size: 16),
-              label: const Text('공식 문제 원본'),
             ),
-            TextButton(
-              onPressed: () => perform(
-                () =>
-                    openSource(paper.first.data['answerSourceUrl'] as String?),
+            icon: const Icon(Icons.open_in_new, size: 16),
+            label: const Text('큐넷 종목 안내'),
+          )
+        else
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                onPressed: () => perform(
+                  () => openSource(paper.first.data['sourceUrl'] as String?),
+                ),
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: const Text('공식 문제 원본'),
               ),
-              child: const Text('공식 최종정답'),
-            ),
-          ],
-        ),
+              TextButton(
+                onPressed: () => perform(
+                  () => openSource(
+                    paper.first.data['answerSourceUrl'] as String?,
+                  ),
+                ),
+                child: const Text('공식 최종정답'),
+              ),
+            ],
+          ),
       ],
     ),
   );
@@ -915,6 +934,9 @@ extension _HomeLibraryViews on _HomeState {
 
 String sourceLabelV2(String source) =>
     const {
+      'industrial-safety': '산업안전기사',
+      'electrical-engineer': '전기기사',
+      'electrical-craftsman': '전기기능사',
       'national': '국가직',
       'local': '지방직',
       'regional9': '지역인재 9급',

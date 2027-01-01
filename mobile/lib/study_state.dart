@@ -261,6 +261,9 @@ void validateTimedMock(dynamic m, {bool finished = false}) {
         'realtor-stage2',
         'hann-advanced',
         'hann-basic',
+        'industrial-safety-written',
+        'electrical-engineer-written',
+        'electrical-craftsman-written',
         civilMockProfile,
       ].contains(m['profile']) ||
       m['ids'] is! List ||
@@ -276,7 +279,8 @@ void validateTimedMock(dynamic m, {bool finished = false}) {
       m['flags'] is! List ||
       m['durationMs'] is! int ||
       m['durationMs'] <= 0 ||
-      m['durationMs'] > 9000000 ||
+      m['durationMs'] >
+          (m['profile'] == 'industrial-safety-written' ? 10800000 : 9000000) ||
       m['remainingMs'] is! int ||
       m['remainingMs'] < 0 ||
       m['remainingMs'] > m['durationMs'] ||

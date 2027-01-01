@@ -147,6 +147,9 @@ class Question {
       : ((data['acceptedAnswers'] as List?)?.cast<int>() ??
             [data['answer'] as int]);
   bool get official => data['kind'] == 'official';
+  bool get technicalPractice =>
+      data['kind'] == 'sample' && isTechnicalProgram(data['programId']);
+  bool get hasPaper => official || technicalPractice;
   // The transcript has its own table, formula and image blocks.
   bool get structured => data['structured'] == true;
   // Library badges use any pending review; timed mocks only the subject's own.
@@ -155,7 +158,9 @@ class Question {
   String get packPath => hannPaper != null
       ? 'device/${data['examId']}'
       : 'packs/${data['examType'] ?? 'sample'}/$subject.json';
-  String get label => official
+  String get label => technicalPractice
+      ? "${data['examName']} · ${data['unit']} ${data['number']}번"
+      : official
       ? '${data['examName']} · $year년 · ${data['number']}번'
       : '스마트 기출 자체 예제';
 }

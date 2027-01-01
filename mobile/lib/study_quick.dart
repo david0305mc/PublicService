@@ -4,12 +4,12 @@ const quickCount = 10;
 
 /// The home button that starts a short mixed set without choosing a paper.
 extension QuickStudy on StudyController {
-  /// Real past questions of my exam that can be graded and whose explanation
+  /// Past questions and dedicated practice sets of my exam that can be graded and whose explanation
   /// is finished.
   List<Question> get quickPool => bank.questions
       .where(
         (q) =>
-            q.official &&
+            q.hasPaper &&
             q.canPractice &&
             !q.pendingExplanation &&
             q.data['partialReview'] != true &&

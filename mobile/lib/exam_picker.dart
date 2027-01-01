@@ -122,7 +122,7 @@ class _ExamPickerState extends State<ExamPicker> {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(switch (category) {
                       ExamCategory.civil => '9급 · 8급 · 7급 · 5급',
-                      ExamCategory.certificate => '한국사능력검정시험 · 공인중개사',
+                      ExamCategory.certificate => '한능검 · 기사 · 기능사 등',
                     }),
                   ),
                   trailing: const Icon(Icons.chevron_right),

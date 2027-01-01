@@ -29,7 +29,10 @@ void main() {
       expect(set, hasLength(quickCount), reason: '${track['id']}');
       expect(set.map((q) => q.id).toSet(), hasLength(quickCount));
       for (final q in set) {
-        expect(c.matchesMyExam(q) && q.official, isTrue);
+        expect(
+          c.matchesMyExam(q) && (q.official || q.technicalPractice),
+          isTrue,
+        );
         expect(q.key, isNotEmpty);
         expect(q.data['partialReview'], isNot(true));
       }

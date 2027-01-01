@@ -10,18 +10,21 @@ void main() {
   late QuestionBank bank;
   setUpAll(() async => bank = await QuestionBank.loadAll());
 
-  test('papers contain each official question exactly once and retain booklet boundaries', () {
+  test('papers contain each official or technical practice question exactly once and retain booklet boundaries', () {
     final ids = bank.papers
         .expand((p) => p.questions)
         .map((q) => q.id)
         .toList();
-    expect(ids.length, bank.questions.where((q) => q.official).length);
+    expect(
+      ids.length,
+      bank.questions.where((q) => q.official || q.technicalPractice).length,
+    );
     expect(ids.toSet().length, ids.length);
     for (final paper in bank.papers) {
       expect(
         paper.questions.every(
           (q) =>
-              q.official &&
+              (q.official || q.technicalPractice) &&
               q.subject == paper.subject &&
               q.data['examId'] == paper.first.data['examId'] &&
               q.data['booklet'] == paper.first.data['booklet'],

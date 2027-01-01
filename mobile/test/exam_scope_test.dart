@@ -61,7 +61,7 @@ void main() {
         .where((p) => c.inExamScope(p.first, ExamScope.category))
         .map((p) => p.program)
         .toSet();
-    expect(programs, {'hann', 'realtor', 'driving'});
+    expect(programs, {'hann', 'realtor', 'driving', 'industrial-safety', 'electrical-engineer', 'electrical-craftsman'});
   });
 
   test('driving practice loads one-answer items in the certificate scope', () async {

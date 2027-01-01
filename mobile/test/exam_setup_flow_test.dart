@@ -220,7 +220,7 @@ void main() {
       }
     }
     seen.add('공무원 $civil');
-    expect(seen, ['자격증 4', '공무원 ${bank.tracks.length - 4}']);
+    expect(seen, ['자격증 7', '공무원 ${bank.tracks.length - 7}']);
   });
 
   for (final entry in {
@@ -232,6 +232,9 @@ void main() {
     'regional9': '공무원',
     'realtor-stage2': '자격증',
     'hann-advanced': '자격증',
+    'industrial-safety-written': '자격증',
+    'electrical-engineer-written': '자격증',
+    'electrical-craftsman-written': '자격증',
   }.entries) {
     testWidgets('saved ${entry.key} reopens selected without changes', (
       tester,

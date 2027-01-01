@@ -375,7 +375,7 @@ extension _CatalogViews on _HomeState {
               child: Column(
                 children: [
                   const Text(
-                    '실제로 수록된 공식 기출 시험지만 표시합니다.',
+                    '기사·기능사 필기는 자체 제작 연습문제입니다.',
                     style: TextStyle(fontSize: 12, color: Colors.black54),
                   ),
                   TextButton(

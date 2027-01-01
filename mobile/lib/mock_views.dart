@@ -231,7 +231,16 @@ class MockLobby extends StatelessWidget {
                       Text(
                         '${paper.minutes}분 · ${paper.questions.length}/${paper.expected}문항',
                       ),
-                      if (paper.trackId != null)
+                      if (paper.questions.first.technicalPractice)
+                        Text(
+                          paper.profile == 'electrical-craftsman-written'
+                              ? '자체 제작 · 연습용으로 과목당 20문항씩 배분했어요. 총점 60점 이상이 목표예요.'
+                              : '자체 제작 · 과목당 40점 이상, 평균 60점 이상이 목표예요.',
+                        ),
+                      if (paper.profile == 'industrial-safety-written')
+                        const Text('150분을 초과해 풀면 모의고사 결과 요약은 이 기기에만 저장돼요.'),
+                      if (paper.trackId != null ||
+                          paper.questions.first.technicalPractice)
                         Text(
                           paper.subjects.map(c.bank.subjectName).join(' · '),
                           style: const TextStyle(
@@ -770,6 +779,8 @@ class _MockResultState extends State<MockResultScreen> {
           Text(
             hann
                 ? '연습 결과 · $grade'
+                : result['profile'] == 'electrical-craftsman-written'
+                ? '자체 연습 · 총점 60점 기준 ${result['thresholdMet'] == true ? '충족' : '미달'}'
                 : result['profile'] == civilMockProfile
                 ? '${result['thresholdMet'] == true ? '모든 과목이 40점 이상이에요' : '40점 미만(과락) 과목이 있어요'}\n합격선은 해마다 다릅니다. 공식 합격 판정이 아닌 연습 결과입니다.'
                 : '${result['thresholdMet'] == true ? '평균 60점·과목별 40점 기준 충족' : '평균 60점·과목별 40점 기준 미달'}${result['profile'] == 'realtor-stage2' ? '\n해당 교시의 연습 결과입니다. 2차 전체 합격 판정이 아닙니다.' : '\n공식 합격 판정이 아닌 연습 결과입니다.'}',
@@ -897,23 +908,27 @@ class _MockResultState extends State<MockResultScreen> {
                                 stars.contains(id) ? '즐겨찾기 해제' : '즐겨찾기 추가',
                               ),
                             ),
-                          TextButton(
-                            onPressed: () =>
-                                source(context, q.data['sourceUrl'] as String?),
-                            child: const Text('문제 원본'),
-                          ),
-                          TextButton(
-                            onPressed: () => source(
-                              context,
-                              q.data['answerSourceUrl'] as String?,
+                          if (q.official)
+                            TextButton(
+                              onPressed: () => source(
+                                context,
+                                q.data['sourceUrl'] as String?,
+                              ),
+                              child: const Text('문제 원본'),
                             ),
-                            child: Text(
-                              q.hannPaper != null &&
-                                      q.data['answerPublished'] == null
-                                  ? '공식 정답 자료'
-                                  : '공식 최종정답',
+                          if (q.official)
+                            TextButton(
+                              onPressed: () => source(
+                                context,
+                                q.data['answerSourceUrl'] as String?,
+                              ),
+                              child: Text(
+                                q.hannPaper != null &&
+                                        q.data['answerPublished'] == null
+                                    ? '공식 정답 자료'
+                                    : '공식 최종정답',
+                              ),
                             ),
-                          ),
                         ],
                       ),
                     ] else

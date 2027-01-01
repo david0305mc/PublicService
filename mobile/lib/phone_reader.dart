@@ -307,7 +307,7 @@ class _PhonePaper extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  '공식 최종정답: ${q.key.map((i) => "${i + 1}번").join(" 또는 ")}',
+                                  '${q.official ? '공식 최종정답' : '자체 예제 정답'}: ${q.key.map((i) => "${i + 1}번").join(" 또는 ")}',
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
                                     color: pine,
@@ -372,7 +372,9 @@ class _PhonePaper extends StatelessWidget {
                     title: const Text('문항 정보 및 출처'),
                     children: [
                       Text(
-                        '책형 ${q.data['booklet'] ?? "—"} · ${q.hannPaper != null ? controller.bank.subjectName(q.subject) : q.data['unit'] ?? ""}${q.data['points'] != null ? " · ${q.data['points']}점" : ""}',
+                        q.technicalPractice
+                            ? '2026년 필기 기준 · 스마트 기출 자체 제작'
+                            : '책형 ${q.data['booklet'] ?? "—"} · ${q.hannPaper != null ? controller.bank.subjectName(q.subject) : q.data['unit'] ?? ""}${q.data['points'] != null ? " · ${q.data['points']}점" : ""}',
                       ),
                       ...sources,
                     ],

@@ -92,6 +92,9 @@ test('stored copies match their ledger without changing paths or content version
     }
   }
   for(const q of (await read('keyed-only.json')).questions) added.add(q.id);
+  const technical = source.records.filter(q => q.kind === 'sample' && q.id.startsWith('practice-2026-'));
+  assert.equal(technical.length, 280);
+  for (const q of technical) added.add(q.id);
   const original = hashes.map(([id, hash]) => [id, beforeReview.get(id) ?? hash]).filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original,

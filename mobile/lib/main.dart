@@ -436,7 +436,7 @@ class _HomeState extends State<Home> {
         (subject == null || q.subject == subject) &&
         (year == null || q.year == year) &&
         (exam == null || q.data['examType'] == exam) &&
-        (includeSamples || q.official) &&
+        (includeSamples || q.hasPaper) &&
         (!starsOnly || c.bookmarks.contains(q.id)),
   );
   // Reading every exam's text would undo the split, so a full-text search
@@ -693,7 +693,7 @@ class _HomeState extends State<Home> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        heading('PRACTICE', '한 문제씩, 확실하게', '공식 최종정답을 기준으로 채점합니다.'),
+        heading('PRACTICE', '한 문제씩, 확실하게', '기사·기능사 필기는 자체 제작 연습문제입니다.'),
         if (c.hasExam) ...[scopeChips(refresh), const SizedBox(height: 14)],
         DropdownButtonFormField<String>(
           key: ValueKey('subject $examKey $scope'),
@@ -783,7 +783,7 @@ class _HomeState extends State<Home> {
           spacing: 8,
           children: [
             FilterChip(
-              label: const Text('예제 포함'),
+              label: const Text('단독 예제 포함'),
               selected: includeSamples,
               onSelected: (v) => refresh(() => includeSamples = v),
             ),
@@ -1172,7 +1172,9 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 6),
         Text(
-          '책형 ${q.data['booklet'] ?? '—'} · ${q.hannPaper != null ? c.bank.subjectName(q.subject) : q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
+          q.technicalPractice
+              ? q.label
+              : '책형 ${q.data['booklet'] ?? '—'} · ${q.hannPaper != null ? c.bank.subjectName(q.subject) : q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
           style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
         ),
         if (!q.canPractice && c.statusEnabled(StatusOption.notice))
@@ -1292,7 +1294,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                   Text(
                     q.autoCredit
                         ? '응답하지 않아도 정답으로 인정됩니다.'
-                        : '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
+                        : '${q.official ? '공식 최종정답' : '자체 예제 정답'}: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
                   ),
                   const Divider(height: 30),
                   _Explanation(q, controller: c),
@@ -1303,32 +1305,35 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
           nextButton,
         ],
       ];
-      final sources = <Widget>[
-        const SizedBox(height: 20),
-        Text(
-          '출처: ${q.data['source'] ?? '스마트 기출'} · 최종정답 발표 ${q.data['answerPublished'] ?? '—'}',
-          style: const TextStyle(fontSize: 12),
-        ),
-        Wrap(
-          spacing: 8,
-          children: [
-            TextButton.icon(
-              onPressed: () =>
-                  perform(() => openSource(q.data['sourceUrl'] as String?)),
-              icon: const Icon(Icons.open_in_new, size: 16),
-              label: const Text('문제 원본'),
-            ),
-            TextButton.icon(
-              onPressed: () => perform(
-                () => openSource(q.data['answerSourceUrl'] as String?),
+      final sources = !q.official
+          ? <Widget>[]
+          : <Widget>[
+              const SizedBox(height: 20),
+              Text(
+                '출처: ${q.data['source'] ?? '스마트 기출'} · 최종정답 발표 ${q.data['answerPublished'] ?? '—'}',
+                style: const TextStyle(fontSize: 12),
               ),
-              icon: const Icon(Icons.open_in_new, size: 16),
-              label: const Text('공식 최종정답'),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
-      ];
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => perform(
+                      () => openSource(q.data['sourceUrl'] as String?),
+                    ),
+                    icon: const Icon(Icons.open_in_new, size: 16),
+                    label: const Text('문제 원본'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => perform(
+                      () => openSource(q.data['answerSourceUrl'] as String?),
+                    ),
+                    icon: const Icon(Icons.open_in_new, size: 16),
+                    label: const Text('공식 최종정답'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+            ];
       return Scaffold(
         appBar: AppBar(
           title: Text(

@@ -9,12 +9,20 @@ enum ExamCategory {
   final String label;
 }
 
+const technicalPrograms = {
+  'industrial-safety',
+  'electrical-engineer',
+  'electrical-craftsman',
+};
+bool isTechnicalProgram(Object? id) => technicalPrograms.contains(id);
+
 /// Every program in the bank needs an entry here; a test enforces it.
-const _programCategories = {
+final _programCategories = {
   'civil-service': ExamCategory.civil,
   'hann': ExamCategory.certificate,
   'realtor': ExamCategory.certificate,
   'driving': ExamCategory.certificate,
+  for (final id in technicalPrograms) id: ExamCategory.certificate,
 };
 
 /// Content without a program is civil-service content.
@@ -79,7 +87,9 @@ class StudyPaper {
   String get coverageLabel => partiallyReviewed
       ? '${questions.length}문항 일부 수록 · 나머지 검토 중'
       : '${questions.length}문항 수록';
-  String get title => '$year년 $examName $subjectName';
+  String get title => first.technicalPractice
+      ? '$year년 기준 $examName · $subjectName'
+      : '$year년 $examName $subjectName';
 
   /// The library card shows only the cover, so this, the subject, year and
   /// [cardLabel] together must tell every paper apart.
@@ -98,7 +108,7 @@ class StudyPaper {
 
 List<StudyPaper> buildStudyPapers(QuestionBank bank) {
   final groups = <String, List<Question>>{};
-  for (final q in bank.questions.where((q) => q.official)) {
+  for (final q in bank.questions.where((q) => q.hasPaper)) {
     final id =
         '${q.data['examId']}::${q.subject}::${Uri.encodeComponent(q.data['booklet'] as String? ?? '')}';
     (groups[id] ??= []).add(q);
@@ -177,7 +187,7 @@ extension LibraryStudy on StudyController {
   bool matchesMyExam(Question q) {
     if (!hasExam) return true;
     // Practice samples have no exam of their own, only a subject.
-    if (!q.official) return examSubjects.contains(q.subject);
+    if (!q.hasPaper) return examSubjects.contains(q.subject);
     final track = examTrack!;
     final sources = ((state['settings']['mobileExamSources'] as List?) ?? [])
         .cast<String>();

@@ -5,6 +5,7 @@ import{notes}from'./solution-source.mjs';
 import{verifiedReviews}from'../src/law-atlas.js';
 import{digest,gradingDigest,applyContentPatches}from'./content-lib.mjs';
 import{approvedImages}from'./assets.mjs';
+import {addTechnicalPractice} from './mobile-technical.mjs';
 import {addDrivingBank} from './mobile-driving.mjs';
 const root=new URL('../',import.meta.url);
 const read=async file=>JSON.parse(await readFile(new URL(file,root),'utf8'));
@@ -109,6 +110,7 @@ export async function mobileContentSource({check=false}={}){
   additions.push(...records);
  }
  additions.push(...approvedMobileAdditions({schemaVersion:1,questions:await addDrivingBank(curriculum,examRules)}));
+ additions.push(...approvedMobileAdditions({schemaVersion:1,questions:await addTechnicalPractice(curriculum,examRules)}));
  let records=applyContentPatches([...baseline.filter(q=>q.programId!=='realtor'),...appRealtor.map(q=>({...structuredClone(q),review:q.review||null})),...structuredClone(additions)],(await read('mobile/content/patches.json')).patches);
  const restored=insertReviewedKeys(records,await read("mobile/content/keyed-only.json"));
  const units=new Map(curriculum.units.flatMap(u=>[u.label,...u.sourceLabels].map(label=>[u.subjectId+'\0'+label,u])));

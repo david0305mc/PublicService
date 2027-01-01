@@ -111,14 +111,15 @@ List<TimedExam> _civilExams(QuestionBank bank) {
 
 List<TimedExam> buildTimedExams(QuestionBank bank) {
   final groups = <String, List<Question>>{};
-  for (final q in bank.questions.where((q) => q.official)) {
+  for (final q in bank.questions.where((q) => q.hasPaper)) {
     final profile = q.data['profileId'];
-    if (![
-      'realtor-stage1',
-      'realtor-stage2',
-      'hann-advanced',
-      'hann-basic',
-    ].contains(profile)) {
+    if (!q.technicalPractice &&
+        ![
+          'realtor-stage1',
+          'realtor-stage2',
+          'hann-advanced',
+          'hann-basic',
+        ].contains(profile)) {
       continue;
     }
     final key = '${q.data['examId']}::${q.data['booklet'] ?? ''}::$profile';
@@ -164,8 +165,9 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
       result.add(
         TimedExam(
           id: '${entry.key}::${rule['session']}',
-          title:
-              '${first.year}년 ${first.data['examName']} · 책형 ${first.data['booklet'] ?? '미표기'}',
+          title: first.technicalPractice
+              ? '${first.year}년 기준 ${first.data['examName']}'
+              : '${first.year}년 ${first.data['examName']} · 책형 ${first.data['booklet'] ?? '미표기'}',
           profile: profile,
           minutes: rule['minutes'] as int,
           expected: rule['questions'] as int,
@@ -790,7 +792,9 @@ extension TimedStudy on StudyController {
         'results': answers,
         'subjects': subjects,
         'score': score,
-        'thresholdMet': isHannProfile(m['profile'])
+        'thresholdMet':
+            isHannProfile(m['profile']) ||
+                m['profile'] == 'electrical-craftsman-written'
             ? score >= 60
             : m['profile'] == civilMockProfile
             ? subjects.values.every((v) => v['score'] >= 40)

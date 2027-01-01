@@ -26,7 +26,12 @@ void main() {
         reason: p.id,
       );
       for (final q in p.questions) {
-        expect(q.official, isTrue, reason: q.id);
+        expect(
+          q.official ||
+              (q.technicalPractice && q.data['profileId'] == p.profile),
+          isTrue,
+          reason: q.id,
+        );
         expect(q.options.length, greaterThanOrEqualTo(4), reason: q.id);
         expect(q.key.every((k) => k >= 0 && k < q.options.length), isTrue);
         expect(q.year, p.questions.first.year, reason: q.id);

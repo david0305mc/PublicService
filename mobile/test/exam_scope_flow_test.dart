@@ -209,7 +209,7 @@ void main() {
     expect(find.text('100문항 중 20문항 풀기'), findsOneWidget);
     await tap(tester, find.widgetWithText(ChoiceChip, '자격증 전체'));
     final all = bank.questions
-        .where((q) => q.official && c.inExamScope(q, ExamScope.category))
+        .where((q) => q.hasPaper && c.inExamScope(q, ExamScope.category))
         .length;
     expect(find.text('$all문항 중 20문항 풀기'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '없는 검색어 zzz');
