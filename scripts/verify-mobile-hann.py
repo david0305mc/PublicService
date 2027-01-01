@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import fitz
 from PIL import Image
@@ -36,6 +37,20 @@ def audit(row, sheets):
                   and 0<=entry[0]<row['bytes']-17 and
                   (len(entry)==1 or 150<=entry[1]<=4096 and sum(entry)+10<=row['bytes']),
                   key, 'render hints', page, entry)
+    commentary = read(CONTENT / row['commentary'])
+    sources = commentary.get('sources', {})
+    used = set()
+    for item in commentary['items']:
+        refs = item.get('sources', [])
+        check(isinstance(refs, list) and len(set(refs))==len(refs), key, item['number'], 'references')
+        used.update(refs)
+    check(set(sources)==used, key, 'source index')
+    for name, ref in sources.items():
+        url = urlsplit(ref['url'])
+        check(ref['label'].strip() and url.scheme=='https' and url.path and
+              url.netloc in {'encykorea.aks.ac.kr', 'theme.archives.go.kr', 'archives.go.kr',
+                             'contents.history.go.kr', 'cjyu.cheongju.go.kr'},
+              key, name, 'reference')
     text = read(CONTENT / row['reading'])
     check(len(text) == 50, key, 'length')
     for j, record in enumerate(text, 1):
@@ -110,7 +125,7 @@ def audit(row, sheets):
         check(len(images)==len(set(i[0] for i in images))==50 and sum(i[1] for i in images)==row['bytes'], key)
         check(hashlib.sha256(''.join(i[0]+'\n' for i in images).encode()).hexdigest()==row['sha256'], key)
         check(sum(map(int,row['points']))==100, key)
-        notes = read(CONTENT / row['commentary'])['items']
+        notes = commentary['items']
         check(len(notes)==50 and all(item['number']==j and len(item['notes'])==4 and item['summary']
                                     for j,item in enumerate(notes,1)), key)
         return key
@@ -133,7 +148,7 @@ def audit(row, sheets):
     check(row['commentary'] == expected, key)
     for field in ('examDate', 'booklet', 'answerSha256', 'answerPublished'):
         check(ledger.get(field) == row[field], key, field)
-    items = read(CONTENT / expected)['items']
+    items = commentary['items']
     check(len(items) == len(row['boxes']) == len(row['answers']) == len(row['points']) == 50, key)
     check(sum(map(int, row['points'])) == 100, key)
     count = 4 if token == 'basic' else 5

@@ -140,8 +140,8 @@ class HannPaper extends ExamDocument {
     final raw = await (bundle ?? rootBundle).loadString(
       'content/${meta['commentary']}',
     );
-    final items = (jsonDecode(raw)['items'] as List)
-        .cast<Map<String, dynamic>>();
+    final doc = jsonDecode(raw) as Map<String, dynamic>;
+    final items = (doc['items'] as List).cast<Map<String, dynamic>>();
     final rows = jsonDecode(
       await (bundle ?? rootBundle).loadString('content/${meta['reading']}'),
     ) as List;
@@ -198,6 +198,11 @@ class HannPaper extends ExamDocument {
         'optionsHtml': List.generate(count, (j) => '${j + 1}'),
         'bodyHtml': '', 'hannPaper': this,
         'explanation': summary, 'choiceNotes': item['notes'],
+        if (item['sources'] case final List references)
+          'hannReferences': [
+            for (final id in references)
+              doc['sources'][id] as Map<String, dynamic>,
+          ],
       };
     });
   }

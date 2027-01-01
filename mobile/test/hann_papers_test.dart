@@ -201,6 +201,111 @@ void main() {
     },
   );
 
+  testWidgets(
+    'first exam setup can add basic history without choosing the advanced course first',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(340, 725);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bundled);
+      ExamSelection? result;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ExamPicker(
+            controller: c,
+            onPicked: (picked) async {
+              result = picked;
+            },
+            onSkip: () async {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      Future<void> touch(String title, {bool loading = false}) async {
+        final f = find.text(title).first;
+        await tester.ensureVisible(f);
+        await tester.pumpAndSettle();
+        await tester.tap(f);
+        await tester.pump();
+        if (loading) {
+          await tester.pump(const Duration(milliseconds: 600));
+        } else {
+          await tester.pumpAndSettle();
+        }
+      }
+
+      await touch('자격증');
+      expect(find.text('한능검 기본'), findsNothing);
+      await touch('한능검 기본 문제지 추가', loading: true);
+      final page = find.byType(HannLibrary);
+      expect(tester.widget<HannLibrary>(page).initialLevel, '기본');
+      expect(tester.widget<HannLibrary>(page).setup, isTrue);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(result, isNull);
+      expect(c.hasExam, isFalse);
+      await touch('한능검 기본 문제지 추가', loading: true);
+      final saved = catalog.firstWhere((p) => p.basic);
+      await tester.runAsync(() async {
+        final files = _BatchFiles()..gate.complete(true);
+        await c.addHannPaper(saved, files, pick: false, progress: (_) {});
+      });
+      Navigator.pop<String>(tester.element(page), saved.profile);
+      await tester.pumpAndSettle();
+      expect(result, isNull);
+      expect(c.hasExam, isFalse);
+      expect(find.textContaining('한능검 기본 · 수록 1권 · 50문항'), findsOneWidget);
+      await touch('이 시험으로 시작');
+      expect(result!.trackId, 'hann-basic');
+      expect(result!.sources, ['hann']);
+      expect(c.activeMock, isNull);
+      expect(c.session, isNull);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'setup library offers returning with the saved level instead of starting a practice run',
+    (tester) async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      String? answer;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () async {
+                  answer = await Navigator.push<String>(
+                    context,
+                    MaterialPageRoute<String>(
+                      builder: (_) => HannLibrary(
+                        controller: c,
+                        initialLevel: '기본',
+                        papers: catalog,
+                        setup: true,
+                      ),
+                    ),
+                  );
+                },
+                child: const Text('선택'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('선택'));
+      await tester.pumpAndSettle();
+      expect(find.text('기출 풀기'), findsNothing);
+      expect(find.text('모의고사'), findsNothing);
+      await tester.tap(find.text('한능검 기본 선택').first);
+      await tester.pumpAndSettle();
+      expect(answer, 'hann-basic');
+      expect(c.session, isNull);
+      expect(c.activeMock, isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets('history home selects an era without starting a timed mock', (
     tester,
   ) async {
@@ -361,7 +466,14 @@ void main() {
             reason: mock.title,
           );
           if (special) {
-            expect(result['results']['hann-63-advanced-42']['correct'], true);
+            const id = 'hann-63-advanced-42';
+            expect(result['results'][id]['correct'], true);
+            expect(c.progress.containsKey(id), isFalse);
+            expect(c.attempts.where((a) => a['questionId'] == id), isEmpty);
+            expect(
+              c.dueQuestions(now: DateTime.now().add(const Duration(days: 2))),
+              hasLength(49),
+            );
           }
           expect(
             validSyncValue('mock:${result['id']}', mockSummary(result)),
@@ -722,6 +834,39 @@ void main() {
     );
   }
 
+  testWidgets(
+    'history explanation links stay hidden until grading and are tied to the right choice',
+    (tester) async {
+      providePageImage();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 760);
+      addTearDown(tester.view.reset);
+      final q = bank.byId['hann-63-advanced-43']!;
+      expect(q.key.single, 4);
+      expect(q.choiceNotes[4], contains('1959년 7월 31일'));
+      expect(
+        bank.byId['hann-62-advanced-33']!.choiceNotes[2],
+        contains('같은 해'),
+      );
+      final source = find.text('국가기록원 · 진보당 사건');
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.start([q]);
+      await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+      await tester.pumpAndSettle();
+      expect(source, findsNothing);
+      await c.answer(q, 4, 'sure');
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        source,
+        190,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(source, findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
   testWidgets(
     'paper practice uses official weight, differentiates percentage and grade, skips automatic credit',
     (tester) async {

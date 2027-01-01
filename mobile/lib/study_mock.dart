@@ -686,6 +686,8 @@ extension TimedStudy on StudyController {
         if (correct) bucket['correct']++;
         bucket['maxPoints'] += q.data['points'] as int? ?? 1;
         if (correct) bucket['points'] += q.data['points'] as int? ?? 1;
+        // Keep the official result, without inventing a practice attempt.
+        if (q.autoCredit) continue;
         final due = dayKey(DateTime(time.year, time.month, time.day + 1));
         final attempt = {
           'id': '${m['id']}::$id',

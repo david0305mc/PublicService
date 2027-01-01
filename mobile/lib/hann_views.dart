@@ -511,7 +511,9 @@ class HannLibrary extends StatefulWidget {
     this.files,
     this.initialLevel,
     this.priority = const [],
+    this.setup = false,
   });
+  final bool setup;
   final String? initialLevel;
   final List<int> priority;
   final List<HannPaper>? papers;
@@ -889,6 +891,13 @@ class _HannLibraryState extends State<HannLibrary> {
               LinearProgressIndicator(value: progress),
               const SizedBox(height: 8),
               const Text('문제지 파일을 확인하고 있어요.'),
+            ] else if (saved && widget.setup) ...[
+              FilledButton(
+                onPressed: locked
+                    ? null
+                    : () => Navigator.pop<String>(context, paper.profile),
+                child: Text('한능검 ${paper.level} 선택'),
+              ),
             ] else if (saved) ...[
               Wrap(
                 spacing: 8,

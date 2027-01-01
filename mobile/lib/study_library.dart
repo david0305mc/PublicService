@@ -341,6 +341,7 @@ extension LibraryStudy on StudyController {
     final result = bank.questions
         .where(
           (q) =>
+              !q.autoCredit &&
               q.key.isNotEmpty &&
               progress[q.id] != null &&
               (progress[q.id]['due'] as String).compareTo(today) <= 0 &&

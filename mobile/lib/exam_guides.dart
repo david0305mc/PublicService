@@ -136,6 +136,9 @@ class _ExamGuidesState extends State<ExamGuides> {
   );
 }
 
+Widget historyReference(ExamGuideData reference) =>
+    _SourceLink(reference['label'] as String, reference['url'] as String);
+
 class _SourceLink extends StatelessWidget {
   const _SourceLink(this.label, this.url);
   final String label;

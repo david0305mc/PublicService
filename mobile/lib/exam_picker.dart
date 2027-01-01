@@ -181,8 +181,8 @@ class _ExamDetailState extends State<_ExamDetail> {
   static const levels = ['9급', '8급', '7급', '5급'];
   static const offices = ['국가직', '지방직'];
   final search = TextEditingController();
-  late final List<Map<String, dynamic>> tracks;
-  late final Map<String, List<StudyPaper>> papers;
+  late List<Map<String, dynamic>> tracks;
+  late Map<String, List<StudyPaper>> papers;
   // Choices made while browsing, so changing level and back loses nothing.
   final chosen = <String, String>{};
   final chosenSources = <String, Set<String>>{};
@@ -219,13 +219,8 @@ class _ExamDetailState extends State<_ExamDetail> {
   @override
   void initState() {
     super.initState();
-    tracks = c.bank.tracks
-        .where((t) => examCategoryOf(t) == widget.category)
-        .toList();
-    papers = {
-      for (final t in tracks)
-        t['id'] as String: c.papersFor(t, examSourcesOf(t)),
-    };
+    refreshPapers();
+    if (!civil) c.addListener(onPapersChanged);
     for (final exam in c.recentExams.reversed) {
       final t = tracks.where((t) => t['id'] == exam.trackId).firstOrNull;
       if (t == null) continue;
@@ -236,8 +231,75 @@ class _ExamDetailState extends State<_ExamDetail> {
     if (civil && level.isEmpty) showLevel(levels.first);
   }
 
+  void refreshPapers() {
+    tracks = c.bank.tracks
+        .where((t) => examCategoryOf(t) == widget.category)
+        .toList();
+    papers = {
+      for (final t in tracks)
+        t['id'] as String: c.papersFor(t, examSourcesOf(t)),
+    };
+  }
+
+  // A user may leave the download screen while one verified file is saving.
+  void onPapersChanged() {
+    if (!mounted) return;
+    setState(() {
+      if (!c.busy) {
+        refreshPapers();
+        if (chosen[group] == 'hann-basic' && !hasBasic) chosen.remove(group);
+      }
+    });
+  }
+
+  bool get hasBasic => tracks.any((t) => t['id'] == 'hann-basic');
+
+  Future<void> historyLibrary() async {
+    if (c.busy) return;
+    final picked = await Navigator.push<String>(
+      context,
+      MaterialPageRoute<String>(
+        builder: (_) => HannLibrary(
+          controller: c,
+          initialLevel: hasBasic && chosen[group] == 'hann-advanced'
+              ? '심화'
+              : '기본',
+          setup: true,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() {
+      refreshPapers();
+      if (picked != null && tracks.any((t) => t['id'] == picked)) {
+        chosen[group] = picked;
+      }
+      if (chosen[group] == 'hann-basic' && !hasBasic) chosen.remove(group);
+    });
+  }
+
+  Widget historySetup() => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton.icon(
+          onPressed: c.busy ? null : historyLibrary,
+          icon: const Icon(Icons.download_for_offline_outlined),
+          label: Text(hasBasic ? '한능검 기출 관리' : '한능검 기본 문제지 추가'),
+        ),
+        if (!hasBasic)
+          const Text(
+            '기본 문제지를 한 회 이상 저장하면 기본을 선택할 수 있어요. 심화 80·81회는 앱에 들어 있어요.',
+            style: TextStyle(height: 1.5, fontSize: 13),
+          ),
+      ],
+    ),
+  );
+
   @override
   void dispose() {
+    if (!civil) c.removeListener(onPapersChanged);
     search.dispose();
     super.dispose();
   }
@@ -369,7 +431,17 @@ class _ExamDetailState extends State<_ExamDetail> {
                     )
                   : SliverList.builder(
                       itemCount: rows.length,
-                      itemBuilder: (_, i) => trackTile(rows[i]),
+                      itemBuilder: (_, i) {
+                        final t = rows[i];
+                        if (t['id'] !=
+                            (hasBasic ? 'hann-basic' : 'hann-advanced')) {
+                          return trackTile(t);
+                        }
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [trackTile(t), historySetup()],
+                        );
+                      },
                     ),
             ),
           ],
@@ -445,7 +517,7 @@ class _ExamDetailState extends State<_ExamDetail> {
               ),
               const SizedBox(height: 10),
               FilledButton(
-                onPressed: t == null || included.isEmpty
+                onPressed: c.busy || t == null || included.isEmpty
                     ? null
                     : () => Navigator.pop<ExamSelection>(context, (
                         trackId: t['id'] as String,

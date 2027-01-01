@@ -104,7 +104,7 @@ class _ReviewPlan {
       }
       if (stars.contains(id)) groups[_ReviewMode.starred]!.add(q);
       final state = c.progress[id];
-      if (state == null || q.key.isEmpty) continue;
+      if (state == null || q.key.isEmpty || q.autoCredit) continue;
       hasProgress = true;
       if (state['correct'] == false) {
         groups[_ReviewMode.wrong]!.add(q);

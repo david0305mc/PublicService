@@ -29,6 +29,7 @@ class Question {
     this.data, {
     this.hannPaper,
     this.hannLayout,
+    this.hannReferences = const [],
     this.topic,
     this.autoCredit = false,
   });
@@ -39,10 +40,15 @@ class Question {
     hannPaper: record.remove('hannPaper') as HannPaper,
     hannLayout: record.remove('layout') as HannLayout,
     topic: record.remove('topic') as String,
+    hannReferences:
+        (record.remove('hannReferences') as List?)
+            ?.cast<Map<String, dynamic>>() ??
+        const [],
     autoCredit: record.remove('autoCredit') == true,
   );
   final HannPaper? hannPaper;
   final HannLayout? hannLayout;
+  final List<Map<String, dynamic>> hannReferences;
   final String? topic;
   final bool autoCredit;
   final Map<String, dynamic> data;

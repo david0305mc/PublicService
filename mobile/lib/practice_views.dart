@@ -55,6 +55,7 @@ class _Explanation extends StatelessWidget {
               style: const TextStyle(height: 1.6),
             ),
           ),
+      for (final source in q.hannReferences) historyReference(source),
       if (q.review != null)
         Padding(
           padding: const EdgeInsets.only(top: 12),
