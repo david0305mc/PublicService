@@ -250,9 +250,18 @@ class _PhonePaper extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
+                  if (!q.canPractice &&
+                      controller.statusEnabled(StatusOption.notice))
+                    const Text('오답 노트와 학습 통계에서 제외됩니다.'),
+                  if (!done)
+                    _StatusBadges(
+                      controller.visibleStatuses(q, submitted: false),
+                    ),
                   if (done) ...[
                     if (q.autoCredit)
-                      Text('전원 정답 · ${q.data["points"]}점\n응답하지 않아도 정답으로 인정됩니다.')
+                      Text(
+                        '전원 정답${q.data['points'] == null ? '' : ' · ${q.data["points"]}점'}\n응답하지 않아도 정답으로 인정됩니다.',
+                      )
                     else if (saved == null)
                       const Text('정답 없음 · 채점 제외')
                     else
@@ -342,6 +351,7 @@ class _PhonePaper extends StatelessWidget {
                               padding: const EdgeInsets.all(14),
                               child: _Explanation(
                                 q,
+                                controller: controller,
                                 focus: {?answer, ...q.key}.toList(),
                               ),
                             ),

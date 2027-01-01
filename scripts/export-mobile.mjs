@@ -1,3 +1,4 @@
+import {buildStatusLedger} from './mobile-question-status.mjs';
 import {cp, mkdir, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -80,6 +81,7 @@ function paperInstructions(q) {
   const text = q.paperInstructions.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   return `<p>${text}</p>`;
 }
+const statusLedger = buildStatusLedger(questions);
 const bank = {
   schemaVersion: 1,
   contentVersion: version,
@@ -93,6 +95,7 @@ const bank = {
   }),
   questions: questions.map(q => ({
     ...q,
+    ...(statusLedger.entries[q.id] ? {statusFlags:statusLedger.entries[q.id].flags} : {}),
     // Keep the existing full transcription, underlines and original choices.
     bodyHtml: paperInstructions(q) + nativeHtml(hasTranscript(q) && !q.original?.includesChoices ? transcript(q) : renderQuestionText(q), q),
     answerLabelsOnly: hasTranscript(q),
@@ -103,7 +106,7 @@ const bank = {
 const serialized = `${JSON.stringify(bank)}\n`;
 const split = splitFiles(bank);
 const manifest = `${JSON.stringify({schemaVersion: 1, contentVersion: bank.contentVersion, questions: questions.length, official: questions.filter(q => q.kind === 'official').length, samples: questions.filter(q => q.kind === 'sample').length, images: images.length, files: split.map(f => f.entry), imageFiles: images.map(({path, bytes, sha256}) => ({path, bytes, sha256}))}, null, 2)}\n`;
-const outputs = [[unsplit, serialized], ...[['manifest.json', manifest], ...split.map(f => [f.path, f.text])]
+const outputs = [[new URL('mobile/content/question-status.json',root), JSON.stringify(statusLedger,null,2)+'\n'],[unsplit, serialized], ...[['manifest.json', manifest], ...split.map(f => [f.path, f.text])]
   .map(([file, value]) => [new URL(file, destination), value])];
 const pubspecPath = new URL('mobile/pubspec.yaml', root);
 const pubspec = await readFile(pubspecPath, 'utf8');

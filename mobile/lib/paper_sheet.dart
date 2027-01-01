@@ -96,10 +96,20 @@ class PaperSheet extends StatefulWidget {
 class _PaperSheetState extends State<PaperSheet> {
   ExamGuideData get guide => widget.guide;
   late final items = (guide['items'] as List).cast<ExamGuideData>();
-  late final byNumber = {for (final q in items) q['number'] as int: q};
+  late final pending = (guide['pending'] as List).cast<ExamGuideData>();
+  late final excluded = pending.where((h) => h['officialAnswer'] == null);
+  late final byNumber = {
+    for (final q in items) q['number'] as int: q,
+    for (final h in pending)
+      if (h['officialAnswer'] != null)
+        h['number'] as int: <String, dynamic>{
+          ...h,
+          'answer': h['officialAnswer'],
+        },
+  };
   late final paperNumbers = widget.public
       ? (guide['publicNumbers'] as List).cast<int>()
-      : byNumber.keys.toList();
+      : (byNumber.keys.toList()..sort());
   late final numbers = widget._retry ?? paperNumbers;
   final answers = <int, int>{};
   final scroll = ScrollController();
@@ -272,9 +282,9 @@ class _PaperSheetState extends State<PaperSheet> {
                         const Text(
                           '공식 문제지의 번호에 맞춰 답을 선택하세요. 화면을 닫으면 답안이 사라집니다.',
                         ),
-                        if ((guide['pending'] as List).isNotEmpty)
+                        if (excluded.isNotEmpty)
                           Text(
-                            "검토 중인 ${(guide['pending'] as List).map((q) => q['number']).join('·')}번은 채점에서 제외합니다.",
+                            "정답이 없는 ${excluded.map((q) => q['number']).join('·')}번은 채점에서 제외합니다.",
                           ),
                         if (visible.isEmpty) const Text('모두 맞혔습니다.'),
                       ],
@@ -305,7 +315,7 @@ class _PaperSheetState extends State<PaperSheet> {
                     return ListTile(
                       title: Text("$label · ${correct(n) ? '정답' : '오답'}"),
                       subtitle: Text(
-                        "내 답 ${answers[n] ?? '미응답'} · ${guideAnswerLabel(q['answer'])}",
+                        "내 답 ${answers[n] ?? '미응답'} · ${guideAnswerLabel(q['answer'])}${q['reason'] == null ? '' : '\n해설 검토 중 · ${q["reason"]}'}",
                       ),
                     );
                   }
@@ -314,7 +324,7 @@ class _PaperSheetState extends State<PaperSheet> {
                       key: ValueKey(n),
                       title: Text("$label · ${correct(n) ? '정답' : '오답'}"),
                       subtitle: Text(
-                        "내 답 ${answers[n] ?? '미응답'} · ${guideAnswerLabel(q['answer'])}",
+                        "내 답 ${answers[n] ?? '미응답'} · ${guideAnswerLabel(q['answer'])}${q['reason'] == null ? '' : '\n해설 검토 중 · ${q["reason"]}'}",
                       ),
                       expandedCrossAxisAlignment: CrossAxisAlignment.start,
                       childrenPadding: notes == null
@@ -342,7 +352,10 @@ class _PaperSheetState extends State<PaperSheet> {
                           children: [
                             for (
                               var i = 1;
-                              i <= (notes?.length ?? guide['choices'] as int);
+                              i <=
+                                  (notes?.length ??
+                                      guide['choices'] as int? ??
+                                      (items.first['notes'] as List).length);
                               i++
                             )
                               ChoiceChip(

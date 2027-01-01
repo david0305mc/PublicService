@@ -80,7 +80,9 @@ def report():
         papers[exam] = {s: numbered(items, s) for s, items in by_subject.items()}
     localtax = read('mobile/content/reviews/localtax-2026-local-localtax.json')
     held = numbered(localtax['pending'], '지방세법 보류')
-    partition(papers['local-9-2026']['localtax'], held, set(range(1, 21)), '지방세법')
+    reviewing = {q['number'] for q in questions['local-9-2026'] if q['subjectId']=='localtax' and 'pending' in q.get('statusFlags', [])}
+    require(reviewing == held, '지방세법 해설 검토 번호')
+    partition(papers['local-9-2026']['localtax'] - reviewing, held, set(range(1, 21)), '지방세법')
     for entry in localtax['pending']:
         require(entry['officialAnswer'] == localtax['answers'][entry['number'] - 1], '지방세법 보류 정답')
     require(set(papers['regional9-2026']) == {'korean', 'english', 'history'}, '지역인재 과목')
@@ -165,18 +167,18 @@ def report():
         return len(matching), sum(q['year'] == 2026 for q in matching)
 
     rows = [
-        ('9급', *total(('national-9-', 'local-9-', 'regional9-')), counts(extras), '지방세법 17번'),
+        ('9급', *total(('national-9-', 'local-9-', 'regional9-')), counts(extras), '지방세법 17번 해설 검토 중'),
         ('한국사능력검정시험', *total('hann-'), sum(v for _, _, v in hann), '심화 3회분·기본 2회분은 해설만'),
         ('공인중개사', *total('realtor-'), '—', '제37회 2차 2교시 24번은 반대 하급심 결정 있음'),
         ('경찰 순경 공채', 0, 0, counts(POLICE), '1차 최종정답 공고 미확인'),
-        ('소방 공채·경채', 0, 0, counts(FIRE), '경채 응급처치학개론 4개'),
+        ('소방 공채·경채', 0, 0, counts(FIRE), '경채 응급처치학개론 4문항 채점 가능·해설 검토 중'),
         ('운전면허 한국어', *total('driving-'), counts(DRIVING), f'검토 의견 {len(reviewed)}개 포함, 보류 {len(missing)}개'),
     ]
     lines = [
         '# 2026년 우선 시험별 앱 수록 현황', '',
         f"앱 자료 `{bank['contentVersion']}` 기준. 예제는 제외했다. 자료실 수치는 이 표에서 다룬 회차의 "
         '자료실 문항 수다. 운전면허 자료실은 별도 연습과 중복이다. 공식 시험지를 따로 보면서 이용하며 앱 채점 수에 더하지 않는다.', '',
-        '|시험|채점 누계|2026년 채점|2026년 자료실|확인할 부분|', '|---|---:|---:|---:|---|',
+        '|시험|수록 누계|2026년 수록|2026년 자료실|확인할 부분|', '|---|---:|---:|---:|---|',
     ]
     for name, all_years, year, how_many, reason in rows:
         lines.append(f'|{name}|{all_years:,}|{year:,}|{how_many}|{reason}|')
@@ -195,7 +197,7 @@ def report():
     lines.extend([
         '', '## 9급 국가직·지방직·지역인재', '',
         f'앱 {len(tracks)}개 과정에 연결된 과목은 중복을 빼면 {len(track_subjects)}개다. '
-        f'{status} 채점 누계에는 과거 추가선발을 포함했다. 8급은 제외했다.', '',
+        f'{status} 수록 누계에는 과거 추가선발을 포함했다. 8급은 제외했다.', '',
         '|시행처|시험일|책형|과목 수|수록 / 원본|근거|', '|---|---|---|---:|---:|---|',
     ])
     for exam, title in NINE:
@@ -215,7 +217,7 @@ def report():
         courses = f'{len(related)}개 과정 공통' if len(related) > 6 else '·'.join(related)
         lines.append(f"|{names[subject]}|{'|'.join(cells)}|{courses}|")
     lines.extend([
-        '', '지방세법은 17번을 건너뛰고 원본 번호를 유지했다. '
+        '', '지방세법 17번은 공식 키로 채점하고 해설 검토 중으로 표시한다. '
         '[회차별 대조](subject-gaps.md) · [17번 선지별 검토](localtax-2026-q17.md)',
         '', '### 9급 해설 전용 시험지', '',
         '|구분|자료실 과목|해설 수|근거|', '|---|---|---:|---|',

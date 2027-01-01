@@ -24,6 +24,7 @@ class MockLobby extends StatelessWidget {
       final papers = [
         for (final m in offered) c.skipsHistory ? m.withoutHistory ?? m : m,
       ];
+      final draws = {for (final p in papers) p: c.fixedDraw(p)};
       Future<void> launch(Future<void> Function() start) async {
         try {
           await start();
@@ -69,6 +70,11 @@ class MockLobby extends StatelessWidget {
             const Text(
               '답은 제출 후 한 번에 채점합니다. 앱을 나가도 시간이 흐르며, 일시정지를 누르면 멈춥니다.',
               style: TextStyle(height: 1.6),
+            ),
+            Text(
+              c.statusEnabled(StatusOption.exclude)
+                  ? '전원 정답·모든 선택지 인정·채점 제외 문항은 같은 과목과 배점으로 대체합니다.'
+                  : '정답 없는 문항은 항상 제외합니다. 랜덤 시험은 전원 정답·모든 선택지 인정 문항도 제외합니다.',
             ),
             const SizedBox(height: 16),
             if (current != null)
@@ -234,11 +240,16 @@ class MockLobby extends StatelessWidget {
                             height: 1.5,
                           ),
                         ),
-                      if (!paper.available)
-                        const Text('원문·정답 검토와 전체 문항 수록이 끝나면 열립니다.'),
+                      if (!paper.complete)
+                        const Text('원문·정답 검토와 전체 문항 수록이 끝나면 열립니다.')
+                      else if (draws[paper] == null)
+                        const Text('같은 과목과 배점의 대체 문항이 부족합니다.')
+                      else if (!identical(draws[paper], paper.questions))
+                        const Text('다른 회차에서 대체 출제합니다.'),
                       const SizedBox(height: 8),
                       FilledButton(
-                        onPressed: !paper.available || current != null || c.busy
+                        onPressed:
+                            draws[paper] == null || current != null || c.busy
                             ? null
                             : () => launch(() => c.startMock(paper)),
                         child: const Text('모의고사 시작'),
@@ -843,7 +854,11 @@ class _MockResultState extends State<MockResultScreen> {
                         '제출 답안: ${row['answer'] == null ? '미응답' : row['answer'] + 1} · 채점 당시 정답: ${(row['key'] as List).map((v) => v + 1).join(' 또는 ')}',
                       ),
                     if (q != null) ...[
-                      if (mixed) Text(q.label),
+                      if (mixed ||
+                          (result['paperId'] as String? ?? '').endsWith(
+                            '::filled',
+                          ))
+                        Text(q.label),
                       if (result['revisions'][id] != q.revision)
                         const Text('이후 정답 버전이 변경되었습니다. 결과 점수는 제출 당시 기준입니다.'),
                       _questionStem(q),
@@ -853,33 +868,20 @@ class _MockResultState extends State<MockResultScreen> {
                         correct: (row['key'] as List).cast<int>(),
                       ),
                       const Divider(),
-                      if (hann)
-                        _Explanation(
-                          q,
-                          focus:
-                              q.autoCredit ||
-                                  result['revisions'][id] != q.revision
-                              ? null
-                              : <int>{
-                                  ?(row['answer'] as int?),
-                                  ...q.key,
-                                }.toList(),
-                        )
-                      else ...[
-                        if (q.topic != null)
-                          Text(
-                            "${q.data['unit']} · ${q.topic}",
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                        Text(q.explanation),
-                        if (q.solutionHtml.isNotEmpty)
-                          PaperHtml(q.solutionHtml),
-                        for (final entry in q.choiceNotes.asMap().entries)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text('${entry.key + 1}번 · ${entry.value}'),
-                          ),
-                      ],
+
+                      _Explanation(
+                        q,
+                        controller: widget.controller,
+                        focus:
+                            !hann ||
+                                q.autoCredit ||
+                                result['revisions'][id] != q.revision
+                            ? null
+                            : <int>{
+                                ?(row['answer'] as int?),
+                                ...q.key,
+                              }.toList(),
+                      ),
                       Wrap(
                         spacing: 8,
                         children: [
@@ -981,7 +983,7 @@ class _MixRowState extends State<_MixRow> {
               final progress = widget.controller.progress;
               final eligible = pool.papers
                   .expand((p) => p.questions)
-                  .where((q) => !q.autoCredit);
+                  .where((q) => q.mockEligible);
               final wrong = eligible
                   .where((q) => progress[q.id]?['correct'] == false)
                   .length;

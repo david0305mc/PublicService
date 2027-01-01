@@ -83,7 +83,9 @@ void main() {
             Question({
               ...q as Map<String, dynamic>,
               'structured': q['content'] != null,
-              'partialReview': _pending(q['verification'] as Map?),
+              'partialReview': q['keysComplete'] == true
+                  ? null
+                  : _pending(q['verification'] as Map?),
             }),
         ],
         tracks: (unsplitBank['tracks'] as List).cast<Map<String, dynamic>>(),

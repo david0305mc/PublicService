@@ -45,6 +45,7 @@ void main() {
         await c.answer(p.first, p.first.key.first, 'sure');
         await c.next();
       }
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       for (var i = 0; i < 40; i++) {
         await c.moveMock(i);
@@ -108,6 +109,7 @@ void main() {
         await c.answer(p.first, p.first.key.first, 'sure');
         await c.next();
       }
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       for (var i = 0; i < 40; i++) {
         await c.moveMock(i);
@@ -179,6 +181,7 @@ void main() {
       await c.answer(p.first, p.first.key.first, 'sure');
       await c.next();
     }
+    await c.setStatusOption(StatusOption.exclude, false);
     await c.startMock(exam);
     for (var i = 0; i < 80; i++) {
       await c.moveMock(i);
@@ -242,6 +245,7 @@ void main() {
         await c.openPaper(current);
         await c.answer(current.first, current.first.key.first, 'sure');
         await c.next();
+        await c.setStatusOption(StatusOption.exclude, false);
         await c.startMock(exam);
         await c.chooseMockAnswer(exam.questions.first.key.first);
         await c.moveMock(40);
@@ -319,6 +323,7 @@ void main() {
       await c.openPaper(current);
       await c.answer(current.first, current.first.key.first, 'sure');
       await c.next();
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       await c.chooseMockAnswer(exam.questions.first.key.first);
       await c.moveMock(40);
@@ -390,6 +395,7 @@ void main() {
       await c.openPaper(current);
       await c.answer(current.first, current.first.key.first, 'sure');
       await c.next();
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       await c.chooseMockAnswer(exam.questions.first.key.first);
       await c.moveMock(40);
@@ -448,6 +454,7 @@ void main() {
       );
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       final realty = exam.questions.first;
       await c.chooseMockAnswer(realty.key.first);
@@ -512,6 +519,7 @@ void main() {
       await c.openPaper(current);
       await c.answer(current.first, 0, 'sure');
       await c.next();
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       await c.chooseMockAnswer(0);
       await c.moveMock(27);
@@ -611,6 +619,7 @@ void main() {
     for (var answer = 0; answer < 5; answer++) {
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       await c.chooseMockAnswer(0);
       await c.moveMock(40);
@@ -693,6 +702,7 @@ void main() {
       );
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(historical);
       await c.moveMock(40);
       final civil = historical.questions[40];
@@ -735,6 +745,7 @@ void main() {
     );
     final storage = MemoryStorage();
     final c = await StudyController.load(storage, bank);
+    await c.setStatusOption(StatusOption.exclude, false);
     await c.startMock(historical);
     final broker = historical.questions.first;
     await c.chooseMockAnswer(broker.key.first);
@@ -788,6 +799,7 @@ void main() {
       expect(exam.minutes, 50);
       final storage = MemoryStorage();
       final c = await StudyController.load(storage, bank);
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       await c.moveMock(11);
       final allAnswers = exam.questions[11];

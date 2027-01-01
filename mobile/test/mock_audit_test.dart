@@ -56,6 +56,7 @@ void main() {
     for (final p in exams.where((p) => p.available)) {
       final c = await StudyController.load(MemoryStorage(), bank);
       for (final right in [true, false]) {
+        await c.setStatusOption(StatusOption.exclude, false);
         await c.startMock(p);
         expect(c.activeMock!['durationMs'], p.minutes * 60000);
         if (right) {

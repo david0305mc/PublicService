@@ -826,6 +826,7 @@ void main() {
       )) {
         final c = await StudyController.load(MemoryStorage(), bank);
         for (final all in [true, false]) {
+          await c.setStatusOption(StatusOption.exclude, false);
           await c.startMock(mock);
           expect(c.activeMock!['durationMs'], mock.minutes * 60000);
           if (all) {
@@ -875,6 +876,7 @@ void main() {
     final mock = bank.timedExams.singleWhere(
       (e) => e.questions.first.data['examId'] == 'hann-advanced-63',
     );
+    await c.setStatusOption(StatusOption.exclude, false);
     await c.startMock(mock);
     await c.finishMock();
     await tester.pumpWidget(
@@ -1282,6 +1284,7 @@ void main() {
       final mock = bank.timedExams.singleWhere(
         (e) => e.questions.first.data['examId'] == 'hann-advanced-63',
       );
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(mock);
       await c.moveMock(42);
       await c.flagMock();

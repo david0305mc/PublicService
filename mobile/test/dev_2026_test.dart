@@ -95,7 +95,7 @@ void main() {
       if (track == 'tax-9') {
         expect(papers.where((p) => p.subject == 'accounting'), hasLength(2));
         final local = papers.singleWhere((p) => p.subject == 'localtax');
-        expect(local.questions.map((q) => q.id), isNot(contains('official-2026-local-localtax-17')));
+        expect(local.questions.map((q) => q.id), contains('official-2026-local-localtax-17'));
         expect(local.questions.last.id, 'official-2026-local-localtax-20');
         final tax = papers.singleWhere((p) => p.subject == 'tax');
         expect(tax.questions.first.id, 'official-2026-national-tax-01');
@@ -109,14 +109,14 @@ void main() {
       }
       for (final p in papers) {
         if (track == 'nursing-8') expect(p.coverTitle, '지방직\n8급');
-        final partial = p.subject == 'localtax';
+        if(p.subject=='localtax'){expect(p.questions[16].pendingExplanation,isTrue);expect(p.questions[16].key,[1]);}
         if (p.questions.first.id == 'official-2026-national-management-01') {
           expect(p.questions[13].id, 'official-2026-national-management-14');
           expect(p.questions[13].key.single, 0);
           expect(p.questions.last.id, 'official-2026-national-management-20');
         }
-        expect(p.questions, hasLength(partial ? 19 : 20));
-        expect(p.partiallyReviewed, partial);
+        expect(p.questions, hasLength(20));
+        expect(p.partiallyReviewed, isFalse);
         expect(
           p.booklet,
           {

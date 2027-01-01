@@ -287,6 +287,19 @@ extension _MyPage on _HomeState {
               ),
               onTap: chooseGoal,
             ),
+            ExpansionTile(
+              leading: const Icon(Icons.info_outline),
+              title: const Text('문항 상태 표시 및 채점'),
+              children: [
+                for (final o in StatusOption.values)
+                  SwitchListTile(
+                    title: Text(o.title),
+                    subtitle: Text(o.description),
+                    value: c.statusEnabled(o),
+                    onChanged: (v) => perform(() => c.setStatusOption(o, v)),
+                  ),
+              ],
+            ),
             const ExpansionTile(
               leading: Icon(Icons.privacy_tip_outlined),
               title: Text('개인정보 및 기록 관리'),

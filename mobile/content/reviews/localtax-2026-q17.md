@@ -1,6 +1,6 @@
 # 2026년 지방직 9급 지방세법 17번 검토 기록
 
-2026년 6월 20일 [D책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010) 문제지 3쪽, [6월 29일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011) 2쪽. 공식 답 ②는 [검토 원장](localtax-2026-local-localtax.json)에 보존했다. 앱에서는 해당 번호를 건너뛰고 18~20번을 그대로 유지한다.
+2026년 6월 20일 [D책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6010) 문제지 3쪽, [6월 29일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6011) 2쪽. 공식 답 ②는 [검토 원장](localtax-2026-local-localtax.json)에 보존했다. 앱에서는 공식 정답 ②로 채점하며 해설만 검토 중으로 둔다.
 
 ## 2026년 12월 30일 대조 결과
 
@@ -17,4 +17,4 @@
 
 [소득세법 제70조](https://www.law.go.kr/lsLinkProc.do?efYd=20260101&joNo=0070000&lsClsCd=A&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11)에서 종합소득 확정신고를 받는 기관은 납세지 관할 세무서장이다. [행정안전부 2026년 5월 안내](https://www.mois.go.kr/frt/bbs/type002/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000205&nttId=125606)도 소득세와 개인지방소득세 신고를 구분한다. [국세청의 모두채움 안내](https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=135770&nttSn=1350715)에서 계좌 납부만으로 신고를 인정한 사례는 수정할 사항이 없는 지방소득세 신고에 관한 설명이다. 이를 퇴직소득까지 포함한 국세 신고 전반에 확대할 근거로 쓰지 않았다.
 
-나머지 세 선지를 배제해도 ②가 가리키는 신고의 종류는 해결되지 않는다. 출제기관의 해설·정정 또는 시험일에 적용되는 별도 국세 신고 간주 근거를 확인한 뒤 채점 수록을 재검토한다.
+나머지 세 선지를 배제해도 ②가 가리키는 신고의 종류는 해결되지 않는다. 출제기관의 해설·정정 또는 시험일에 적용되는 별도 국세 신고 간주 근거를 확인한 뒤 자체 해설을 재검토한다.

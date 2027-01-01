@@ -95,8 +95,14 @@ class PaperCatalog extends StatefulWidget {
 }
 
 class _PaperCatalogState extends State<PaperCatalog> {
+  int _restored(ExamGuideData g) =>
+      (g['pending'] as List).where((q) => q['officialAnswer'] != null).length;
   String _coverage(ExamGuideData guide) {
-    if (guide['guideId'] != null) return '채점 및 해설';
+    if (guide['guideId'] != null) {
+      return _restored(guide) == 0
+          ? '채점 및 해설'
+          : '채점 및 해설 ${guide["items"].length}문항';
+    }
     final count = guide['solutionCount'] as int;
     if (count == 0) return '채점 전용';
     if (count == (guide['items'] as List).length) return '채점 및 해설';
@@ -266,7 +272,7 @@ class _PaperCatalogState extends State<PaperCatalog> {
                       children: [
                         Text(guide['exam']),
                         Text(
-                          "${guide['subject']} · ${guide['items'].length}문항",
+                          "${guide['subject']} · ${guide['items'].length + _restored(guide)}문항",
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         Text("${guide['examDate']} 시행 · ${_coverage(guide)}"),

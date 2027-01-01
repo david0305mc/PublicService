@@ -1,7 +1,8 @@
 part of 'main.dart';
 
 class _Explanation extends StatelessWidget {
-  const _Explanation(this.q, {this.focus});
+  const _Explanation(this.q, {this.focus, this.controller});
+  final StudyController? controller;
   final List<int>? focus;
   final Question q;
   @override
@@ -17,14 +18,23 @@ class _Explanation extends StatelessWidget {
             fontSize: 18,
           ),
         ),
-      const Text('스마트 기출 자체 해설', style: TextStyle(fontWeight: FontWeight.w700)),
+      _StatusBadges(
+        controller?.visibleStatuses(q, submitted: true) ?? q.statuses,
+      ),
+      if (!q.pendingExplanation && q.key.isNotEmpty)
+        const Text(
+          '스마트 기출 자체 해설',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
       const SizedBox(height: 8),
       if (q.topic != null)
         Text(
           "${q.data['unit']} · ${q.topic}",
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-      Text(q.explanation, style: const TextStyle(fontSize: 16, height: 1.7)),
+      if (!q.pendingExplanation ||
+          (controller?.statusEnabled(StatusOption.pending) ?? true))
+        Text(q.explanation, style: const TextStyle(fontSize: 16, height: 1.7)),
       if (q.solutionHtml.isNotEmpty) PaperHtml(q.solutionHtml),
       if (focus != null && q.choiceNotes.isNotEmpty) ...[
         for (final i in focus!)
@@ -56,7 +66,32 @@ class _Explanation extends StatelessWidget {
             ),
           ),
       for (final source in q.hannReferences) historyReference(source),
-      if (q.review != null)
+      if (q.review case final Map review) ...[
+        const Divider(),
+        Text(
+          '법령 검토 기준일 ${review["checked"] ?? "미기재"}',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        Text(
+          '출제 당시 정답 ${q.key.map((i) => i + 1).join(" 또는 ")}번 · 검토일 기준 ${review["answer"] is int ? "${review["answer"] + 1}번" : "정답 미확정"}',
+        ),
+        Text(review['basis'] as String? ?? ''),
+        if (review['url'] case final String url)
+          TextButton(
+            onPressed: () async {
+              try {
+                await openSource(url);
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('법령 근거를 열지 못했습니다.')),
+                  );
+                }
+              }
+            },
+            child: const Text('법령 근거 보기'),
+          ),
+      ] else if (q.review != null)
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(
@@ -319,7 +354,9 @@ class _PracticeResult {
     );
   }
 
-  late final graded = questions.where((q) => q.key.isNotEmpty).toList();
+  late final graded = questions
+      .where((q) => q.canPractice || (history && q.autoCredit))
+      .toList();
   late final wrong = graded
       .where((q) => answers[q.id] != null && !correct(q))
       .toList();
@@ -343,7 +380,12 @@ class _PracticeResult {
 }
 
 class _PracticeSummary extends StatelessWidget {
-  const _PracticeSummary({required this.result, required this.retry});
+  final StudyController controller;
+  const _PracticeSummary({
+    required this.controller,
+    required this.result,
+    required this.retry,
+  });
   final _PracticeResult result;
   final VoidCallback? retry;
 
@@ -401,7 +443,7 @@ class _PracticeSummary extends StatelessWidget {
                           selected: answer,
                           correct: q.key,
                         ),
-                        _Explanation(q),
+                        _Explanation(q, controller: controller),
                       ],
                     );
                   },
@@ -564,6 +606,51 @@ class _ResultNumber extends StatelessWidget {
             Icon(icon, size: 18),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _StatusBadges extends StatelessWidget {
+  const _StatusBadges(this.flags);
+  final List<QuestionStatus> flags;
+  @override
+  Widget build(BuildContext context) {
+    if (flags.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final flag in flags)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: switch (flag) {
+                  QuestionStatus.error ||
+                  QuestionStatus.unscored => const Color(0xffffe1e1),
+                  QuestionStatus.multiple ||
+                  QuestionStatus.pending => const Color(0xffffedc8),
+                  QuestionStatus.credit => const Color(0xffd8f3e6),
+                  _ => const Color(0xffdeebff),
+                },
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 5,
+                  horizontal: 10,
+                ),
+                child: Text(
+                  flag.label,
+                  style: const TextStyle(
+                    color: Color(0xff243447),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

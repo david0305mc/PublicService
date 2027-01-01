@@ -253,32 +253,30 @@ extension LibraryStudy on StudyController {
   int paperDone(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
-        .where(
-          (q) => !q.autoCredit && q.key.isNotEmpty && grades.containsKey(q.id),
-        )
+        .where((q) => q.canPractice && grades.containsKey(q.id))
         .length;
   }
 
   int paperTotal(StudyPaper paper) =>
-      paper.questions.where((q) => !q.autoCredit && q.key.isNotEmpty).length;
+      paper.questions.where((q) => q.canPractice).length;
   List<Question> paperMistakes(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
-        .where((q) => q.key.isNotEmpty && grades[q.id]?['correct'] == false)
+        .where((q) => q.canPractice && grades[q.id]?['correct'] == false)
         .toList();
   }
 
   int paperWrong(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
-        .where((q) => grades[q.id]?['correct'] == false)
+        .where((q) => q.canPractice && grades[q.id]?['correct'] == false)
         .length;
   }
 
   int paperCorrect(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
-        .where((q) => !q.autoCredit && grades[q.id]?['correct'] == true)
+        .where((q) => q.canPractice && grades[q.id]?['correct'] == true)
         .length;
   }
 

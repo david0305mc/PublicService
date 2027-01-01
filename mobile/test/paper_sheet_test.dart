@@ -24,9 +24,14 @@ void main() {
     testWidgets('$id supports grading and retry', (tester) async {
       final guide = guides[id]!;
       final items = guide['items'] as List;
+      final count =
+          items.length +
+          (guide['pending'] as List)
+              .where((h) => h['officialAnswer'] != null)
+              .length;
       final q = items.first;
       await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: guide)));
-      expect(find.text('응답 0/${items.length}'), findsOneWidget);
+      expect(find.text('응답 0/$count'), findsOneWidget);
       expect(find.text(q['topic']), findsNothing);
       await tester.tap(find.byKey(ValueKey("answer-1-${q['answer']}")));
       await tester.pumpAndSettle();
@@ -34,7 +39,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('제출'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('정답 1/${items.length}'), findsOneWidget);
+      expect(find.textContaining('정답 1/$count'), findsOneWidget);
       if (id.startsWith('hann')) {
         expect(find.textContaining('정답 1/50 · 1점'), findsOneWidget);
       }
@@ -46,7 +51,7 @@ void main() {
       expect(find.text('1번 · 정답'), findsNothing);
       await tester.tap(find.text('다시 풀기'));
       await tester.pumpAndSettle();
-      expect(find.text('응답 0/${items.length}'), findsOneWidget);
+      expect(find.text('응답 0/$count'), findsOneWidget);
     });
   }
   test('postal, weather and high school sheets keep every number', () {

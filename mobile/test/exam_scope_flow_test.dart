@@ -397,6 +397,7 @@ void main() {
     await tap(tester, find.text('실전 모의고사'));
     final first = buildTimedExams(bank)
         .firstWhere((m) => m.profile == 'hann-advanced');
+    await tester.scrollUntilVisible(find.text(first.title), 120, scrollable:find.byType(Scrollable).first);
     expect(find.text(first.title), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

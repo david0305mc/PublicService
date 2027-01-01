@@ -14,7 +14,7 @@ export const PAPER_FIELDS = ['examId', 'subjectId', 'booklet', 'examType', 'exam
   'profileId', 'year', 'kind', 'source', 'sourceUrl', 'answerSourceUrl', 'examDate',
   'answerPublished', 'license', 'licenseUrl', 'sourceSha256', 'answerSha256'];
 export const ROW_FIELDS = ['id', 'number', 'subjectNumber', 'unit', 'gradingRevision',
-  'contentRevision', 'answer', 'acceptedAnswers', 'voided', 'points', 'answerLabelsOnly'];
+  'contentRevision', 'answer', 'acceptedAnswers', 'voided', 'statusFlags', 'points', 'answerLabelsOnly'];
 export const BODY_FIELDS = ['bodyHtml', 'optionsHtml', 'solutionHtml', 'explanation',
   'choiceNotes', 'review', 'prompt', 'text'];
 const DEFAULTS = {gradingRevision: 1, contentRevision: 1, answerLabelsOnly: false};
@@ -31,6 +31,7 @@ const sha256 = value => createHash('sha256').update(value).digest('hex');
 
 // Library badges accept either review status; timed mocks read the subject's.
 function partialReview(q) {
+  if (q.keysComplete) return undefined;
   const subject = q.verification?.subjectReviewStatus;
   if (subject === PENDING) return 'subject';
   return (subject ?? null) === null && q.verification?.paperReviewStatus === PENDING ? 'paper' : undefined;

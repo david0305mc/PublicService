@@ -20,6 +20,7 @@ part 'study_points.dart';
 part 'study_mock.dart';
 part 'study_hann.dart';
 part 'study_quick.dart';
+part 'question_status.dart';
 
 String dayKey(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -51,6 +52,28 @@ class Question {
   final List<Map<String, dynamic>> hannReferences;
   final String? topic;
   final bool autoCredit;
+  bool _flag(String code) =>
+      (data['statusFlags'] as List?)?.contains(code) == true;
+  bool get mockEligible => canPractice && !_flag('all');
+  bool get officialError => _flag('error');
+  bool get canPractice => !autoCredit && !officialError && key.isNotEmpty;
+  bool get lawChanged => _flag('law') || _flag('standard');
+  bool get pendingExplanation => _flag('pending');
+  List<QuestionStatus> get statuses => [
+    if (officialError) QuestionStatus.error,
+    if (_flag('all'))
+      QuestionStatus.allAccepted
+    else if (autoCredit)
+      QuestionStatus.credit
+    else if (key.isEmpty)
+      QuestionStatus.unscored
+    else if (key.length > 1)
+      QuestionStatus.multiple,
+    if (_flag('law')) QuestionStatus.law,
+    if (_flag('standard')) QuestionStatus.standard,
+    if (_flag('changed')) QuestionStatus.changed,
+    if (pendingExplanation) QuestionStatus.pending,
+  ];
   final Map<String, dynamic> data;
   String get id => data['id'] as String;
   String get subject => data['subjectId'] as String;
@@ -116,7 +139,10 @@ class Question {
   int get year => (data['year'] as int?) ?? 0;
   int get revision => (data['gradingRevision'] as int?) ?? 1;
   List<String> get options => (_text('optionsHtml') as List).cast<String>();
-  List<int> get key => data['voided'] == true || data['answer'] == null
+  List<int> get key =>
+      (officialError && !autoCredit) ||
+          data['voided'] == true ||
+          data['answer'] == null
       ? []
       : ((data['acceptedAnswers'] as List?)?.cast<int>() ??
             [data['answer'] as int]);
@@ -778,6 +804,7 @@ class StudyController extends ChangeNotifier {
   // Guest records that are waiting beside an open account.
   bool guestHasRecords = false;
   Future<void> _tail = Future.value();
+  final _statusOptions = <StatusOption, bool>{};
   int readerSize = 17;
   Future<void> setReaderSize(int value) async {
     await storage.writeReaderSize(value);
@@ -825,6 +852,7 @@ class StudyController extends ChangeNotifier {
     await controller._readAccountDetails(account);
     controller.guestEntryAccepted = await storage.readGuestEntryAccepted();
     controller.googleEntryPreferred = await storage.readGoogleEntryPreferred();
+    await controller._loadStatusOptions();
     controller.readerSize = (await storage.readReaderSize()).clamp(15, 23);
     await controller.finishExpiredMock();
     return controller;
@@ -932,7 +960,7 @@ class StudyController extends ChangeNotifier {
     int? elapsedMs,
   }) => change((s) {
     if (!canResume ||
-        q.key.isEmpty ||
+        !q.canPractice ||
         selected < 0 ||
         selected >= q.options.length ||
         !['sure', 'unsure', 'unknown'].contains(confidence)) {

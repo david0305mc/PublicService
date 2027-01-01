@@ -68,7 +68,7 @@ test('stored copies match their ledger without changing paths or content version
     ['official-2024-national-forest-', [9, 12], [11]],
     ['official-2023-local-libraryorganization-', [2, 12], [4, 6, 11]],
   ]) {
-    const paper = source.records.filter(q => q.id.startsWith(prefix));
+    const paper = source.records.filter(q => q.id.startsWith(prefix) && !pending.includes(q.number));
     const numbers = Array.from({length:20}, (_,i) => i+1).filter(n => !pending.includes(n));
     assert.deepEqual(paper.map(q => q.number), numbers);
     const priorNumbers = numbers.filter(n => !restored.includes(n));
@@ -83,13 +83,15 @@ test('stored copies match their ledger without changing paths or content version
         continue;
       }
       // Keep the earlier records pinned, including their original PDF links.
-      const {contentRevision, gradingRevision, ...currentRecord} = item;
+      const {contentRevision, gradingRevision, keysComplete, ...currentRecord} = item;
+      assert.equal(keysComplete,true);
       assert.equal(digest(currentRecord), current.questions[item.id].contentHash);
       const {sourceSha256, answerSha256, ...q} = currentRecord;
       beforeReview.set(q.id, digest({...q, verification: {...q.verification,
         publishedOriginalNumbers:priorNumbers}}));
     }
   }
+  for(const q of (await read('keyed-only.json')).questions) added.add(q.id);
   const original = hashes.map(([id, hash]) => [id, beforeReview.get(id) ?? hash]).filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original,

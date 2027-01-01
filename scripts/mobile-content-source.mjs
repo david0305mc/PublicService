@@ -58,6 +58,35 @@ export function supplementNinePapers(records, document) {
  }
 }
 
+// Keep the original reviewed corpus immutable. A final key permits grading
+// independently of the editorial review of its explanation.
+function insertReviewedKeys(records, document) {
+ const added=approvedMobileAdditions(document);
+ const papers=new Set();
+ for(const q of added){
+  const matches=r=>r.examId===q.examId && r.subjectId===q.subjectId;
+  const first=records.find(matches);
+  if(!first || !first.verification?.paperReviewStatus?.includes('partial') ||
+     ['booklet','year','examDate','examType','answerPublished','sourceUrl','answerSourceUrl'].some(k=>first[k]!==q[k]) ||
+     !Number.isInteger(q.number) || q.number<1 || q.number>(q.examType==='national7'?25:20) ||
+     q.id!==[...first.id.split('-').slice(0,-1),String(q.number).padStart(2,'0')].join('-') ||
+     records.some(r=>matches(r)&&r.number===q.number) ||
+     q.verification.explanation!==(q.voided?'unscored':'pending') ||
+     !q.verification.reviewFile || !q.explanation || q.choiceNotes.length || q.options.length!==4)
+    throw Error('공식 보충 문항 불일치: '+q.id);
+  for(const k of ['sourceSha256','answerSha256']){
+   if(first[k] && first[k]!==q[k])throw Error('보충 문항 해시 불일치: '+q.id);
+   if(!first[k]){q.verification[k]=q[k];delete q[k];}
+  }
+  for(const k of ['examName','profileId','programId','source','license','licenseUrl'])
+    if(first[k]!=null)q[k]=first[k];
+  const next=records.findIndex(r=>matches(r)&&r.number>q.number);
+  records.splice(next<0?records.findLastIndex(matches)+1:next,0,q);
+  papers.add(first);
+ }
+ return papers;
+}
+
 // Authoring sources are read directly. No web manifest, public content chunks,
 // web generator, web server, D1 or deployment is needed to build an app bank.
 export async function mobileContentSource({check=false}={}){
@@ -81,6 +110,7 @@ export async function mobileContentSource({check=false}={}){
  }
  additions.push(...approvedMobileAdditions({schemaVersion:1,questions:await addDrivingBank(curriculum,examRules)}));
  let records=applyContentPatches([...baseline.filter(q=>q.programId!=='realtor'),...appRealtor.map(q=>({...structuredClone(q),review:q.review||null})),...structuredClone(additions)],(await read('mobile/content/patches.json')).patches);
+ const restored=insertReviewedKeys(records,await read("mobile/content/keyed-only.json"));
  const units=new Map(curriculum.units.flatMap(u=>[u.label,...u.sourceLabels].map(label=>[u.subjectId+'\0'+label,u])));
  const unitIds=new Map(curriculum.units.map(u=>[u.id,u]));
  const subjects=new Set(curriculum.subjects.map(s=>s.id)),ids=new Set(),ledger={schemaVersion:1,channel:'mobile',questions:{}},changes=[];
@@ -115,5 +145,12 @@ export async function mobileContentSource({check=false}={}){
  const outputs=[['mobile/content/ledger.json',JSON.stringify(ledger,null,2)+'\n'],['mobile/content/history.json',JSON.stringify(history,null,2)+'\n']];
  for(const [file,value]of outputs){if(check){if(await readFile(new URL(file,root),'utf8')!==value)throw Error('앱 원장 재생성 필요: '+file);}else await writeFile(new URL(file,root),value);}
  records=records.map(q=>q.kind==='official'?{...q,questionPdf:q.sourceUrl,answerPdf:q.answerSourceUrl}:q);
+ // The authoring snapshots still describe the narrower, fully explained set.
+ for(const first of restored){
+  const rows=records.filter(r=>r.examId===first.examId&&r.subjectId===first.subjectId);
+  const numbers=rows.map(r=>r.number);
+  if(rows.length!==(first.examType==='national7'?25:20)||numbers.some((n,i)=>n!==i+1))throw Error('보충 원번호 누락: '+first.id);
+  for(const q of rows) q.keysComplete=true;
+ }
  return {version,records,curriculum,examRules,images:selectedImages};
 }

@@ -18,9 +18,10 @@ class TimedExam {
   final int minutes, expected;
   final List<String> subjects;
   final List<Question> questions;
-  bool get available =>
+  bool get available => complete && questions.every((q) => q.key.isNotEmpty);
+  bool get complete =>
       questions.length == expected &&
-      questions.every((q) => q.key.isNotEmpty && !q.subjectReviewPending) &&
+      questions.every((q) => !q.subjectReviewPending) &&
       subjects.every((s) {
         final rows = questions.where((q) => q.subject == s).toList();
         final count = expected ~/ subjects.length;
@@ -262,7 +263,7 @@ class MixedExam {
     final available = <(String, int), List<Question>>{};
     for (final paper in papers) {
       for (final q in paper.questions) {
-        if (!q.autoCredit) (available[slot(q)] ??= []).add(q);
+        if (q.mockEligible) (available[slot(q)] ??= []).add(q);
       }
     }
     final yearCounts = <int, int>{};
@@ -326,7 +327,7 @@ class MixedExam {
               ? q.data['points'] as int
               : 1;
           if (p == latest) quotas[points] = (quotas[points] ?? 0) + 1;
-          if (q.autoCredit) continue;
+          if (!q.mockEligible) continue;
           final group = multipleYears ? q.year : p.id;
           ((buckets[(points, preferred(q))] ??= {})[group] ??= []).add(q);
         }
@@ -469,7 +470,7 @@ extension TimedStudy on StudyController {
     final groups = <String, List<TimedExam>>{};
     for (final original in offeredMocks) {
       final p = skipsHistory ? original.withoutHistory ?? original : original;
-      if (!p.available) continue;
+      if (!p.complete) continue;
       final key =
           '${p.profile}:${p.trackId}:${p.questions.first.data['examType']}:${p.subjects.join(",")}';
       (groups[key] ??= []).add(p);
@@ -511,15 +512,58 @@ extension TimedStudy on StudyController {
     );
   }
 
+  // Keep the original slot, subject, awarding authority and weight. Never
+  // use a second copy of an ID, even across overlapping civil-service tracks.
+  List<Question>? fixedDraw(TimedExam paper) {
+    if (!paper.complete) return null;
+    final exclude = statusEnabled(StatusOption.exclude);
+    bool replace(Question q) => q.key.isEmpty || (exclude && !q.mockEligible);
+    if (!paper.questions.any(replace)) return paper.questions;
+    final used = paper.questions.map((q) => q.id).toSet();
+    final result = <Question>[];
+    for (final slot in paper.questions) {
+      if (!replace(slot)) {
+        result.add(slot);
+        continue;
+      }
+      final candidates = bank.timedExams
+          .where(
+            (e) =>
+                e.profile == paper.profile &&
+                e.trackId == paper.trackId &&
+                e.complete &&
+                e.questions.first.data['examType'] == slot.data['examType'],
+          )
+          .expand((e) => e.questions)
+          .where(
+            (q) =>
+                q.subject == slot.subject &&
+                q.mockEligible &&
+                !used.contains(q.id) &&
+                q.data['points'] == slot.data['points'] &&
+                (!isHannProfile(paper.profile) ||
+                    q.data['unit'] == slot.data['unit']),
+          )
+          .toList();
+      if (candidates.isEmpty) return null;
+      final chosen = candidates.first;
+      result.add(chosen);
+      used.add(chosen.id);
+    }
+    return result;
+  }
+
   Future<void> startMock(TimedExam paper, {DateTime? now}) async {
     final actual = bank.timedExams
         .expand((p) => [p, ?p.withoutHistory])
         .where((p) => p.id == paper.id)
         .firstOrNull;
-    if (actual == null || !actual.available) {
+    if (actual == null || !actual.complete) {
       throw StateError('모의고사 수록 상태를 확인해 주세요.');
     }
-    await _startTimed(actual, actual.questions, now: now);
+    final draw = fixedDraw(actual);
+    if (draw == null) throw StateError('같은 과목과 배점의 대체 문항이 부족합니다.');
+    await _startTimed(actual, draw, now: now);
   }
 
   Future<void> _startTimed(
@@ -537,13 +581,26 @@ extension TimedStudy on StudyController {
     final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
     final custom =
         mixed != null && (window != MixWindow.all || focus != MixFocus.even);
-    final source = manual && mixed != null
+    if (questions.length != actual.expected ||
+        questions.map((q) => q.id).toSet().length != questions.length ||
+        questions.any(
+          (q) =>
+              q.key.isEmpty ||
+              ((mixed != null || statusEnabled(StatusOption.exclude)) &&
+                  !q.mockEligible),
+        )) {
+      throw StateError('중복 없이 출제할 수 있는 문항이 부족합니다.');
+    }
+    final filled = mixed == null && !identical(questions, actual.questions);
+    final source = filled
+        ? '${actual.id}::filled'
+        : manual && mixed != null
         ? '${mixed.id}::pick::${mixed.origins.join("-")}::${focus.name}'
         : custom
         ? '${mixed.id}::${window.name}::${focus.name}'
         : mixed?.id ?? actual.id;
     final title = mixed == null
-        ? actual.title
+        ? (filled ? "${actual.title} · 대체 출제" : actual.title)
         : manual || custom
         ? '랜덤 · ${mixed.name} · ${manual ? mixed.selectedLabel : window.label} · ${focus.label}'
         : '랜덤 · ${mixed.name}';
@@ -687,7 +744,7 @@ extension TimedStudy on StudyController {
         bucket['maxPoints'] += q.data['points'] as int? ?? 1;
         if (correct) bucket['points'] += q.data['points'] as int? ?? 1;
         // Keep the official result, without inventing a practice attempt.
-        if (q.autoCredit) continue;
+        if (!q.canPractice) continue;
         final due = dayKey(DateTime(time.year, time.month, time.day + 1));
         final attempt = {
           'id': '${m['id']}::$id',

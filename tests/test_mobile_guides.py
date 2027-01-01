@@ -67,6 +67,8 @@ class GuideTests(unittest.TestCase):
                 self.assertEqual(sorted(numbers), list(range(1, len(answers) + 1)))
             for item in guide['pending']:
                 answer = answers[item['number'] - 1]
+                if key in {'emergency', 'kma7dynamics', 'kma7physical'}:
+                    self.assertEqual(item['officialAnswer'], int(answer))
                 label = '①②③④⑤'[int(answer) - 1]
                 self.assertTrue(item['reason'].startswith(f'공식 정답은 {label}이다. '), (key, item))
                 self.assertGreater(len(item['reason'].split('. ', 1)[1]), 10)

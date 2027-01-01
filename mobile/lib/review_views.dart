@@ -24,7 +24,7 @@ enum _ReviewOrder {
 class _ReviewOptions {
   final search = TextEditingController();
   final scroll = ScrollController();
-  bool searching = false, allExams = false;
+  bool searching = false, allExams = false, changedOnly = false;
   int day = 0, limit = 10, seed = Random().nextInt(1 << 30);
   String? subject, exam;
   _ReviewOrder order = _ReviewOrder.due;
@@ -85,7 +85,7 @@ class _ReviewPlan {
     for (final id in {...c.progress.keys, ...stars}) {
       errors[id] = c.progress[id]?['wrongCount'] ?? errors[id] ?? 0;
       final q = c.bank.byId[id];
-      if (q == null) continue;
+      if (q == null || (options.changedOnly && !q.lawChanged)) continue;
       final exam = q.official
           ? examGroup(q.data['examType'] as String? ?? '')
           : '자체 예제';
@@ -104,7 +104,7 @@ class _ReviewPlan {
       }
       if (stars.contains(id)) groups[_ReviewMode.starred]!.add(q);
       final state = c.progress[id];
-      if (state == null || q.key.isEmpty || q.autoCredit) continue;
+      if (state == null || !q.canPractice) continue;
       hasProgress = true;
       if (state['correct'] == false) {
         groups[_ReviewMode.wrong]!.add(q);
@@ -232,6 +232,22 @@ extension _ReviewViews on _HomeState {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (r.changedOnly ||
+                    {
+                      ...c.progress.keys,
+                      ...c.bookmarks,
+                    }.any((id) => c.bank.byId[id]?.lawChanged == true))
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FilterChip(
+                      label: const Text('법령·기준 변경만'),
+                      selected: r.changedOnly,
+                      onSelected: (v) => updateView(() {
+                        r.changedOnly = v;
+                        r.subject = null;
+                      }),
+                    ),
+                  ),
                 if (c.hasExam || plan.exams.length > 1 || r.exam != null)
                   strip([
                     if (c.hasExam)

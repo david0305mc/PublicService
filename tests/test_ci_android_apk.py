@@ -58,7 +58,9 @@ class AndroidApkSigningTests(unittest.TestCase):
                     self.assertNotIn('SMART_GICHUL_UPLOAD_KEYSTORE_BASE64', child)
                     if failure is not None:
                         raise failure
-                with patch.dict(os.environ, environment, clear=True), \
+                # Keep unittest's test selectors out of the simulated APK invocation.
+                with patch.object(ci.sys, 'argv', [ci.__file__]), \
+                     patch.dict(os.environ, environment, clear=True), \
                      patch.object(ci, 'verify_identity'), \
                      patch.object(ci.subprocess, 'run', side_effect=build), \
                      patch.object(ci, 'publish_report') as report:

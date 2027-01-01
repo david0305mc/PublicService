@@ -39,7 +39,7 @@ class SubjectGapTests(unittest.TestCase):
         coverage = gaps.regular_coverage(bank)
         self.assertEqual(len(coverage), 88)
         self.assertEqual({pair: numbers for pair, (_, numbers) in coverage.items() if numbers},
-                         {('local', 'localtax'): [17]})
+                         {})
         # Earlier exam years or the other authority must never hide an absent paper.
         bank['questions'] = [q for q in bank['questions']
                              if not q['id'].startswith('official-2026-local-forest-')]

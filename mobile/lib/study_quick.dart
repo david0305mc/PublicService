@@ -10,9 +10,8 @@ extension QuickStudy on StudyController {
       .where(
         (q) =>
             q.official &&
-            !q.autoCredit &&
-            q.key.isNotEmpty &&
-            q.data['voided'] != true &&
+            q.canPractice &&
+            !q.pendingExplanation &&
             q.data['partialReview'] != true &&
             matchesMyExam(q) &&
             !(q.subject == 'history' &&

@@ -165,7 +165,7 @@ void main() {
         );
         expect(paper.coverTitle, '국가직\n7급');
         expect(paper.booklet, '나');
-        final count = subject == 'hydraulics' ? 24 : 25;
+        const count = 25;
         expect(paper.questions, hasLength(count));
         if (subject == 'publiclaw') {
           expect(paper.questions[1].id, 'official-2026-national7-publiclaw-02');
@@ -178,7 +178,7 @@ void main() {
           expect(paper.questions[24].id, 'official-2026-national7-silviculture-25');
         }
         if (subject == 'hydraulics') {
-          expect(paper.questions[20].id, 'official-2026-national7-hydraulics-22');
+          expect(paper.questions[20].pendingExplanation,isTrue); expect(paper.questions[20].id,'official-2026-national7-hydraulics-21'); expect(paper.questions[21].id, 'official-2026-national7-hydraulics-22');
         }
         expect(paper.questions.last.id, 'official-2026-national7-$subject-25');
         await controller.openPaper(paper);

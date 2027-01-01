@@ -1129,6 +1129,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
           return Scaffold(appBar: AppBar(title: const Text('학습 종료')));
         }
         return _PracticeSummary(
+          controller: c,
           result: result,
           retry: c.busy
               ? null
@@ -1174,6 +1175,10 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
           '책형 ${q.data['booklet'] ?? '—'} · ${q.hannPaper != null ? c.bank.subjectName(q.subject) : q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
           style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
         ),
+        if (!q.canPractice && c.statusEnabled(StatusOption.notice))
+          const Text('오답 노트와 학습 통계에서 제외됩니다.'),
+        if (!graded && q.key.isNotEmpty)
+          _StatusBadges(c.visibleStatuses(q, submitted: false)),
         const SizedBox(height: 20),
         Card(
           child: Padding(
@@ -1259,7 +1264,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                 children: [
                   Text(
                     q.autoCredit
-                        ? '전원 정답 · ${q.data["points"]}점'
+                        ? '전원 정답${q.data['points'] == null ? '' : ' · ${q.data["points"]}점'}'
                         : q.key.isEmpty
                         ? '정답 없음 · 채점 제외'
                         : saved['correct'] == true
@@ -1290,7 +1295,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                         : '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
                   ),
                   const Divider(height: 30),
-                  _Explanation(q),
+                  _Explanation(q, controller: c),
                 ],
               ),
             ),

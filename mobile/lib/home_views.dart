@@ -792,6 +792,11 @@ extension _HomeLibraryViews on _HomeState {
           style: const TextStyle(color: Colors.black54, height: 1.7),
         ),
         const SizedBox(height: 16),
+        if (c.statusEnabled(StatusOption.notice) &&
+            c.paperTotal(paper) < paper.questions.length)
+          Text(
+            '학습 통계 제외 ${paper.questions.length - c.paperTotal(paper)}문항 · 정답 없음 또는 전원 정답',
+          ),
         Text(
           '${c.paperStatus(paper)} · ${c.paperDone(paper)}/${c.paperTotal(paper)}문제 풀이 · 오답 ${c.paperWrong(paper)}개',
         ),

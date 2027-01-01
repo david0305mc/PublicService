@@ -44,6 +44,7 @@ void main() {
       expect(exam.expected, 80);
       expect(exam.minutes, 100);
       expect(exam.available, true);
+      await reopened.setStatusOption(StatusOption.exclude, false);
       await reopened.startMock(exam);
       expect(reopened.activeMock, isNotNull);
       final restored = await StudyController.load(MemoryStorage(), bank);
@@ -95,6 +96,7 @@ void main() {
       await c.answer(civil.questions[36], allAnswer, 'sure');
       await c.next();
       expect(c.attempts.last['correct'], true);
+      await c.setStatusOption(StatusOption.exclude, false);
       await c.startMock(exam);
       for (var i = 0; i < exam.questions.length; i++) {
         await c.moveMock(i);

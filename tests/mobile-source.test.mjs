@@ -5,7 +5,11 @@ test('mobile authoring is independent from generated web chunks and retains ever
  const f=await verifyWebFreeze(),source=await mobileContentSource({check:true}),old=await read('data/content/ledger.json'),current=await read('mobile/content/ledger.json');
  assert.equal(f.siteVersion,27);assert.match(source.version,/^mobile-/);const nine=(await read('mobile/content/nine-2026.json')).questions;
  assert.equal(nine.length,100);
- const historical=[];
+ const historical=[
+  ...(await read('mobile/content/nine-supplements.json')).questions,
+  ...(await read('mobile/content/keyed-only.json')).questions,
+  ...(await read('mobile/content/questions.json')).questions.filter(q=>q.id==='official-2026-national7-silviculture-24')
+ ];
  for(const file of await readdir(new URL('../mobile/content/nine-history/',import.meta.url))){
   if(file.endsWith('.json'))historical.push(...(await read('mobile/content/nine-history/'+file)).questions);
  }

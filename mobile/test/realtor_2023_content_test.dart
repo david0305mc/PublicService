@@ -138,6 +138,7 @@ void main() {
           await c.answer(p.first, p.first.key.first, 'sure');
           await c.next();
         }
+        await c.setStatusOption(StatusOption.exclude, false);
         await c.startMock(exam);
         for (var i = 0; i < 80; i++) {
           await c.moveMock(i);
