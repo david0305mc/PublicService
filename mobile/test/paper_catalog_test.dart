@@ -101,6 +101,9 @@ void main() {
       '데이터베이스론': '42121213344342332412',
       '디지털공학': '34413422434421112322',
       '인공지능': '32131122432411434234',
+      '통신이론': '41223114242324143342',
+      '회로이론': '42331332414331241242',
+      '전기자기학': '32432341431144323212',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -234,6 +237,9 @@ void main() {
     '데이터베이스론',
     '디지털공학',
     '인공지능',
+    '통신이론',
+    '회로이론',
+    '전기자기학',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
