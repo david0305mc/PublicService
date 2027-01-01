@@ -62,44 +62,54 @@ class _SupportPageState extends State<SupportPage> {
                     style: TextStyle(fontSize: 16, height: 1.6),
                   ),
                   const SizedBox(height: 28),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                  for (final item in SupportItem.values) ...[
+                    FilledButton(
+                      onPressed: purchase.canBuy(item)
+                          ? () => purchase.buy(item)
+                          : null,
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 16,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      child: Row(
                         children: [
-                          const Text(
-                            '따뜻한 응원 한 번',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
+                          Icon(
+                            item == SupportItem.coffee
+                                ? Icons.local_cafe_outlined
+                                : Icons.ramen_dining_outlined,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              spacing: 10,
+                              runSpacing: 4,
+                              children: [
+                                Text(item.name),
+                                Text(
+                                  purchase.price(item) ??
+                                      (purchase.loading ? '확인 중' : '준비 중'),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            purchase.product?.price ?? 'US\$1.00',
-                            style: const TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          const Text('1달러 기준의 일회성 후원입니다.\n자동으로 정기 결제되지 않습니다.'),
-                          const SizedBox(height: 20),
-                          FilledButton.icon(
-                            onPressed: purchase.canBuy ? purchase.buy : null,
-                            icon: const Icon(Icons.favorite_outline),
-                            label: Text(purchase.busy ? '결제 확인 중' : '후원하기'),
-                          ),
-                          const SizedBox(height: 12),
-                          const Text(
-                            '실제 결제 금액은 국가·통화·세금에 따라 달라질 수 있으며 Google Play 결제 창에서 확인할 수 있습니다.',
                           ),
                         ],
                       ),
                     ),
+                    const SizedBox(height: 12),
+                  ],
+                  const Text(
+                    '일회성 후원이며 자동으로 정기 결제되지 않습니다. 결제 금액은 Google Play 결제창에서 확인해 주세요.',
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   const Text(
                     '후원은 자유롭게 선택할 수 있습니다. 후원 여부에 관계없이 모든 학습 기능을 이용할 수 있습니다.',
                   ),

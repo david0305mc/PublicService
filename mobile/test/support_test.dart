@@ -22,9 +22,19 @@ class FakeSupportStore implements SupportStore {
   int buys = 0;
   int completions = 0;
   List<PurchaseDetails> recovered = [];
+  String? bought;
+  final soup = ProductDetails(
+    id: SupportItem.gukbap.id,
+    title: '국밥 한 그릇',
+    description: '운영비 후원',
+    price: '₩10,000',
+    rawPrice: 10000,
+    currencyCode: 'KRW',
+  );
+  late List<ProductDetails> items = [soup, item];
   final item = ProductDetails(
-    id: supportProductId,
-    title: '따뜻한 응원 한 번',
+    id: SupportItem.coffee.id,
+    title: '커피 한 잔',
     description: '운영비 후원',
     price: '₩1,500',
     rawPrice: 1500,
@@ -38,14 +48,14 @@ class FakeSupportStore implements SupportStore {
   Future<ProductDetailsResponse> query() async {
     if (failQuery) throw StateError('offline');
     return ProductDetailsResponse(
-      productDetails: missing ? [] : [item],
-      notFoundIDs: missing ? [supportProductId] : [],
+      productDetails: missing ? [] : items,
+      notFoundIDs: missing ? [SupportItem.coffee.id] : [],
     );
   }
 
   @override
   Future<bool> buy(ProductDetails product) async {
-    expect(product.id, supportProductId);
+    bought = product.id;
     buys++;
     return opens;
   }
@@ -61,12 +71,12 @@ class FakeSupportStore implements SupportStore {
 
 PurchaseDetails event(
   PurchaseStatus status, {
-  String id = supportProductId,
+  String? id,
   String? orderId = 'order-1',
   String token = '',
 }) => PurchaseDetails(
   purchaseID: orderId,
-  productID: id,
+  productID: id ?? SupportItem.coffee.id,
   verificationData: PurchaseVerificationData(
     localVerificationData: '',
     serverVerificationData: token,
@@ -100,18 +110,22 @@ void main() {
   test(
     'localized product, duplicate tap, pending and purchased lifecycle',
     () async {
-      expect(purchase.product!.price, '₩1,500');
-      await Future.wait([purchase.buy(), purchase.buy()]);
+      expect(purchase.price(SupportItem.coffee), '₩1,500');
+      await Future.wait([
+        purchase.buy(SupportItem.coffee),
+        purchase.buy(SupportItem.gukbap),
+      ]);
       expect(store.buys, 1);
+      expect(store.bought, SupportItem.coffee.id);
       store.updates.add([event(PurchaseStatus.pending)]);
       await settle();
-      expect(purchase.canBuy, isFalse);
+      expect(purchase.canBuy(SupportItem.coffee), isFalse);
       expect(store.completions, 0);
       store.updates.add([event(PurchaseStatus.purchased)]);
       await settle();
       expect(store.completions, 1);
       expect(purchase.message, contains('운영비에 소중히'));
-      expect(purchase.canBuy, isTrue);
+      expect(purchase.canBuy(SupportItem.coffee), isTrue);
       store.updates.add([event(PurchaseStatus.purchased)]);
       await settle();
       expect(store.completions, 1);
@@ -127,7 +141,7 @@ void main() {
       ]);
       await settle();
       expect(store.completions, 2);
-      expect(purchase.canBuy, isTrue);
+      expect(purchase.canBuy(SupportItem.coffee), isTrue);
     },
   );
 
@@ -144,13 +158,13 @@ void main() {
       ]);
       await settle();
       expect(store.completions, 1);
-      expect(purchase.canBuy, isTrue);
+      expect(purchase.canBuy(SupportItem.coffee), isTrue);
     },
   );
 
   test('canceled and failed payments do not show thanks or complete', () async {
     for (final status in [PurchaseStatus.canceled, PurchaseStatus.error]) {
-      await purchase.buy();
+      await purchase.buy(SupportItem.coffee);
       store.updates.add([event(status)]);
       await settle();
       expect(purchase.busy, isFalse);
@@ -164,26 +178,62 @@ void main() {
     () async {
       store.available = false;
       await purchase.load();
-      await purchase.buy();
-      expect(purchase.canBuy, isFalse);
+      await purchase.buy(SupportItem.coffee);
+      expect(purchase.canBuy(SupportItem.coffee), isFalse);
       store.available = true;
       store.missing = true;
       await purchase.load();
       expect(purchase.message, contains('준비 중'));
       store.failQuery = true;
       await purchase.load();
-      expect(purchase.product, isNull);
+      expect(purchase.price(SupportItem.coffee), isNull);
       expect(store.buys, 0);
       store.failQuery = false;
       store.missing = false;
       await purchase.load();
-      expect(purchase.canBuy, isTrue);
+      expect(purchase.canBuy(SupportItem.coffee), isTrue);
     },
   );
 
+  test('missing or stale coffee price only disables coffee', () async {
+    store.items = [store.soup];
+    await purchase.load();
+    expect(purchase.canBuy(SupportItem.coffee), isFalse);
+    store.items.add(
+      ProductDetails(
+        id: SupportItem.coffee.id,
+        title: '커피',
+        description: '',
+        price: '₩1,300',
+        rawPrice: 1300,
+        currencyCode: 'KRW',
+      ),
+    );
+    await purchase.load();
+    await purchase.buy(SupportItem.coffee);
+    expect(store.buys, 0);
+    await purchase.buy(SupportItem.gukbap);
+    expect(store.bought, SupportItem.gukbap.id);
+  });
+
+  test('recovering coffee does not unlock a pending bowl', () async {
+    store.recovered = [
+      event(PurchaseStatus.pending, id: SupportItem.gukbap.id, token: 'soup'),
+      event(PurchaseStatus.restored, token: 'coffee'),
+    ];
+    await purchase.load();
+    expect(purchase.canBuy(SupportItem.coffee), isFalse);
+    store.updates.add([
+      event(PurchaseStatus.purchased, id: SupportItem.gukbap.id, token: 'soup'),
+    ]);
+    await settle();
+    expect(store.completions, 2);
+    expect(purchase.canBuy(SupportItem.gukbap), isTrue);
+  });
+
   test('launch failure releases buy button', () async {
     store.opens = false;
-    await purchase.buy();
+    await purchase.buy(SupportItem.coffee);
     expect(purchase.busy, isFalse);
     expect(purchase.message, contains('결제 창'));
   });
@@ -194,13 +244,13 @@ void main() {
       store.failComplete = true;
       store.updates.add([event(PurchaseStatus.purchased)]);
       await settle();
-      await purchase.buy();
+      await purchase.buy(SupportItem.coffee);
       expect(store.buys, 0);
       expect(purchase.message, isNot(contains('감사')));
       store.failComplete = false;
       await purchase.load();
       expect(store.completions, 1);
-      expect(purchase.canBuy, isTrue);
+      expect(purchase.canBuy(SupportItem.coffee), isTrue);
     },
   );
 
@@ -248,14 +298,18 @@ void main() {
     expect(find.byType(SupportPage), findsOneWidget);
     expect(find.textContaining('운영비에 소중히'), findsOneWidget);
     expect(find.text('₩1,500'), findsOneWidget);
-    await tester.ensureVisible(find.text('후원하기'));
+    await tester.ensureVisible(find.text('국밥 한 그릇'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('후원하기'));
+    await tester.tap(find.text('국밥 한 그릇'));
     await tester.pump();
     expect(appStore.buys, 1);
+    expect(appStore.bought, SupportItem.gukbap.id);
+    expect(find.text('₩10,000'), findsOneWidget);
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pumpAndSettle();
-    appStore.updates.add([event(PurchaseStatus.purchased)]);
+    appStore.updates.add([
+      event(PurchaseStatus.purchased, id: SupportItem.gukbap.id),
+    ]);
     await tester.pumpAndSettle();
     // The page is gone, but app-scoped payment processing remains active.
     expect(appStore.completions, 1);
@@ -273,13 +327,13 @@ void main() {
       MaterialApp(home: SupportPage(purchase: pagePurchase)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('US\$1.00'), findsOneWidget);
+    expect(find.text('준비 중'), findsNWidgets(2));
+    for (final button in tester.widgetList<FilledButton>(
+      find.byType(FilledButton),
+    )) {
+      expect(button.onPressed, isNull);
+    }
     await tester.scrollUntilVisible(find.textContaining('현재는 결제할 수 없습니다'), 150);
-    expect(find.textContaining('현재는 결제할 수 없습니다'), findsOneWidget);
-    expect(
-      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
-      isNull,
-    );
     expect(store.buys, 0);
   });
 }
