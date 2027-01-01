@@ -95,6 +95,7 @@ void main() {
       expect(g['pending'], isEmpty);
     }
     const keys = {
+      '지방재정론': '34234123223414413131',
       '소프트웨어공학': '12422144323131413324',
       '자료구조론': '21333424111442213232',
       '알고리즘': '12234313323144212441',
@@ -132,27 +133,40 @@ void main() {
       '조림학': '41142113332344322442',
       '임업경영학': '44313314142121323214',
       '지방자치론': '34212424421331143124',
+      '지방세법': '44112224212333133243',
       '약물학': '22414324341413312423',
       '약전학': '22414341421132433413',
       '약제학': '34321341233124422113',
-      '지방세법': '44112224212333133243',
+      '수의보건학': '14122231413342434321',
+      '수의미생물학': '21224413441334314132',
+      '수의병리학': '43124224322341413113',
+      '수의약리학': '32134134221342434121',
+      '수의전염병학': '13413132242223213434',
     };
-    for (final entry in keys.entries) {
-      final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
-      expect(guide['hasSolutions'], isTrue);
-      expect(guide['solutionCount'], 20);
+    expect(seoul.map((g) => g['subject']), unorderedEquals(keys.keys));
+    for (final guide in seoul) {
+      final subject = guide['subject'] as String;
       final items = guide['items'] as List;
-      expect(items.map((q) => q['answer']).join(), entry.value);
-      for (final q in items) {
-        expect(q['summary'], startsWith('문제지 '));
-        expect(q['notes'], hasLength(4));
+      expect(
+        items.map((q) => q['answer']).join(),
+        keys[subject],
+        reason: subject,
+      );
+      final fromSheet = guide['guideId'] == null;
+      if (fromSheet) {
+        expect(guide['hasSolutions'], isTrue, reason: subject);
+        expect(guide['solutionCount'], 20, reason: subject);
       }
-    }
-    for (final sheet in seoul) {
-      final subject = sheet['subject'] as String;
-      if (sheet['guideId'] != null || keys.containsKey(subject)) continue;
-      expect(sheet['hasSolutions'], isFalse, reason: subject);
-      expect(sheet['solutionCount'], 0, reason: subject);
+      for (final (i, q) in items.indexed) {
+        final where = '$subject ${i + 1}번';
+        expect(q['number'], i + 1, reason: where);
+        expect(q['summary'], isNotEmpty, reason: where);
+        if (fromSheet) {
+          expect(q['summary'], startsWith('문제지 '), reason: where);
+        }
+        expect(q['notes'], hasLength(4), reason: where);
+        expect(q['notes'], everyElement(isNotEmpty), reason: where);
+      }
     }
   });
   test('every history sheet includes located explanations', () {
@@ -304,10 +318,15 @@ void main() {
     '조림학',
     '임업경영학',
     '지방자치론',
+    '지방세법',
     '약물학',
     '약전학',
     '약제학',
-    '지방세법',
+    '수의보건학',
+    '수의미생물학',
+    '수의병리학',
+    '수의약리학',
+    '수의전염병학',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,

@@ -117,7 +117,13 @@ class PastSheets(unittest.TestCase):
                 '지방자치론': [8, 13, 20], '지방세법': [5, 11, 16, 20],
                 '약물학': [10, 20],
                 '약전학': [10, 20],
-                '약제학': [10, 20]}
+                '약제학': [10, 20],
+                '수의보건학': [10, 20],
+                '수의미생물학': [10, 20],
+                '수의병리학': [10, 20],
+                '수의약리학': [10, 20],
+                '수의전염병학': [10, 20]}
+        self.assertEqual(set(ends), set(sheet['subjects']))
         files = list((CONTENT / 'paper-notes').glob('seoul-4028-*.json'))
         original = json.loads((CONTENT/'reviews/guide-localfinance.json').read_text())
         archive = sheets.ROOT / original['originals'][0]['archive']['path']
@@ -138,13 +144,17 @@ class PastSheets(unittest.TestCase):
                 self.assertFalse(doc['expertReviewed'])
                 self.assertFalse(doc['currentStandardReviewed'])
                 rows = doc['items']
+                self.assertEqual(len({row['summary'] for row in rows}), 20, subject)
+                self.assertEqual(set(doc['sources']), {ref for row in rows for ref in row['sources']}, subject)
+                for ref in doc['sources'].values():
+                    self.assertTrue(ref['label'].strip(), subject)
+                    self.assertTrue(ref['url'].startswith('https://'), subject)
                 self.assertEqual([q['number'] for q in rows], list(range(1, 21)))
                 for i, row in enumerate(rows, 1):
                     self.assertEqual(row['page'], 1 + sum(i > n for n in limits))
                     self.assertTrue(row['topic'])
                     self.assertGreater(len(row['summary']), 35)
                     self.assertEqual(len(row['notes']), 4)
-                    self.assertTrue(set(row['sources']).issubset(doc['sources']))
         self.assertFalse(ends)
 
     def test_choice_notes(self):
