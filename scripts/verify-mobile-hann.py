@@ -42,9 +42,18 @@ def audit(row, sheets):
         check(0 < y < z <= height, key, j, y, z)
         check((len(choices)==(4 if level=='기본' else 5) and z<height) or
               (not choices and z==height), key, j, 'option count')
+        tiles = bool(choices and choices[0] and type(choices[0][0]) is int)
         previous = None
+        boxes = []
         for ix, block in enumerate([stem, *choices]):
             check(block, key, j, ix)
+            if ix and tiles:
+                check(len(block)==4 and all(type(x) is int for x in block),key,j,ix,'tile')
+                for l,t,r,b in boxes:
+                    check(block[0]>=r or block[2]<=l or block[1]>=b or block[3]<=t,
+                          key,j,ix,'overlapping choices')
+                boxes.append(block)
+                block = [block]
             for line in block:
                 x1, y1, x2, y2, *gaps = line
                 check(all(type(v) is int for v in line) and
@@ -54,7 +63,7 @@ def audit(row, sheets):
                 check([x1, *gaps, x2] == sorted(set([x1, *gaps, x2])), key, j, ix, 'wrapping')
                 if previous:
                     check(y1>=previous[3] or
-                          (abs(y1-previous[1])<=2 and x1>=previous[2]), key, j, ix, 'order')
+                          ((tiles and y2>previous[1] or abs(y1-previous[1])<=2) and x1>=previous[2]), key, j, ix, 'order')
                 previous = line
     post = row['paperUrl'].rsplit('/', 1)[1]
     if n == 55:
@@ -119,6 +128,8 @@ def verify_layout(ink, layout, key, number):
     for y in (start,end-1):
         check(ink.crop((0,y,ink.width,y+1)).getextrema()[0]>130, key, number, 'material cut', y)
     for index, block in enumerate(blocks):
+        if type(block[0]) is int:
+            block = [block]
         for left, top, right, bottom, *gaps in block:
             line = ink.crop((left,top,right,bottom))
             check(line.getextrema()[0]<130,key,number,index,'empty line')

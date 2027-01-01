@@ -556,7 +556,11 @@ void main() {
       await tester.tap(option);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(bank.byId['hann-79-advanced-6']!.presentation.choices, isEmpty);
+      expect(
+        bank.byId['hann-79-advanced-6']!.presentation.choices,
+        hasLength(5),
+      );
+      expect(bank.byId['hann-79-basic-16']!.presentation.choices, isEmpty);
       final horizontal = bank.byId['hann-77-basic-2']!.hannLayout!.lines.skip(
         1,
       );
@@ -566,6 +570,55 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+  testWidgets('photo zoom leaves answer unchanged until a tile is selected', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 760);
+    addTearDown(tester.view.reset);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      HannFiles.channel,
+      (call) async => base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAE0lEQVR4nGP8//8/AxgwQSgUFgBUJAMDB977AAAAAABJRU5ErkJggg==',
+      ),
+    );
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+    );
+    final q = bank.byId['hann-79-advanced-6']!;
+    expect(q.hannLayout!.hasTiles, isTrue);
+    expect(bank.byId['hann-78-advanced-26']!.hannLayout!.wideTile(5), isTrue);
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.start([q]);
+    await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+    await tester.pumpAndSettle();
+    final zoom = find.byTooltip('2번 보기 확대');
+    await tester.ensureVisible(zoom);
+    await tester.pumpAndSettle();
+    await tester.tap(zoom);
+    await tester.pumpAndSettle();
+    expect(find.text('2번 보기'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    final button = find.byKey(const ValueKey('practice-option-1'));
+    bool picked() => tester
+        .widget<Semantics>(
+          find.ancestor(of: button, matching: find.byType(Semantics)).first,
+        )
+        .properties
+        .selected!;
+    expect(picked(), isFalse);
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(picked(), isTrue);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets(
     'multi-paper selection excludes images, stops after current and resumes',
     (tester) async {

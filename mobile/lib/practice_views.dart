@@ -92,6 +92,7 @@ class _AnswerChoices extends StatelessWidget {
   Widget build(BuildContext context) {
     final choices = question.presentation.choices;
     final compact = choices.isEmpty;
+    final tiles = question.hannLayout?.hasTiles ?? false;
     Widget option(int i) {
       final picked = selected == i;
       final right = correct?.contains(i) ?? false;
@@ -112,7 +113,13 @@ class _AnswerChoices extends StatelessWidget {
             minimumSize: const Size(50, 50),
             foregroundColor: Colors.black87,
             disabledForegroundColor: Colors.black87,
-            padding: EdgeInsets.all(compact ? 10 : 14),
+            padding: EdgeInsets.all(
+              tiles
+                  ? 6
+                  : compact
+                  ? 10
+                  : 14,
+            ),
             backgroundColor: wrong
                 ? const Color(0xFFFFEEEE)
                 : right || picked
@@ -126,58 +133,80 @@ class _AnswerChoices extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
             ),
           ),
-          child: Row(
-            mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                constraints: BoxConstraints(
-                  minWidth: compact ? 24 : 30,
-                  minHeight: compact ? 24 : 30,
-                ),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: right || picked ? ink : const Color(0xFFEAF2EF),
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  '${i + 1}',
-                  style: TextStyle(
-                    color: right || picked ? Colors.white : pine,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-              if (!compact) ...[
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (status != null)
-                        Text(
-                          status,
-                          style: TextStyle(
-                            color: ink,
-                            fontWeight: FontWeight.bold,
-                          ),
+          child: tiles
+              ? Column(
+                  children: [
+                    if (status != null)
+                      Text(
+                        status,
+                        style: TextStyle(
+                          color: ink,
+                          fontWeight: FontWeight.bold,
                         ),
-                      if (question.hannLayout != null)
-                        _HannPrint(
-                          question,
-                          i + 1,
-                          key: ValueKey('${question.id}:option:$i'),
-                        )
-                      else
-                        PaperHtml(choices[i]),
-                    ],
-                  ),
+                      ),
+                    _HannPrint(
+                      question,
+                      i + 1,
+                      key: ValueKey('${question.id}:option:$i'),
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      constraints: BoxConstraints(
+                        minWidth: compact ? 24 : 30,
+                        minHeight: compact ? 24 : 30,
+                      ),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: right || picked ? ink : const Color(0xFFEAF2EF),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '${i + 1}',
+                        style: TextStyle(
+                          color: right || picked ? Colors.white : pine,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    if (!compact) ...[
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (status != null)
+                              Text(
+                                status,
+                                style: TextStyle(
+                                  color: ink,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            if (question.hannLayout != null)
+                              _HannPrint(
+                                question,
+                                i + 1,
+                                key: ValueKey('${question.id}:option:$i'),
+                              )
+                            else
+                              PaperHtml(choices[i]),
+                          ],
+                        ),
+                      ),
+                    ] else if (right || wrong)
+                      Icon(
+                        right ? Icons.check : Icons.close,
+                        size: 18,
+                        color: ink,
+                      ),
+                  ],
                 ),
-              ] else if (right || wrong)
-                Icon(right ? Icons.check : Icons.close, size: 18, color: ink),
-            ],
-          ),
         ),
       );
     }
@@ -195,7 +224,31 @@ class _AnswerChoices extends StatelessWidget {
     final items = List.generate(question.options.length, option);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: compact
+      child: tiles
+          ? LayoutBuilder(
+              builder: (context, c) {
+                final columns = c.maxWidth < 238
+                    ? 1
+                    : c.maxWidth >= 660
+                    ? 3
+                    : 2;
+                final w = (c.maxWidth - 10 * (columns - 1)) / columns;
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final (i, item) in items.indexed)
+                      SizedBox(
+                        width: question.hannLayout!.wideTile(i + 1)
+                            ? c.maxWidth
+                            : w,
+                        child: item,
+                      ),
+                  ],
+                );
+              },
+            )
+          : compact
           ? Wrap(spacing: 8, runSpacing: 8, children: items)
           : Column(
               spacing: 10,

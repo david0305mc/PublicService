@@ -149,6 +149,56 @@ class _HannPrintState extends State<_HannPrint> {
             );
           }
 
+          if (!prompt && layout.hasTiles) {
+            final [l, t, r, b] = layout.lines[widget.index].single;
+            final title = '${widget.index}번 보기';
+            return Column(
+              children: [
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxHeight: 210,
+                      maxWidth: 360,
+                    ),
+                    child: clip(l, t, r, b),
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        '${widget.index}번',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: '$title 확대',
+                      icon: const Icon(Icons.zoom_in),
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => Dialog.fullscreen(
+                          child: Scaffold(
+                            appBar: AppBar(title: Text(title)),
+                            bottomNavigationBar: picker?.bar(),
+                            body: SafeArea(
+                              child: SizedBox.expand(
+                                child: InteractiveViewer(
+                                  maxScale: 8,
+                                  child: Center(child: clip(l, t, r, b)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          }
+
           final size = MediaQuery.textScalerOf(context).scale(prompt ? 18 : 16);
           final print = LayoutBuilder(
             builder: (context, c) {

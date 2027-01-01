@@ -2917,3 +2917,50 @@
 위 표와 mobile/content/hann-papers.json의 국사편찬위원회 자료 38세트 중 PDF 37세트에 최근 3회·개별·전체 선택과 진행 표시, 현재 파일 처리 후 중단, 실패한 항목 재시도를 적용했다. 기본 55회는 문항별 JPG를 선택하는 기존 방식을 유지한다. 완료된 원본은 다시 받지 않는다. 원본·정답·이용 조건·채점·백업 범위는 그대로다.
 
 원본 444쪽과 JPG 50장, 정적 분석, 좁은 화면에서 중단·오류·재시도 포함 한능검 테스트 15건, 웹 고정 검사 통과. 전체 Flutter 1,753건 통과·2건 건너뜀. Node 159건 통과와 기존 실패 7건, Python 655건 중 기존 실패 3건. 추가 실패 없음. 실기기와 실시간 내려받기는 미확인. 다음은 사진 선택지 분리와 경계 대조다.
+
+### 2027-01-01 한능검 사진 보기 535개
+
+추가 38세트의 1,900문항 중 1,769문항은 글자 중심의 보기 8,179개, 122문항은 그림·짧은 인쇄 보기 535개를 각각 누를 수 있다. 말풍선이나 지도 속의 번호처럼 위치가 의미를 갖는 9문항은 인쇄된 자료와 번호 선택 방식을 유지한다. 원본 파일과 전사문은 저장소에 포함하지 않는다.
+
+| 국사편찬위원회 원본 | 그림 등 분리 문항 | 보기 | 원본 유지 번호 |
+| --- | ---: | ---: | --- |
+| [79회 심화](https://www.historyexam.go.kr/web/qbank/res/5280) | 2 | 10 | — |
+| [79회 기본](https://www.historyexam.go.kr/web/qbank/res/5279) | 7 | 28 | 16 |
+| [78회 심화](https://www.historyexam.go.kr/web/qbank/res/5277) | 3 | 15 | — |
+| [77회 심화](https://www.historyexam.go.kr/web/qbank/res/5275) | 2 | 10 | — |
+| [77회 기본](https://www.historyexam.go.kr/web/qbank/res/5274) | 4 | 16 | 8 |
+| [76회 심화](https://www.historyexam.go.kr/web/qbank/res/5273) | 3 | 15 | — |
+| [75회 기본](https://www.historyexam.go.kr/web/qbank/res/5272) | 6 | 24 | — |
+| [75회 심화](https://www.historyexam.go.kr/web/qbank/res/5271) | 2 | 10 | — |
+| [74회 심화](https://www.historyexam.go.kr/web/qbank/res/5270) | 2 | 10 | — |
+| [73회 심화](https://www.historyexam.go.kr/web/qbank/res/5269) | 2 | 10 | — |
+| [73회 기본](https://www.historyexam.go.kr/web/qbank/res/5268) | 6 | 24 | — |
+| [72회 심화](https://www.historyexam.go.kr/web/qbank/res/5266) | 2 | 10 | — |
+| [71회 심화](https://www.historyexam.go.kr/web/qbank/res/5264) | 2 | 10 | — |
+| [71회 기본](https://www.historyexam.go.kr/web/qbank/res/5263) | 3 | 12 | 18 |
+| [70회 심화](https://www.historyexam.go.kr/web/qbank/res/5262) | 1 | 5 | — |
+| [69회 기본](https://www.historyexam.go.kr/web/qbank/res/5261) | 3 | 12 | 6 |
+| [69회 심화](https://www.historyexam.go.kr/web/qbank/res/5260) | 2 | 10 | — |
+| [68회 심화](https://www.historyexam.go.kr/web/qbank/res/5259) | 2 | 10 | — |
+| [67회 기본](https://www.historyexam.go.kr/web/qbank/res/5258) | 3 | 12 | — |
+| [67회 심화](https://www.historyexam.go.kr/web/qbank/res/5257) | 2 | 10 | — |
+| [66회 심화](https://www.historyexam.go.kr/web/qbank/res/5256) | 2 | 10 | — |
+| [66회 기본](https://www.historyexam.go.kr/web/qbank/res/5255) | 6 | 24 | — |
+| [65회 심화](https://www.historyexam.go.kr/web/qbank/res/5254) | 3 | 15 | — |
+| [64회 심화](https://www.historyexam.go.kr/web/qbank/res/5253) | 2 | 10 | — |
+| [64회 기본](https://www.historyexam.go.kr/web/qbank/res/5252) | 6 | 24 | 25 |
+| [63회 심화](https://www.historyexam.go.kr/web/qbank/res/5251) | 3 | 15 | — |
+| [63회 기본](https://www.historyexam.go.kr/web/qbank/res/5248) | 4 | 16 | 13 |
+| [62회 심화](https://www.historyexam.go.kr/web/qbank/res/5247) | 1 | 5 | — |
+| [61회 기본](https://www.historyexam.go.kr/web/qbank/res/5246) | 6 | 24 | — |
+| [61회 심화](https://www.historyexam.go.kr/web/qbank/res/5245) | 2 | 10 | — |
+| [60회 기본](https://www.historyexam.go.kr/web/qbank/res/5244) | 3 | 12 | 20 |
+| [60회 심화](https://www.historyexam.go.kr/web/qbank/res/5243) | 1 | 5 | — |
+| [59회 심화](https://www.historyexam.go.kr/web/qbank/res/5242) | 2 | 10 | — |
+| [58회 기본](https://www.historyexam.go.kr/web/qbank/res/5241) | 3 | 12 | 16 |
+| [58회 심화](https://www.historyexam.go.kr/web/qbank/res/5240) | 1 | 5 | — |
+| [57회 기본](https://www.historyexam.go.kr/web/qbank/res/5239) | 7 | 28 | 13 |
+| [57회 심화](https://www.historyexam.go.kr/web/qbank/res/5238) | 3 | 15 | — |
+| [55회 기본](https://www.historyexam.go.kr/practice/exams/basic/55) | 8 | 32 | — |
+
+모든 분리 영역을 원본과 육안 대조했다. 기본 55회 16·29·34·46번은 인쇄된 번호를 해당 보기와 함께 표시하도록 경계를 보정했다. 심화 68회 49번과 기본 67회 4번은 그림의 이름표도 포함했다. 444쪽과 JPG 50개의 경계·정답·배점, PDF의 Core Graphics 출력, 가로 360 화면 6개와 선택·확대 분리, 원본 포함 테스트 16개, 정적 분석과 웹 고정 검사 통과. 전체 Flutter 1,754건 통과·2건 건너뜀. Node 159건 통과와 기존 실패 7건, Python 655건 중 기존 실패 3건. 새 실패 없음. 실기기는 미확인. 다음은 심화 64회 37번 ②·③ 해설 순서와 시대 분류다.

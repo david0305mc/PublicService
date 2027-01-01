@@ -27,9 +27,14 @@ class HannLayout {
     : start = row[0] as int,
       end = row[1] as int,
       kind = kinds[row[2] as int],
+      // A flat rectangle keeps the printed number, artwork and caption together.
+      hasTiles = row.length > 4 && (row[4] as List).first is int,
       lines = [
         for (final block in row.skip(3))
-          [for (final line in block as List) (line as List).cast<int>()],
+          if ((block as List).first is int)
+            [block.cast<int>()]
+          else
+            [for (final line in block) (line as List).cast<int>()],
       ];
   static const kinds = [
     '자료 해석',
@@ -42,7 +47,13 @@ class HannLayout {
   final int start, end;
   final String kind;
   final List<List<List<int>>> lines;
-  bool get pictureChoices => lines.length == 1;
+  final bool hasTiles;
+  bool wideTile(int index) {
+    final [l, t, r, b] = lines[index].single;
+    return r - l > 3 * (b - t);
+  }
+
+  bool get embeddedChoices => lines.length == 1;
 
   /// Use the widest available gap without cutting a printed word. If the
   /// word itself exceeds the available space, the view fits just that word.
@@ -149,7 +160,7 @@ class HannPaper extends ExamDocument {
         throw FormatException('$name $n번 해설을 확인해 주세요.');
       }
       final layout = HannLayout(rows[i] as List);
-      if (!layout.pictureChoices && layout.lines.length != count + 1) {
+      if (!layout.embeddedChoices && layout.lines.length != count + 1) {
         throw FormatException('$name $n번 보기 수를 확인해 주세요.');
       }
       return <String, dynamic>{
@@ -178,7 +189,7 @@ class HannPaper extends ExamDocument {
         'preview': '$name $n번 · ${layout.kind}',
         'text':
             '${layout.kind}\n${item['topic']}\n$summary\n${(item['notes'] as List).join("\n")}',
-        'answerLabelsOnly': layout.pictureChoices,
+        'answerLabelsOnly': layout.embeddedChoices,
         'structured': true,
         'optionsHtml': List.generate(count, (j) => '${j + 1}'),
         'bodyHtml': '', 'hannPaper': this,
