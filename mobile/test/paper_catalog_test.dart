@@ -3,7 +3,7 @@ import 'package:gongbu_mobile/exam_guides.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Police exams that still had nine subjects of 20 questions.
-const nineDates = {'2021-08-21', '2021-03-06', '2020-09-19'};
+const nineDates = {'2021-08-21', '2021-03-06', '2020-09-19', '2020-05-30'};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

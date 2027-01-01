@@ -2755,18 +2755,19 @@
 
 ## 2027-01-01 2021·2020년 경찰 순경 공채
 
-- **완료: 2021년 2차·2021년 1차·2020년 2차 3회 540문항, 선지별 해설 2,160개.** 문제지 답안지로 수록했고 정규 문항 수(19,087)와 앱 자료 버전에는 더하지 않는다. 자체 해설은 `mobile/content/paper-notes/police-<게시물>-<과목>.json`에 있다.
+- **완료: 2021년 2차·2021년 1차·2020년 2차·2020년 1차 4회 720문항, 선지별 해설 2,880개.** 문제지 답안지로 수록했고 정규 문항 수(19,087)와 앱 자료 버전에는 더하지 않는다. 자체 해설은 `mobile/content/paper-notes/police-<게시물>-<과목>.json`에 있다.
 
 |회차|시험일|문제|최종정답|문항|해설|검토 대기|시험 뒤 변경|복수정답|
 |---|---|---|---|---:|---:|---:|---:|---|
 |2021년 2차|2021-08-21|[5506](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5506)|[5507](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5507)|180|720|6|16|없음|
 |2021년 1차|2021-03-06|[5460](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5460)|[5454](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5454)|180|720|9|16|없음|
 |2020년 2차|2020-09-19|[5433](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5433)|[5434](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5434)|180|720|13|27|한국사 17번 ①·③|
+|2020년 1차|2020-05-30|[5410](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5410)|[5415](https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId=5415)|180|720|19|17|한국사 9번 ③·④, 사회 14번 ①·④|
 
 - 과목은 한국사·영어·형법·형사소송법·경찰학개론·국어·수학·사회·과학 아홉 개, 과목마다 20문항이다. 같은 파일에 있는 경찰행정학과 경채 과목(수사·행정법)은 순경 공채가 아니어서 넣지 않았다. 책형 표시는 없다.
 - 사용자가 공식 게시물의 첨부 HWP 8개를 저장했다. 원본은 기존 저장소 `data/originals/exam-sheets/ps5-<게시물>`에 있고 SHA-256은 `past-sheets.json`에 적었다. 채점에는 가답안이 아니라 시험 이틀 뒤 따로 공개된 최종정답 게시물의 파일만 썼다. 첨부의 이용 조건 표시는 따로 확인하지 못해 문제·선지·지문·그림을 앱에 넣지 않았다.
 - 정답표는 미리보기 글과 본문 표 두 곳에서 따로 읽어 네 회차 720칸이 모두 같았다. 복수정답은 `past-sheets.json`에서 `+`로 표시하고 `multiple`에 인정된 답을 적는다. 앱은 그중 어느 답을 골라도 정답으로 채점한다.
 - 문제는 HWP의 본문, 수식, 그림으로 확인했다. 조판된 인쇄면 그대로는 띄워 보지 못해 쪽수 대신 문항 번호로 보인다.
-- 법 과목은 시험일 시행 조문과 판례를 국가법령정보센터에서 찾아 링크를 붙였다. 다른 검토자가 모든 해설을 다시 읽고 고칠 곳을 냈다. 확인하지 못한 점과 시험 뒤 바뀐 점은 [검토 기록](mobile/content/reviews/police-nine-notes.md)에 문항별로 적었다. `expertReviewed`와 `currentStandardReviewed`는 `false`다.
-- 검사(회차마다): 공식 정답 원본 대조, 해설 4개·빈 해설·같은 해설 확인, `check.sh` 전체 검사. `--rebuild`, 실제 휴대폰 화면 확인, 전문감수는 하지 않았다.
-- **다음 시작점: 2020년 1차(5410).** 원본은 모두 보관했다. 아홉 과목 원고는 모두 썼고 일곱 과목은 검토까지 마쳤다. 경찰학개론과 한국사를 다른 검토자가 본 뒤 합쳐 올리면 된다. 원고와 이어 하는 방법은 세션 공유 메모 폴더의 `police-2020-1/README.md`에 있다.
+- 법 과목은 시험일 시행 조문과 판례를 국가법령정보센터에서 찾아 링크를 붙였다. 2020년 1차는 일곱 과목의 기존 검토를 이어 경찰학개론·한국사 40문항의 선지 해설 160개를 대조하고 핵심 해설 6개와 선지 해설 14개를 고쳤다. 경찰학개론 14번은 국토교통부고시 제2019-394호, 20번은 WHO·DailyMed·DEA 자료를 확인했다. 국어 3번은 국립국어원 규정집 PDF로 연결했다. 확인하지 못한 점과 시험 뒤 바뀐 점은 [검토 기록](mobile/content/reviews/police-nine-notes.md)에 문항별로 적었다. `expertReviewed`와 `currentStandardReviewed`는 `false`다.
+- 검사(회차마다): 공식 정답 원본 대조, 해설 4개·빈 해설·같은 해설 확인, `check.sh` 전체 검사(기존 실패 목록 유지). `--rebuild`, 실제 휴대폰 화면 확인, 전문감수는 하지 않았다.
+- **경찰 2020·2021년 네 회차를 모두 마쳤다. 다음에는 추가 근거를 확보한 검토 대기 문항부터 재검토한다. 한능검 나머지 회차와 소방은 공식 자료 부족으로 보류한다.**

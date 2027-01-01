@@ -15,7 +15,7 @@ NOTED_BASIC = {55}
 ONLINE = {'55'}
 NOTED_POLICE = {140811, 140531, 140237, 140028, 139902, 139716, 134406, 131517}
 # Nine-subject rounds before 2022, located by question number instead of page.
-NINE = {5506, 5460, 5433}
+NINE = {5506, 5460, 5433, 5410}
 # Questions whose final key accepts more than one answer.
 MULTIPLE = {('2020-09-19', '한국사', 17): [1, 3], ('2020-05-30', '한국사', 9): [3, 4],
             ('2020-05-30', '사회', 14): [1, 4]}
