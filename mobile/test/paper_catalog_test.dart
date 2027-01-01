@@ -122,6 +122,9 @@ void main() {
       '환경계획': '42121441322431431322',
       '환경공학': '24233331241412442341',
       '생태학': '34134331324112221442',
+      '화학개론': '12431142241331324342',
+      '화공열역학': '44433312413124332412',
+      '반응공학': '13423422134424112342',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -134,7 +137,7 @@ void main() {
         expect(q['notes'], hasLength(4));
       }
     }
-    final sheet = seoul.singleWhere((g) => g['subject'] == '반응공학');
+    final sheet = seoul.singleWhere((g) => g['subject'] == '전달현상');
     expect(sheet['hasSolutions'], isFalse);
   });
   test('every history sheet includes located explanations', () {
@@ -276,6 +279,9 @@ void main() {
     '환경계획',
     '환경공학',
     '생태학',
+    '화학개론',
+    '화공열역학',
+    '반응공학',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
