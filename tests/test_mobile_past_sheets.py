@@ -97,7 +97,8 @@ class PastSheets(unittest.TestCase):
     def test_seoul_commentary_sources(self):
         sheet, = [s for s in self.all if s['agency'] == '서울특별시']
         ends = {'소프트웨어공학': [9, 14, 20], '자료구조론': [7, 12, 15, 20],
-                '알고리즘': [7, 12, 16, 20]}
+                '알고리즘': [7, 12, 16, 20], '데이터베이스론': [6, 10, 12, 16, 19, 20],
+                '디지털공학': [6, 11, 17, 20], '인공지능': [7, 11, 17, 20]}
         files = list((CONTENT / 'paper-notes').glob('seoul-4028-*.json'))
         original = json.loads((CONTENT/'reviews/guide-localfinance.json').read_text())
         archive = sheets.ROOT / original['originals'][0]['archive']['path']

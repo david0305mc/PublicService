@@ -98,6 +98,9 @@ void main() {
       '소프트웨어공학': '12422144323131413324',
       '자료구조론': '21333424111442213232',
       '알고리즘': '12234313323144212441',
+      '데이터베이스론': '42121213344342332412',
+      '디지털공학': '34413422434421112322',
+      '인공지능': '32131122432411434234',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -223,7 +226,15 @@ void main() {
       }
     }
   });
-  for (final subject in ['헌법', '소프트웨어공학', '자료구조론', '알고리즘']) {
+  for (final subject in [
+    '헌법',
+    '소프트웨어공학',
+    '자료구조론',
+    '알고리즘',
+    '데이터베이스론',
+    '디지털공학',
+    '인공지능',
+  ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
     ) async {
