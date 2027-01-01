@@ -3260,3 +3260,12 @@ Core Graphics로 표시했을 때 심화 74회 33번·73회 39번·60회 32번�
 - 서울시 7급 등 공식 답안지에서 미응답 번호 목록을 고정해 남은 답을 입력하고 원래 답안 전체로 채점한다. 오답 연습을 열면 틀렸거나 건너뛴 번호만 새로 풀며 뒤로 가면 처음 제출 결과와 필터가 유지된다. 화면을 닫으면 답안이 사라지는 기존 정책을 유지한다.
 - 공채·경채 번호 대응, 전원정답·복수정답, 채점 제외 번호를 그대로 적용한다. 한능검 답안지는 전체 배점·등급 평가를 유지하고 부분 재채점은 제공하지 않는다.
 - 360 폭·글자 1.5배 서울시 수의보건학과 공채 대응표의 재채점 검증 포함 답안지 테스트 104건, 정적 분석 이상 없음, 전체 1,829건 통과·백엔드 의존성 미설치 2건 생략. 문항·이미지 원장, 웹, APK는 직전 검증본과 같다. 다음은 자료조직개론 12번의 학술 논문 및 스펜서 원전 대조다.
+
+## 2027-01-01 지방직 9급 자료조직개론 B책형 2·12번
+
+- 2023년 6월 10일 [공식 시험지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4321) 1·2쪽과 [6월 19일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4322) 2쪽 17행에서 2번과 12번 모두 ③으로 확인했다. HWP·동반 PDF·최종정답 해시를 대조하고 [앱 원장](mobile/content/nine-supplements.json)에 자체 해설 2개와 선지 해설 8개를 추가했다.
+- 2번은 [파니치 규칙 LIV·LV](https://sites.evergreen.edu/wp-content/uploads/sites/226/2016/08/panizzi-rule-for-the-british-catalog.pdf#page=6), [KCR3.1까지의 적용 범위](https://journal.kci.go.kr/kslis/archive/articlePdf?artiId=ART001103394#page=2), [한은도서편목법과 AACR 제1판의 표목](https://journal.kci.go.kr/liss/archive/articlePdf?artiId=ART001508598#page=3), [ISKO의 초판 발행 경위](https://www.isko.org/cyclo/cataloging)를 대조했다.
+- 12번은 [Gnoli 2006, 139쪽](https://www.gnoli.eu/gnoli2006.pdf#page=2)에서 앙페르의 순수·응용학문 배열과 콜론분류법의 관계를 저자의 해석으로 한정했다. [스펜서 1864년 원전](https://darwin-online.org.uk/converted/pdf/1864_Spencer_classification_of_the_sciences_A5979.pdf#page=12)과 [콩트의 강의 순서](https://plato.stanford.edu/entries/comte/)를 확인했다.
+- 다음은 2023년 4·6번의 KCR4 단행본·전자자료 규정, 11번 조선십진분류표의 조기성 규정을 확보한 뒤 재검토한다. 11번의 [주류 배열](https://www.researchgate.net/publication/289888505_Developing_and_Maintaining_a_National_Classification_System_Experience_from_Korean_Decimal_Classification)과 [네 자리 제한](https://www.isko.org/cyclo/kdc.htm)은 확인했다. [국립중앙도서관 안내](https://www.nl.go.kr/NL/contents/N30501000000.do?ackRecKey=5532333&schM=view)의 분류표는 관내 열람이다. 2022년 자료조직개론 3건, 전기이론 정답 없음 1건, 2024년 조림·재배학개론 3건, 2026년 지방세법 1건도 기존 보류 사유를 유지한다.
+- 앱 19,092문항·이미지 6,739개, `mobile-a8cb151d0c0bf1ddace2`. 기존 19,090개 ID·채점 해시·채점 버전은 동일하다. 9급 5개년 8,909/8,920, 7개년 12,189/12,200. 전문감수·현행 기준 전수검토 미완료. 웹·APK 변경 없음.
+- Git 추적 파일만 있는 별도 폴더에서 같은 앱 자료를 생성·검증하고 Node 13건을 재실행했다. Python 9급 정답표 대조 3건 및 웹 고정 4,291개 통과. Flutter 정적 분석 이상 없음, 전체 1,829건 통과, 백엔드 패키지 미설치로 2건 생략.
