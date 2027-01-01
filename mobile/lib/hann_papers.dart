@@ -8,7 +8,19 @@ import 'package:flutter/services.dart';
 
 /// Only locations, answer keys and our existing explanations ship with the app.
 /// The learner chooses which original papers to keep on this device.
-class HannPaper {
+abstract class ExamDocument {
+  const ExamDocument();
+  String get sha;
+  String get name;
+  String get source;
+  String get download;
+  int get size;
+  String get fileDigest => sha;
+  bool get imagesOnly => false;
+  List<List> get images => const [];
+}
+
+class HannPaper extends ExamDocument {
   static const eras = <String, String>{
     'A': '선사·고대',
     'B': '고려',
@@ -21,18 +33,27 @@ class HannPaper {
   HannPaper(this.meta);
   final Map<String, dynamic> meta;
   int get round => meta['round'] as int;
+  @override
   bool get imagesOnly => meta['images'] != null;
+  @override
   List<List> get images => (meta['images'] as List).cast<List>();
+  @override
   String get fileDigest => imagesOnly ? meta['bundleHash'] as String : sha;
   String get level => meta['level'] as String;
   bool get basic => level == '기본';
   String get profile => basic ? 'hann-basic' : 'hann-advanced';
   String get subject => basic ? 'hann-basic-history' : 'hann-history';
   String get examId => '$profile-$round';
+  @override
   String get name => '제$round회 $level';
+  @override
   String get sha => meta['sha256'] as String;
+  @override
   int get size => meta['bytes'] as int;
+  @override
   String get source => meta['paperUrl'] as String;
+  @override
+  String get download => meta['download'] as String;
   static Future<List<HannPaper>> catalog({AssetBundle? bundle}) async {
     final raw = await (bundle ?? rootBundle).loadString(
       'content/hann-papers.json',
@@ -126,23 +147,23 @@ class HannFileError implements Exception {
 
 /// Native PDF decoders receive only hash-checked files, never an arbitrary
 /// picker URI. The directory is private and excluded from cloud backups.
-class HannFiles {
-  HannFiles(this.folder, {this.native = false});
+class ExamFiles {
+  ExamFiles(this.folder, {this.native = false});
   final bool native;
   final Directory folder;
   static const channel = MethodChannel('kr.smartgichul.app/hann');
-  static Future<HannFiles> open() async {
+  static Future<ExamFiles> open() async {
     final path = await channel.invokeMethod<String>('directory');
     if (path == null || path.isEmpty) {
       throw const HannFileError('저장 공간을 열 수 없습니다.');
     }
-    return HannFiles(Directory(path), native: true);
+    return ExamFiles(Directory(path), native: true);
   }
 
-  File file(HannPaper paper) => File(
+  File file(ExamDocument paper) => File(
     '${folder.path}/${paper.sha}.${paper.imagesOnly ? 'images' : 'pdf'}',
   );
-  Future<bool> matches(File input, HannPaper paper) async {
+  Future<bool> matches(File input, ExamDocument paper) async {
     if (!await input.exists() || await input.length() != paper.size) {
       return false;
     }
@@ -160,7 +181,7 @@ class HannFiles {
         paper.fileDigest;
   }
 
-  Future<void> accept(HannPaper paper, File temp) async {
+  Future<void> accept(ExamDocument paper, File temp) async {
     if (!await matches(temp, paper)) {
       if (paper.imagesOnly) {
         throw const HannFileError('원본 JPG 50장을 다시 확인해 주세요.');
@@ -173,7 +194,7 @@ class HannFiles {
   }
 
   Future<bool> install(
-    HannPaper paper, {
+    ExamDocument paper, {
     required bool pick,
     required void Function(double) progress,
   }) async {
@@ -204,7 +225,7 @@ class HannFiles {
 
   // Compare original bytes, never rely on names or picker order.
   Future<void> collectImages(
-    HannPaper paper,
+    ExamDocument paper,
     List<Uint8List> images,
     File temp,
   ) async {
@@ -225,7 +246,7 @@ class HannFiles {
     await temp.writeAsBytes(data.takeBytes(), flush: true);
   }
 
-  Future<Uint8List> imageAt(HannPaper paper, int number) async {
+  Future<Uint8List> imageAt(ExamDocument paper, int number) async {
     final entry = paper.images[number - 1];
     final offset = paper.images
         .take(number - 1)
@@ -244,14 +265,22 @@ class HannFiles {
   }
 
   Future<void> _download(
-    HannPaper paper,
+    ExamDocument paper,
     File temp,
     void Function(double) progress,
   ) async {
-    final uri = Uri.parse(paper.meta['download'] as String);
+    final uri = Uri.parse(paper.download);
+    final history =
+        uri.host == 'www.historyexam.go.kr' &&
+        uri.path.startsWith('/api/site/files/');
+    final driving =
+        uri.host == 'www.koroad.or.kr' &&
+        uri.path == '/file/FileDown.do' &&
+        uri.query == 'atchFileId=FID00143753&fileSn=0';
     if (uri.scheme != 'https' ||
-        uri.host != 'www.historyexam.go.kr' ||
-        !uri.path.startsWith('/api/site/files/')) {
+        uri.port != 443 ||
+        uri.userInfo.isNotEmpty ||
+        !(history || driving)) {
       throw const HannFileError('공식 첨부파일 주소를 확인할 수 없습니다.');
     }
     final client = HttpClient()
@@ -287,7 +316,7 @@ class HannFiles {
     }
   }
 
-  static Future<Uint8List> render(HannPaper paper, List<int> region) async {
+  static Future<Uint8List> render(ExamDocument paper, List<int> region) async {
     if (paper.imagesOnly) return (await open()).imageAt(paper, region.first);
     final bytes = await channel.invokeMethod<Uint8List>('render', {
       'sha': paper.sha,
@@ -299,3 +328,5 @@ class HannFiles {
     return bytes;
   }
 }
+
+typedef HannFiles = ExamFiles;

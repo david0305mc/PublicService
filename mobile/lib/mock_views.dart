@@ -151,6 +151,27 @@ class MockLobby extends StatelessWidget {
                 ),
               ),
             if (c.examTrack?['programId'] == 'hann') _HannEntry(controller: c),
+            if (!c.hasExam ||
+                c.examCategory == ExamCategory.certificate ||
+                c.drivingRuns.isNotEmpty)
+              Card(
+                child: ListTile(
+                  title: const Text('운전면허 모의고사'),
+                  subtitle: Text(
+                    c.drivingRuns.any((r) => r['finishedAt'] == null)
+                        ? '진행 중인 연습이 있어요'
+                        : '한국어 문제은행 · 40문항 · 40분',
+                  ),
+                  leading: const Icon(Icons.directions_car_outlined),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => DrivingMockLobby(controller: c),
+                    ),
+                  ),
+                ),
+              ),
             if (mixed.isNotEmpty)
               Card(
                 child: ExpansionTile(

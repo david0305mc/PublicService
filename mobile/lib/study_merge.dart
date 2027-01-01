@@ -228,6 +228,21 @@ Map<String, dynamic> mergeStudyRecords(
       : finished(localMock) > finished(remoteMock)
       ? localMock
       : remoteMock;
+  final drives = <String, dynamic>{};
+  for (final state in [remote, local]) {
+    for (final entry
+        in (state['mobileDrivingRuns'] as Map? ?? const {}).entries) {
+      final old = drives[entry.key];
+      final row = entry.value;
+      if (old == null ||
+          (old['finishedAt'] == null && row['finishedAt'] != null) ||
+          (old['finishedAt'] == null &&
+              row['finishedAt'] == null &&
+              row['updatedAt'] >= old['updatedAt'])) {
+        drives[entry.key as String] = row;
+      }
+    }
+  }
   return parseState(
     jsonEncode({
       ...withoutRecovery(local),
@@ -241,6 +256,7 @@ Map<String, dynamic> mergeStudyRecords(
       'studySpaces': spaces,
       'session': local['session'],
       'mobileSession': local['mobileSession'],
+      if (drives.isNotEmpty) 'mobileDrivingRuns': drives,
       'mobileMock': local['mobileMock'],
       'mobileMockArchive': {
         for (final entry in [

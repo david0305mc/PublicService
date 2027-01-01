@@ -15,7 +15,7 @@ import 'study_test.dart' show MemoryStorage;
 class _Files extends HannFiles {
   _Files() : super(Directory.systemTemp);
   @override
-  Future<bool> matches(File input, HannPaper paper) async => true;
+  Future<bool> matches(File input, ExamDocument paper) async => true;
 }
 
 void main() {

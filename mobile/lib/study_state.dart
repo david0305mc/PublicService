@@ -50,6 +50,7 @@ Map<String, dynamic> parseState(String value) {
       raw['bookmarks'] is! List) {
     throw const FormatException('스마트 기출 학습 기록 형식이 아닙니다.');
   }
+  validateDrivingRuns(raw['mobileDrivingRuns']);
   final date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
   for (final item in (raw['progress'] as Map).entries) {
     final p = item.value;
@@ -403,4 +404,72 @@ void _upgradeExpandedPaper(dynamic session) {
   ids.insert(offset, added);
   session['revisions'][added] = 1;
   if (session['index'] >= offset) session['index']++;
+}
+
+/// Driving practice uses one or two simultaneous answers. The traditional
+/// mock format's integer answer cannot represent these, so keep it intact.
+void validateDrivingRuns(dynamic runs) {
+  if (runs == null) return;
+  Never invalid() => throw const FormatException('운전면허 연습 기록을 확인해 주세요.');
+  if (runs is! Map || runs.length > 5000) invalid();
+  for (final e in runs.entries) {
+    final r = e.value;
+    if (e.key is! String ||
+        !RegExp(r'^drive-\d+-\d+$').hasMatch(e.key) ||
+        r is! Map ||
+        r['id'] != e.key ||
+        r['edition'] != '2026-11-30' ||
+        r['pictures'] is! bool ||
+        r['numbers'] is! List ||
+        r['numbers'].length != 40 ||
+        r['numbers'].toSet().length != 40 ||
+        !r['numbers'].every((n) => n is int && n > 0 && n <= 1136) ||
+        r['answers'] is! Map ||
+        r['answers'].length > 40 ||
+        r['flags'] is! List ||
+        r['flags'].length > 40 ||
+        r['flags'].toSet().length != r['flags'].length ||
+        !r['flags'].every((n) => n is int && r['numbers'].contains(n)) ||
+        r['index'] is! int ||
+        r['index'] < 0 ||
+        r['index'] >= 40 ||
+        r['remainingMs'] is! int ||
+        r['remainingMs'] < 0 ||
+        r['remainingMs'] > 2400000 ||
+        r['updatedAt'] is! int ||
+        r['startedAt'] is! int) {
+      invalid();
+    }
+    for (final key in [
+      'startedAt',
+      'updatedAt',
+      'runningSince',
+      'finishedAt',
+    ]) {
+      final stamp = r[key];
+      if (stamp != null &&
+          (stamp is! int || stamp < 0 || stamp > 8640000000000000)) {
+        invalid();
+      }
+    }
+    for (final a in (r['answers'] as Map).entries) {
+      final choices = a.value;
+      if (a.key is! String ||
+          !r['numbers'].any((n) => '$n' == a.key) ||
+          choices is! List ||
+          choices.isEmpty ||
+          choices.length > 2 ||
+          choices.toSet().length != choices.length ||
+          !choices.every((v) => v is int && v >= 1 && v <= 5)) {
+        invalid();
+      }
+    }
+    if (r['finishedAt'] != null &&
+        (r['runningSince'] != null ||
+            r['right'] is! int ||
+            r['right'] < 0 ||
+            r['right'] > 40)) {
+      invalid();
+    }
+  }
 }

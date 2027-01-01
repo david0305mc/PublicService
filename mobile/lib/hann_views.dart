@@ -20,7 +20,7 @@ Widget _questionStem(Question q) {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       for (final (i, region) in regions.indexed)
-        _HannRegion(
+        _DocumentRegion(
           key: ValueKey('${q.id}:$i'),
           paper: paper,
           region: region,
@@ -42,21 +42,21 @@ Widget _questionStem(Question q) {
 
 /// The key includes the question and region: an outstanding decode for a
 /// previous question can never flash underneath another answer sheet.
-class _HannRegion extends StatefulWidget {
-  const _HannRegion({
+class _DocumentRegion extends StatefulWidget {
+  const _DocumentRegion({
     super.key,
     required this.paper,
     required this.region,
     required this.label,
   });
-  final HannPaper paper;
+  final ExamDocument paper;
   final List<int> region;
   final String label;
   @override
-  State<_HannRegion> createState() => _HannRegionState();
+  State<_DocumentRegion> createState() => _DocumentRegionState();
 }
 
-class _HannRegionState extends State<_HannRegion> {
+class _DocumentRegionState extends State<_DocumentRegion> {
   late Future<Uint8List> loading = render();
   Future<Uint8List> render() => HannFiles.render(widget.paper, widget.region);
   @override
@@ -75,7 +75,7 @@ class _HannRegionState extends State<_HannRegion> {
                 child: const Text('다시 시도'),
               ),
               TextButton(
-                onPressed: () => _openHannSource(context, widget.paper),
+                onPressed: () => _openExamSource(context, widget.paper),
                 child: Text(widget.paper.imagesOnly ? '공식 기출문제 풀기' : '공식 자료실'),
               ),
             ],
@@ -116,7 +116,7 @@ class _HannRegionState extends State<_HannRegion> {
   }
 }
 
-Future<void> _openHannSource(BuildContext context, HannPaper paper) async {
+Future<void> _openExamSource(BuildContext context, ExamDocument paper) async {
   try {
     await openSource(paper.source);
   } catch (_) {
@@ -472,7 +472,7 @@ class _HannLibraryState extends State<HannLibrary> {
               spacing: 12,
               children: [
                 TextButton(
-                  onPressed: () => _openHannSource(context, paper),
+                  onPressed: () => _openExamSource(context, paper),
                   child: Text(paper.imagesOnly ? '공식 기출문제 풀기' : '공식 자료실'),
                 ),
                 if (!saved && !paper.imagesOnly)

@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'exam_guides.dart';
+import 'driving_mock.dart';
 import 'hann_papers.dart';
 import 'study.dart';
 import 'study_brand.dart';
@@ -30,6 +31,7 @@ part 'catalog_views.dart';
 part 'shelf_views.dart';
 part 'review_views.dart';
 part 'mock_views.dart';
+part 'driving_mock_views.dart';
 part 'practice_views.dart';
 part 'phone_reader.dart';
 part 'question_text.dart';

@@ -321,6 +321,8 @@ extension _HomeLibraryViews on _HomeState {
           : hasMocks
           ? c.examCategory == ExamCategory.civil
                 ? '${c.examTitle} ${mocks.where((m) => m.available).length}회분'
+                : (c.examTrack?['id'] == 'driving-ko')
+                ? '운전면허 · 40문항'
                 : '공인중개사·한능검'
           : '지난 모의고사 기록',
       () => Navigator.push(
