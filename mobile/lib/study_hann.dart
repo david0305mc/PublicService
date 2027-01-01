@@ -76,6 +76,22 @@ extension HannBank on QuestionBank {
     return result;
   }
 
+  bool get hasBundledHistory =>
+      questions.any((q) => q.hannPaper?.assets != null);
+
+  /// Keep legacy IDs and grading revisions. Only the image source changes.
+  Future<QuestionBank> withBundledHistory({AssetBundle? bundle}) async {
+    final assets = bundle ?? rootBundle;
+    final papers = await HannPaper.catalog(bundle: assets);
+    final added = <Question>[];
+    for (final entry in papers) {
+      if (hasHannPaper(entry)) continue;
+      final paper = HannPaper(entry.meta, assets: assets);
+      added.addAll((await paper.records(bundle: assets)).map(Question.hann));
+    }
+    return added.isEmpty ? this : _withHann(added);
+  }
+
   Future<QuestionBank> restoreHann({
     HannFiles? storage,
     AssetBundle? bundle,

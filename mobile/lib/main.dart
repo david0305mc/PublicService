@@ -194,12 +194,7 @@ class _BootstrapState extends State<Bootstrap> {
   late Future<StudyController> loading = load();
   Future<StudyController> load() async {
     final storage = await SqliteStudyStorage.open();
-    var bank = await QuestionBank.load();
-    try {
-      bank = await bank.restoreHann();
-    } on Exception {
-      // The built-in bank remains available if device storage is unavailable.
-    }
+    final bank = await (await QuestionBank.load()).withBundledHistory();
     return StudyController.load(storage, bank);
   }
 

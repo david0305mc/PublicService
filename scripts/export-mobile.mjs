@@ -5,7 +5,7 @@ import path from 'node:path';
 import{mobileContentSource}from'./mobile-content-source.mjs';
 import{verifyWebFreeze}from'./verify-web-freeze.mjs';
 import {splitFiles} from './mobile-bank-split.mjs';
-import {appImages} from './mobile-app-images.mjs';
+import {appImages, hannImages} from './mobile-app-images.mjs';
 import {transcript, hasTranscript} from '../src/transcript.js';
 import {renderQuestionText} from '../src/media.js';
 import {detailedSolution} from '../src/detailed-solution.js';
@@ -20,7 +20,7 @@ const unsplit = new URL('mobile/.generated/questions.json', root);
 const check = process.argv.includes('--check');
 await verifyWebFreeze();
 const {version,records:questions,curriculum,examRules,images:originals}=await mobileContentSource({check});
-const images=await appImages(originals);
+const images = [...await appImages(originals), ...await hannImages()];
 // Web buttons only implement image zoom. Flutter supplies its own zoom gesture;
 // the static HTML renderer intentionally drops interactive button subtrees.
 const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -139,7 +139,8 @@ if (check) {
   for (const image of images) {
     const target = new URL(image.path, destination);
     await mkdir(path.dirname(fileURLToPath(target)), {recursive: true});
-    await cp(new URL(`${image.inputRoot}${image.path}`, root), target);
+    if (image.data) await writeFile(target, image.data);
+    else await cp(new URL(`${image.inputRoot}${image.path}`, root), target);
   }
 }
 console.log(`Flutter 오프라인 자료 ${check ? '검증' : '생성'}: ${questions.length}문항 · 이미지 ${images.length}개 · 본문 ${split.length - 1}개 · ${bank.contentVersion}`);

@@ -431,24 +431,40 @@ class _HannEntry extends StatelessWidget {
   const _HannEntry({required this.controller});
   final StudyController controller;
   @override
-  Widget build(BuildContext context) => Card(
-    color: Theme.of(context).colorScheme.secondaryContainer,
-    child: ListTile(
-      leading: const Icon(Icons.download_for_offline_outlined, color: pine),
-      title: const Text(
-        '한능검 기출 추가',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
-      subtitle: const Text('공식 문제지를 저장하면 앱에서 한 문제씩 풀 수 있어요.'),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (_) => HannLibrary(controller: controller),
-        ),
-      ),
-    ),
-  );
+  Widget build(BuildContext context) => controller.bank.hasBundledHistory
+      ? ListTile(
+          leading: const Icon(Icons.manage_search, color: pine),
+          title: const Text('한능검 해설 검색'),
+          subtitle: const Text('심화 25회분과 기본 15회분을 오프라인에서 풀 수 있어요.'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => HannNotes(bank: controller.bank),
+            ),
+          ),
+        )
+      : Card(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          child: ListTile(
+            leading: const Icon(
+              Icons.download_for_offline_outlined,
+              color: pine,
+            ),
+            title: const Text(
+              '한능검 기출 추가',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            subtitle: const Text('공식 문제지를 저장하면 앱에서 한 문제씩 풀 수 있어요.'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => HannLibrary(controller: controller),
+              ),
+            ),
+          ),
+        );
 }
 
 class _RestoreHann extends StatelessWidget {
@@ -1072,7 +1088,7 @@ class _HannLibraryState extends State<HannLibrary> {
                     onPressed: locked ? null : () => install(paper, pick: true),
                     child: const Text('내 PDF 선택'),
                   ),
-                if (saved)
+                if (saved && !c.bank.hasBundledHistory)
                   TextButton(
                     onPressed: locked ? null : () => remove(paper),
                     child: Text(paper.imagesOnly ? '이미지 삭제' : 'PDF 삭제'),

@@ -231,7 +231,7 @@ class _HannNotesState extends State<HannNotes> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
-                              '문제지 없이도 정답과 자체 해설을 볼 수 있어요. 전문 감수 전 학습 자료입니다.',
+                              '정답과 자체 해설을 검색할 수 있어요. 전문 감수 전 학습 자료입니다.',
                             ),
                             SingleChildScrollView(
                               scrollDirection: Axis.horizontal,

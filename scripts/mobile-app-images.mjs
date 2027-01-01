@@ -34,3 +34,35 @@ export async function appImages(images) {
   }
   return result;
 }
+
+// Each round is stored as consecutive, independently decodable WebP files.
+// Derive the exact expected set from the same region coordinates used by Flutter.
+export async function hannImages() {
+  const read = name => readFile(new URL('mobile/content/' + name, root));
+  const papers = JSON.parse(await read('hann-papers.json'));
+  const ledger = JSON.parse(await read('hann-offline.json'));
+  const result = [];
+  for (const paper of papers) {
+    const id = 'hann-' + (paper.level === '기본' ? 'basic' : 'advanced') + '-' + paper.round;
+    const boxes = paper.images
+      ? paper.images.map(([, , w, h], i) => [i + 1, 0, 0, w, h])
+      : [...paper.boxes, ...Object.values(paper.shared)];
+    const names = new Set(boxes.map(box => id + '-' + box.join('-') + '.webp'));
+    const pack = await read('images/hann-offline/' + id + '.webp-pack');
+    let offset = 0;
+    for (const name of [...names].sort()) {
+      const [bytes, sha256] = ledger[name] ?? [];
+      if (!Number.isInteger(bytes) || bytes < 12 || bytes > maxImageBytes) throw Error('한능검 이미지 크기 오류: ' + name);
+      const data = pack.subarray(offset, offset + bytes);
+      if (data.length !== bytes || data.toString('ascii', 0, 4) !== 'RIFF' ||
+          data.toString('ascii', 8, 12) !== 'WEBP' || data.readUInt32LE(4) + 8 !== bytes ||
+          createHash('sha256').update(data).digest('hex') !== sha256) throw Error('한능검 이미지 오류: ' + name);
+      result.push({path: 'images/hann-offline/' + name, bytes, sha256, data});
+      offset += bytes;
+      delete ledger[name];
+    }
+    if (offset !== pack.length) throw Error('한능검 회차 크기 오류: ' + id);
+  }
+  if (Object.keys(ledger).length) throw Error('연결되지 않은 한능검 이미지');
+  return result;
+}

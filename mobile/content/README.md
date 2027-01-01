@@ -2168,3 +2168,7 @@ npm run mobile:validate
 `hann-papers.json`은 회차별 출처, 해시, 문항 위치, 정답, 배점, 시대, 자체 해설 경로를 관리한다. PDF 위치는 1456×2064 기준이며 공통 자료는 두 문항 모두에 연결한다. `*`는 심화 63회 42번 전원 정답이다. 기본 55회는 문항별 JPG 해시·길이·크기와 번호순 결합 해시를 사용한다. 앱은 학습자가 선택한 파일을 확인한 후 표시한다. PDF·JPG·렌더링 결과를 커밋하지 않는다.
 
 원본이 있을 때 저장소 루트에서 `.venv/bin/python scripts/verify-mobile-hann.py --source /절대경로/exam-sheets --pixels`를 실행한다. 심화 77~79회, 기본 77·79회는 `data/originals/hann`도 필요하다. 모바일 디렉터리에서 `flutter test test/hann_papers_test.dart --dart-define=HANN_ARCHIVE=/절대경로/exam-sheets`로 보관 자료 전체를 복원해 확인한다.
+
+### 한능검 오프라인 문제지 (2027-01-01)
+
+심화 80·81회는 기존 앱 자료를 유지한다. 나머지 심화 23세트와 기본 15세트의 WebP는 회차별로 `images/hann-offline/*.webp-pack`에 보관한다. 각 파일은 파일명 순서로 이어 붙인 WebP이며 길이와 SHA-256은 `hann-offline.json`, 원본 해시와 좌표는 `hann-papers.json`에 있다. 원본을 보유한 경우 `.venv/bin/python scripts/embed-mobile-hann.py --source data/originals/exam-sheets`로 재검증하고 만들 수 있다. 평상시에는 원본 없이 `npm run mobile:content`가 각 문항과 공통 자료의 해시를 검증하고 개별 WebP로 분리한다. 기존 채점 ID와 회차별 해설을 유지한다.

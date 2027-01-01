@@ -6,8 +6,7 @@ import 'dart:typed_data' show BytesBuilder;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 
-/// Only layout, answer keys and our own notes ship with the app.
-/// The learner chooses which original papers to keep on this device.
+/// Source metadata shared by bundled papers and local imports.
 abstract class ExamDocument {
   const ExamDocument();
   String get sha;
@@ -86,7 +85,10 @@ class HannPaper extends ExamDocument {
     'F': '현대',
     'X': '여러 시대',
   };
-  HannPaper(this.meta);
+  HannPaper(this.meta, {this.assets});
+  final AssetBundle? assets;
+  String assetPath(List<int> region) =>
+      'assets/bank/images/hann-offline/$examId-${region.join("-")}.webp';
   final Map<String, dynamic> meta;
   int get round => meta['round'] as int;
   @override
@@ -483,6 +485,10 @@ class ExamFiles {
   }
 
   static Future<Uint8List> render(ExamDocument paper, List<int> region) async {
+    if (paper is HannPaper && paper.assets != null) {
+      final data = await paper.assets!.load(paper.assetPath(region));
+      return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    }
     if (paper.imagesOnly) return (await open()).imageAt(paper, region.first);
     final pages = paper is HannPaper ? paper.meta['appleRendering'] : null;
     final hints = pages is Map ? pages[region.first.toString()] : null;

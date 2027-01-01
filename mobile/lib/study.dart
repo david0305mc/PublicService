@@ -34,7 +34,7 @@ class Question {
     this.autoCredit = false,
   });
 
-  // Device-only materials are not part of the bundled split-file schema.
+  // History records with region layouts use their own catalog.
   factory Question.hann(Map<String, dynamic> record) => Question(
     record,
     hannPaper: record.remove('hannPaper') as HannPaper,
@@ -748,6 +748,9 @@ class StudyController extends ChangeNotifier {
   }
 
   Future<void> removeHannPaper(HannPaper paper, HannFiles files) async {
+    if (bank.hasBundledHistory && bank.hasHannPaper(paper)) {
+      throw const HannFileError('앱에 내장된 문제지는 삭제할 수 없어요.');
+    }
     if (busy || usingHannPaper(paper)) {
       throw const HannFileError('진행 중인 풀이를 마치고 삭제해 주세요.');
     }

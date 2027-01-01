@@ -1045,7 +1045,7 @@ class _MixRowState extends State<_MixRow> {
                   if (incomplete)
                     Text('${widget.pool.history ? "회차" : "연도"}를 두 개 이상 선택하세요.')
                   else if (pool.papers.length < 2)
-                    const Text('두 회차 이상 필요해요. 기간을 늘리거나 문제지를 추가해 주세요.'),
+                    const Text('두 회차 이상 필요해요. 기간을 늘려 주세요.'),
                   const SizedBox(height: 20),
                   const Text('출제 방식'),
                   Wrap(

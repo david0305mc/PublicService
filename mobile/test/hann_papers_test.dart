@@ -49,6 +49,33 @@ void main() {
     bank = await bundled.restoreHann(storage: _Files());
   });
 
+  test('all 40 history sets work offline without the platform file bridge', () async {
+    final offline = await bundled.withBundledHistory();
+    expect(offline.hasBundledHistory, isTrue);
+    expect(await offline.withBundledHistory(), same(offline));
+    final history = offline.questions.where((q) => isHannProfile(q.data['profileId']));
+    expect(history.length, 2000);
+    expect(history.map((q) => q.id).toSet().length, 2000);
+    expect(history.where((q) => q.data['profileId'] == 'hann-basic').length, 750);
+    final paths = <String>{};
+    for (final q in history) {
+      final old = bank.byId[q.id]!;
+      expect(q.revision, old.revision);
+      expect(q.data['points'], old.data['points']);
+      final paper = q.hannPaper;
+      if (paper == null) continue;
+      for (final box in paper.regions(q.data['number'] as int)) {
+        if (!paths.add(paper.assetPath(box))) continue;
+        final bytes = await HannFiles.render(paper, box);
+        expect(ascii.decode(bytes.sublist(8, 12)), 'WEBP');
+      }
+    }
+    expect(paths.length, greaterThan(1900));
+    final controller = await StudyController.load(MemoryStorage(), offline);
+    await expectLater(controller.removeHannPaper(catalog.first, _Files()), throwsA(isA<HannFileError>()));
+    expect(controller.bank.hasHannPaper(catalog.first), isTrue);
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
   const archive = String.fromEnvironment('HANN_ARCHIVE');
   test('cancelled local PDF picker leaves the bank intact and rejects unknown files', () async {
     final dir = await Directory.systemTemp.createTemp('hann-picker');

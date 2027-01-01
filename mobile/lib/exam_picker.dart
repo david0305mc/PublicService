@@ -439,7 +439,10 @@ class _ExamDetailState extends State<_ExamDetail> {
                         }
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [trackTile(t), historySetup()],
+                          children: [
+                            trackTile(t),
+                            if (!c.bank.hasBundledHistory) historySetup(),
+                          ],
                         );
                       },
                     ),
