@@ -18,6 +18,46 @@ export function approvedMobileAdditions(document){
  return structuredClone(document.questions);
 }
 
+// A shared paper may have gaps in the middle. Restore only reviewed numbers in
+// the app, keeping paper-wide hashes and the published list consistent.
+export function supplementNinePapers(records, document) {
+ const groups = new Map();
+ for (const q of approvedMobileAdditions(document)) {
+  const key = q.examId + '/' + q.subjectId;
+  if (!groups.has(key)) groups.set(key, []);
+  groups.get(key).push(q);
+ }
+ for (const extra of groups.values()) {
+  const first = extra[0];
+  if (extra.some(q => q.kind !== 'official' || q.examId !== q.examType + '-9-' + q.year ||
+      q.id !== ['official',q.year,q.examType,q.subjectId,String(q.number).padStart(2,'0')].join('-') ||
+      !q.explanation?.trim() || q.choiceNotes?.length !== 4 || !q.choiceNotes.every(t => t.trim()) ||
+      !q.references?.length)) throw Error('9급 보충 문항 검토 정보 오류: ' + first.id);
+  const matches = q => q.examId === first.examId && q.subjectId === first.subjectId;
+  const prior = records.filter(matches);
+  const start = records.findIndex(matches);
+  const rows = [...prior, ...extra].sort((a,b) => a.number - b.number);
+  const numbers = rows.map(q => q.number);
+  if (!prior.length || !/^(national|local)-9-\d{4}$/.test(first.examId) ||
+      rows.some(q => ['booklet','examDate','sourceUrl','answerSourceUrl'].some(k => q[k] !== first[k])) ||
+      !records.slice(start, start + prior.length).every(matches) ||
+      prior.some(q => q.verification?.paperReviewStatus !== 'partial-review-pending') ||
+      new Set(numbers).size !== numbers.length ||
+      numbers.some(n => !Number.isInteger(n) || n < 1 || n > 20)) {
+   throw Error('9급 보충 대상 시험지 또는 원번호 오류: ' + first.id);
+  }
+  for (const q of rows) {
+   for (const field of ['sourceSha256','answerSha256']) {
+    if (q[field] && q[field] !== first[field]) throw Error('9급 보충 원본 해시 불일치: ' + q.id);
+    q[field] = first[field];
+   }
+   q.verification = {...q.verification, publishedOriginalNumbers:numbers,
+    paperReviewStatus:numbers.length === 20 ? 'complete-self-reviewed' : 'partial-review-pending'};
+  }
+  records.splice(start, prior.length, ...rows);
+ }
+}
+
 // Authoring sources are read directly. No web manifest, public content chunks,
 // web generator, web server, D1 or deployment is needed to build an app bank.
 export async function mobileContentSource({check=false}={}){
@@ -26,6 +66,7 @@ export async function mobileContentSource({check=false}={}){
  const history=await read('mobile/content/history.json');
  const appRealtor=await read('mobile/content/realtor-bank.json');
  const baseline=applyContentPatches(sharedQuestions.map(q=>({...structuredClone(q),choiceNotes:structuredClone(notes[q.id]||[]),review:structuredClone(verifiedReviews[q.id]||q.review||null)})),(await read('data/content/patches.json')).patches);
+ supplementNinePapers(baseline, await read('mobile/content/nine-supplements.json'));
  const additions=approvedMobileAdditions(await read('mobile/content/questions.json'));
  additions.push(...approvedMobileAdditions(await read('mobile/content/nine-2026.json')));
  const archives='mobile/content/nine-history/';

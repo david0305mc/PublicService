@@ -3245,3 +3245,12 @@ Core Graphics로 표시했을 때 심화 74회 33번·73회 39번·60회 32번�
 - 앱 `mobile-96a0303f1525e1bed66d` 총 19,088문항, 이미지 6,739개. 24번만 추가하고 같은 시험지의 기존 24문항은 검토 상태만 변경했으며 19,087개 기존 ID·채점 해시·채점 버전이 동일하다. 나책형 25문항과 원본 WebP 25개를 대조했다. 국가직 7급 2차는 1,549/1,550문항이다. 수리수문학 21번은 경계조건 부족으로 보류한다.
 - Git 추적 파일만 추출한 새 폴더에서 mobile:content 및 mobile:content:check로 같은 버전을 재현했다. Python 7급 6건과 Node 10건 통과. 이미지 최적화 사본 3,695개 및 웹 고정 4,291개 확인. Flutter 분석 이상 없음, 전체 1,827건 통과 및 백엔드 미설치 2건 생략. 웹·APK 변경 없음.
 - 다음 시작점은 2024년 국가직 9급 조림·재배학개론 등 근거 부족 문항이다. 기존 공통 저작 데이터는 읽기 전용으로 유지한다.
+
+## 2027-01-01 국가직 9급 조림 가책형 9·12번
+
+- 2024년 3월 23일 [공식 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4461) 1·2쪽과 [4월 1일 최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4464) 3쪽 34행 대조. 두 답 모두 ③. HWP·동반 PDF·최종키 해시를 [앱 보충 원장](mobile/content/nine-supplements.json)에 기록했다. 공유 원문 및 웹 원장은 변경하지 않는다.
+- 9번은 [산림청 상수리나무](https://forest.go.kr/kfs/images/data/down/imsan/imsan_01_09.pdf#page=9), [국립산림과학원 양묘기술](https://www.forest.go.kr/newkfsweb/cmm/fms/BoardFileDown.do?atchFileId=FILE_000000000356564&bbsId=BBSMSTR_1130&dwldHistYn=N&fileSn=1#page=14), 선양농업대학학보 2025년 56권 4호 171쪽 2.1절(10.3969/j.issn.1000-1700.2025.04.018)을 확인했다. 마지막 문헌은 시험 뒤에 발표됐으며 2018년 연구를 인용한 중국 동북부 들메나무의 줄뿌림 사례로만 썼다.
+- 12번은 [미국 산림청 자료](https://research.fs.usda.gov/download/treesearch/37463.pdf#page=2)와 [자두나무 결실 실험](https://dejong.ucdavis.edu/sites/g/files/dgvnsk8456/files/inline-files/69-Retzlaff-Williams-DeJong-Plums-Ozone-JASHS-1992.pdf#page=6)을 나누어 대조했다. 산불·산성비·기후대별 영향도 원장에 근거를 남겼다. 전문감수와 현행 기준 전수검토는 미완료.
+- 같은 시험지 17문항은 수록 번호와 공통 출처 해시만 갱신했다. 기존 19,088문항의 ID·채점 해시·채점 버전 일치. 정규 19,090문항, 이미지 6,739개, 앱 콘텐츠 `mobile-55cd1f0cdf459d630691`. 9급 2022~2026년 8,907/8,920, 2020~2021년 3,280/3,280.
+- 조림 11번은 삽목 발근 난이도 비교 자료가 부족하다. 재배학개론 9번은 작물의 연령과 내열성 관계를 일반화할 근거, 14번은 두 육종법의 선발 시기를 직접 비교한 자료가 부족하다. 다음 확인 대상은 2023년 지방직 자료조직개론 등 미수록 번호다.
+- 앱 자료·웹 고정 4,291개·이미지 최적화 사본 3,695개, Node 12건, Python 정답표 대조 3건, Flutter 정적 분석 및 전체 1,827건 통과. 백엔드 패키지 미설치 2건 생략. 생성한 본문과 선지별 해설 필드도 대조했다.

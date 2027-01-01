@@ -64,6 +64,27 @@ test('stored copies match their ledger without changing paths or content version
       paperReviewStatus: 'partial-review-pending', publishedQuestionCount: 24, pendingOriginalNumbers: [24]}}));
   }
   assert.equal(beforeReview.size, 24);
+  const forest = source.records.filter(q => q.id.startsWith('official-2024-national-forest-'));
+  const numbers = Array.from({length:20}, (_,i) => i+1).filter(n => n !== 11);
+  assert.deepEqual(forest.map(q => q.number), numbers);
+  const priorNumbers = numbers.filter(n => n !== 9 && n !== 12);
+  for (const item of forest) {
+    assert.deepEqual(item.verification.publishedOriginalNumbers, numbers);
+    assert.equal(item.verification.paperReviewStatus, 'partial-review-pending');
+    assert.equal(item.gradingRevision, 1);
+    if (!priorNumbers.includes(item.number)) {
+      assert.equal(item.answer, 2);
+      assert.equal(item.choiceNotes.length, 4);
+      added.add(item.id);
+      continue;
+    }
+    // Keep the earlier 17 records pinned, including their original PDF links.
+    const {contentRevision, gradingRevision, ...currentRecord} = item;
+    assert.equal(digest(currentRecord), current.questions[item.id].contentHash);
+    const {sourceSha256, answerSha256, ...q} = currentRecord;
+    beforeReview.set(q.id, digest({...q, verification: {...q.verification,
+      publishedOriginalNumbers:priorNumbers}}));
+  }
   const original = hashes.map(([id, hash]) => [id, beforeReview.get(id) ?? hash]).filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original,
