@@ -2859,3 +2859,55 @@
 - 기존 문제 ID·학습 진도·시험 점수·동기화 규격을 유지하고 연습은 `mobileDrivingRuns`에 별도 보관한다. 로컬 SQLite와 파일 백업, 게스트 병합을 지원한다. 남은 시간은 일시정지했을 때만 멈춘다. 화면 밖에서 기한이 지난 답안은 다시 열 때 제출한다.
 - `scripts/mobile_driving_audit.py`, `scripts/mobile_driving_supplement.py`를 보관 원본에 실행해 382쪽과 정답, 추가 연습 448건을 대조했다. `tests/test_mobile_driving_mock.py`로 285개 그림의 범위와 1,136개 보기 수·정답을 검증했다. 잔여 시간, 중복 방지, 복수 정답, 병합, 원본 확인 전 그림 차단, 화면 테스트 통과. 실기기 검증·전문감수·공식 가중치 검증은 보류한다.
 - 정적 분석과 check.sh 통과. Flutter 1,751건 통과·2건 건너뜀, Node 159건 통과·기존 실패 7건, Python 655건 중 기존 실패 3건. 웹 고정 4,291개 일치. 다음은 한능검 원문과 문장 보기 대조다.
+
+## 한능검 38세트의 원문 줄바꿈과 보기 분리 (2027-01-01)
+
+학습자가 저장한 국사편찬위원회 문제지에서 질문 1,900개를 화면에 맞춰 나눈다. 1,769문항은 보기 8,179개를 선택 버튼 안에 표시하고, 그림과 말풍선 등 131문항은 자료 안에 보기를 보존한다. 문항 수와 채점 버전은 유지한다.
+
+좌표는 [회차별 목록](mobile/content/hann-papers.json)의 reading 항목과 [레이아웃](mobile/content/hann-reading/)에 있다. 문제지와 최종정답의 근거는 앞의 회차별 표 및 원장과 동일하다. [자료실](https://www.historyexam.go.kr/pst/list.do?bbs=dat)의 사진 권리 안내와 [교육부의 학습 블로그 관련 회신](https://www.moe.go.kr/upload/filedown/2016moeqnaexample.pdf#page=229)을 앱의 원문 재배포 허가로 확대 해석하지 않는다. 전사본·원본·화면 캡처는 포함하지 않는다. 검색은 유형과 자체 해설·주제를 사용한다. 기기에서 표시하는 원문은 복사 가능한 문자열이 아니다.
+
+| 회차 | 문장 보기 문항 | 그림 등 원문 유지 문항 | 분리한 보기 | 원본 |
+|---|---:|---:|---:|---|
+| 79회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5280) |
+| 79회 기본 | 42 | 8 | 168 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5279) |
+| 78회 심화 | 47 | 3 | 235 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5277) |
+| 77회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5275) |
+| 77회 기본 | 45 | 5 | 180 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5274) |
+| 76회 심화 | 47 | 3 | 235 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5273) |
+| 75회 기본 | 44 | 6 | 176 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5272) |
+| 75회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5271) |
+| 74회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5270) |
+| 73회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5269) |
+| 73회 기본 | 44 | 6 | 176 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5268) |
+| 72회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5266) |
+| 71회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5264) |
+| 71회 기본 | 46 | 4 | 184 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5263) |
+| 70회 심화 | 49 | 1 | 245 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5262) |
+| 69회 기본 | 46 | 4 | 184 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5261) |
+| 69회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5260) |
+| 68회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5259) |
+| 67회 기본 | 47 | 3 | 188 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5258) |
+| 67회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5257) |
+| 66회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5256) |
+| 66회 기본 | 44 | 6 | 176 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5255) |
+| 65회 심화 | 47 | 3 | 235 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5254) |
+| 64회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5253) |
+| 64회 기본 | 43 | 7 | 172 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5252) |
+| 63회 심화 | 47 | 3 | 235 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5251) |
+| 63회 기본 | 45 | 5 | 180 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5248) |
+| 62회 심화 | 49 | 1 | 245 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5247) |
+| 61회 기본 | 44 | 6 | 176 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5246) |
+| 61회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5245) |
+| 60회 기본 | 46 | 4 | 184 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5244) |
+| 60회 심화 | 49 | 1 | 245 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5243) |
+| 59회 심화 | 48 | 2 | 240 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5242) |
+| 58회 기본 | 46 | 4 | 184 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5241) |
+| 58회 심화 | 49 | 1 | 245 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5240) |
+| 57회 기본 | 42 | 8 | 168 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5239) |
+| 57회 심화 | 47 | 3 | 235 | [국사편찬위원회](https://www.historyexam.go.kr/web/qbank/res/5238) |
+| 55회 기본 | 42 | 8 | 168 | [국사편찬위원회](https://www.historyexam.go.kr/practice/exams/basic/55) |
+
+- PDF 444쪽과 기본 55회 JPG 50장, 공식 정답 및 100점 합을 대조했다. 인쇄된 질문과 보기 10,224줄, 줄바꿈 후보 41,670곳의 범위·순서·경계 픽셀을 확인했다. PDF는 별도로 Core Graphics 출력과도 대조했다. 원본 번호 모양 대조에서 구별이 애매한 11개는 직접 확인했다. 심화 66회 30~31번처럼 공통 자료만 있는 경우 빈 그림을 표시하지 않는다.
+- 기본 55회 46번은 공식 API 제목의 단어가 인쇄된 사진과 다르다. 인쇄된 원문을 그대로 보여준다. 원본 JPG를 직접 선택하는 방식으로 검증했고 HTTPS 인증서 오류로 실시간 서버 응답 검증을 보류했다. 원본·학습 이력·전원 정답 처리 변경 없음.
+- 한능검 보관 원본 포함 Flutter 테스트 14개와 360px 화면 예시 8개, 정적 분석, 웹 고정 4,291개 검사 통과. 실기기 확인과 전문감수는 보류한다. 전체 검사 결과 Flutter 1,752건 통과·2건 건너뜀, Node 159건 통과·기존 실패 7건, Python 655건 중 기존 실패 3건. 새 실패 없음.
+- 다음 작업은 최근 회차를 묶어 저장할 때의 진행 표시와 중단 후 재개다. 다른 미수록분은 공식 원문과 이용 조건을 확인하기 전까지 보류한다.

@@ -6,7 +6,7 @@ import 'dart:typed_data' show BytesBuilder;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 
-/// Only locations, answer keys and our existing explanations ship with the app.
+/// Only layout, answer keys and our own notes ship with the app.
 /// The learner chooses which original papers to keep on this device.
 abstract class ExamDocument {
   const ExamDocument();
@@ -18,6 +18,47 @@ abstract class ExamDocument {
   String get fileDigest => sha;
   bool get imagesOnly => false;
   List<List> get images => const [];
+}
+
+/// Printed lines relative to the question crop: left, top, right, bottom,
+/// then optional horizontal breaks in the whitespace between words.
+class HannLayout {
+  HannLayout(List row)
+    : start = row[0] as int,
+      end = row[1] as int,
+      kind = kinds[row[2] as int],
+      lines = [
+        for (final block in row.skip(3))
+          [for (final line in block as List) (line as List).cast<int>()],
+      ];
+  static const kinds = [
+    '자료 해석',
+    '맞지 않는 내용 찾기',
+    '순서 배열',
+    '보기 조합',
+    '연표 읽기',
+    '지도 읽기',
+  ];
+  final int start, end;
+  final String kind;
+  final List<List<List<int>>> lines;
+  bool get pictureChoices => lines.length == 1;
+
+  /// Use the widest available gap without cutting a printed word. If the
+  /// word itself exceeds the available space, the view fits just that word.
+  static Iterable<int> breaks(List<int> line, double available) sync* {
+    var left = line.first;
+    for (var i = 4; i < line.length; i++) {
+      final next = i + 1 == line.length ? line[2] : line[i + 1];
+      if (next - left > available) {
+        left = line[i];
+        yield left;
+      }
+    }
+    yield line[2];
+  }
+
+  bool get hasMaterial => end - start > 24;
 }
 
 class HannPaper extends ExamDocument {
@@ -86,6 +127,10 @@ class HannPaper extends ExamDocument {
     );
     final items = (jsonDecode(raw)['items'] as List)
         .cast<Map<String, dynamic>>();
+    final rows = jsonDecode(
+      await (bundle ?? rootBundle).loadString('content/${meta['reading']}'),
+    ) as List;
+    if (rows.length != 50) throw const FormatException('문항 자료를 확인해 주세요.');
     final count = basic ? 4 : 5;
     final date = meta['examDate'] as String;
     if (items.length != 50) throw const FormatException('해설 수가 다릅니다.');
@@ -102,6 +147,10 @@ class HannPaper extends ExamDocument {
           (item['notes'] as List).length != count ||
           item['answer'] != null && item['answer'].toString() != key) {
         throw FormatException('$name $n번 해설을 확인해 주세요.');
+      }
+      final layout = HannLayout(rows[i] as List);
+      if (!layout.pictureChoices && layout.lines.length != count + 1) {
+        throw FormatException('$name $n번 보기 수를 확인해 주세요.');
       }
       return <String, dynamic>{
         'id': 'hann-$round-${basic ? "basic" : "advanced"}-$n',
@@ -124,13 +173,12 @@ class HannPaper extends ExamDocument {
         // Keep the solution's topic out of the reader before grading.
         'unit': eras[meta['eras'][i]]!,
         'topic': item['topic'],
-        'prompt': '$name $n번',
-        'preview': imagesOnly
-            ? '$name $n번'
-            : '$name $n번 · 문제지 ${meta['boxes'][i][0]}쪽',
+        'prompt': '$name $n번 · ${layout.kind}',
+        'layout': layout,
+        'preview': '$name $n번 · ${layout.kind}',
         'text':
-            '${item['topic']}\n$summary\n${(item['notes'] as List).join("\n")}',
-        'answerLabelsOnly': true,
+            '${layout.kind}\n${item['topic']}\n$summary\n${(item['notes'] as List).join("\n")}',
+        'answerLabelsOnly': layout.pictureChoices,
         'structured': true,
         'optionsHtml': List.generate(count, (j) => '${j + 1}'),
         'bodyHtml': '', 'hannPaper': this,

@@ -25,16 +25,24 @@ String dayKey(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 
 class Question {
-  Question(this.data, {this.hannPaper, this.topic, this.autoCredit = false});
+  Question(
+    this.data, {
+    this.hannPaper,
+    this.hannLayout,
+    this.topic,
+    this.autoCredit = false,
+  });
 
   // Device-only materials are not part of the bundled split-file schema.
   factory Question.hann(Map<String, dynamic> record) => Question(
     record,
     hannPaper: record.remove('hannPaper') as HannPaper,
+    hannLayout: record.remove('layout') as HannLayout,
     topic: record.remove('topic') as String,
     autoCredit: record.remove('autoCredit') == true,
   );
   final HannPaper? hannPaper;
+  final HannLayout? hannLayout;
   final String? topic;
   final bool autoCredit;
   final Map<String, dynamic> data;

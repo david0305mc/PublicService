@@ -30,6 +30,60 @@ void main() {
 
   const archive = String.fromEnvironment('HANN_ARCHIVE');
   if (archive.isNotEmpty) {
+    testWidgets(
+      'practice JPG crops only the inline material, zoom keeps the source',
+      (tester) async {
+        final q = bank.byId['hann-55-basic-1']!;
+        final paper = q.hannPaper!;
+        final layout = q.hannLayout!;
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        final dir = (await tester.runAsync(() async {
+          final d = await Directory.systemTemp.createTemp('hann-picture');
+          await File('$archive/ps5-q55-3/01.jpg')
+              .copy(HannFiles(d).file(paper).path);
+          return d;
+        }))!;
+        addTearDown(() => dir.delete(recursive: true));
+        messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+          expect(call.method, 'directory');
+          return dir.path;
+        });
+        addTearDown(
+          () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+        );
+        final c = await StudyController.load(MemoryStorage(), bank);
+        await c.start([q]);
+        await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+        final crop = find.byKey(ValueKey('${q.id}:material'));
+        final watch = Stopwatch()..start();
+        while (crop.evaluate().isEmpty &&
+            watch.elapsed < const Duration(seconds: 8)) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+        }
+        expect(find.byKey(ValueKey('${q.id}:print')), findsOneWidget);
+        expect(q.hannLayout!.lines, hasLength(5));
+        final box = tester.widget<FractionallySizedBox>(crop);
+        expect(
+          box.heightFactor,
+          paper.images.first[3] / (layout.end - layout.start),
+        );
+        expect(tester.takeException(), isNull);
+        await tester.ensureVisible(crop);
+        await tester.pumpAndSettle();
+        await tester.tap(crop);
+        await tester.pumpAndSettle();
+        expect(find.byType(InteractiveViewer), findsOneWidget);
+        expect(
+          find.descendant(of: find.byType(InteractiveViewer), matching: crop),
+          findsNothing,
+        );
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
     test('restore archived originals and read all 50 practice images', () async {
       final dir = await Directory.systemTemp.createTemp('hann-real');
       addTearDown(() => dir.delete(recursive: true));
@@ -130,7 +184,29 @@ void main() {
           expect(q.options.length, paper.basic ? 4 : 5);
           expect(q.choiceNotes, hasLength(q.options.length));
           expect(q.explanation, isNotEmpty);
-          expect(q.presentation.choices, isEmpty);
+          final layout = q.hannLayout!;
+          expect(q.preview, contains(paper.name));
+          expect(layout.lines.length, anyOf(1, q.options.length + 1));
+          expect(q.presentation.choices, hasLength(layout.lines.length - 1));
+          expect(q.data, isNot(contains('layout')));
+          for (final piece in layout.lines) {
+            expect(piece, isNotEmpty);
+            for (final line in piece) {
+              for (final width in [92.0, 214.0, 480.0]) {
+                final cuts = HannLayout.breaks(line, width).toList();
+                var x = line.first;
+                for (final cut in cuts) {
+                  if (cut <= x ||
+                      cut > line[2] ||
+                      cut != line[2] && !line.skip(4).contains(cut)) {
+                    fail('${q.id}: $line $width');
+                  }
+                  x = cut;
+                }
+                if (x != line[2]) fail('Missing line ending for ${q.id}');
+              }
+            }
+          }
           expect(q.data['sourceUrl'], paper.source);
           expect(q.preview, isNot(contains(q.explanation)));
           for (final r in paper.regions(i + 1)) {
@@ -404,6 +480,72 @@ void main() {
     }
   });
 
+  testWidgets(
+    'printed history answers reflow, select, and can be checked against the source',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 760);
+      addTearDown(tester.view.reset);
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final calls = <List<int>>[];
+      messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+        calls.add((call.arguments['region'] as List).cast<int>());
+        return base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAE0lEQVR4nGP8//8/AxgwQSgUFgBUJAMDB977AAAAAABJRU5ErkJggg==',
+        );
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+      );
+      final q = bank.byId['hann-79-advanced-1']!;
+      final original = q.hannPaper!.regions(1).single;
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.start([q]);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+            child: Reader(controller: c),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(ValueKey('${q.id}:print')), findsOneWidget);
+      expect(q.presentation.choices, hasLength(5));
+      expect(q.hannLayout!.lines, hasLength(6));
+      expect(calls.single, original);
+      expect(find.byKey(ValueKey('${q.id}:material')), findsOneWidget);
+      expect(find.byKey(ValueKey('${q.id}:option:1')), findsOneWidget);
+      final toggle = find.text('인쇄된 문제와 보기 확인');
+      await tester.ensureVisible(toggle);
+      await tester.pumpAndSettle();
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(calls.single, original);
+      expect(find.text(q.explanation), findsNothing);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      final option = find.byKey(const ValueKey('practice-option-1'));
+      await tester.scrollUntilVisible(
+        option,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(bank.byId['hann-79-advanced-6']!.presentation.choices, isEmpty);
+      final horizontal = bank.byId['hann-77-basic-2']!.hannLayout!.lines.skip(
+        1,
+      );
+      expect(horizontal, hasLength(4));
+      final offsets = horizontal.map((e) => e.first.first).toList();
+      expect(offsets, orderedEquals([...offsets]..sort()));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
   testWidgets('library fits narrow screens and preserves cancellation', (
     tester,
   ) async {
@@ -482,9 +624,11 @@ void main() {
       await c.start([q]);
       await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
       await tester.pumpAndSettle();
-      expect(calls.map((c) => c.method), ['render', 'render']);
+      expect(calls.map((c) => c.method), everyElement('render'));
       final paper = catalog.firstWhere((p) => p.round == 66 && !p.basic);
-      expect(calls.map((c) => c.arguments['region']), paper.regions(31));
+      final expected = paper.regions(31);
+      expect(q.hannLayout!.hasMaterial, isFalse);
+      expect(calls.map((c) => c.arguments['region']), expected);
       expect(find.text(q.explanation), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());

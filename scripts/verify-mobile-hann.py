@@ -27,6 +27,35 @@ def audit(row, sheets):
     n, level = row['round'], row['level']
     token = 'basic' if level == '기본' else 'advanced'
     key = f'hann-{token}-{n}'
+    check(row.get('reading') == f'hann-reading/{key}.json', key)
+    text = read(CONTENT / row['reading'])
+    check(len(text) == 50, key, 'length')
+    for j, record in enumerate(text, 1):
+        if 'images' in row:
+            width, height = row['images'][j-1][2:]
+        else:
+            _, left, top, right, bottom = row['boxes'][j-1]
+            width, height = right-left, bottom-top
+        y, z, kind, stem, *choices = record
+        check(all(type(v) is int for v in (y,z,kind)) and kind in range(6), key, j, 'layout')
+        check(z-y > 24 or str(j) in row.get('shared', {}), key, j, 'missing material')
+        check(0 < y < z <= height, key, j, y, z)
+        check((len(choices)==(4 if level=='기본' else 5) and z<height) or
+              (not choices and z==height), key, j, 'option count')
+        previous = None
+        for ix, block in enumerate([stem, *choices]):
+            check(block, key, j, ix)
+            for line in block:
+                x1, y1, x2, y2, *gaps = line
+                check(all(type(v) is int for v in line) and
+                      0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height and y2-y1>8,
+                      key, j, ix, 'line', line)
+                check((y2<=y if ix==0 else y1>=z), key, j, ix, 'bounds')
+                check([x1, *gaps, x2] == sorted(set([x1, *gaps, x2])), key, j, ix, 'wrapping')
+                if previous:
+                    check(y1>=previous[3] or
+                          (abs(y1-previous[1])<=2 and x1>=previous[2]), key, j, ix, 'order')
+                previous = line
     post = row['paperUrl'].rsplit('/', 1)[1]
     if n == 55:
         sheet = sheets[row['paperUrl']]
@@ -85,19 +114,36 @@ def audit(row, sheets):
     return key
 
 
+def verify_layout(ink, layout, key, number):
+    start, end, _, *blocks = layout
+    for y in (start,end-1):
+        check(ink.crop((0,y,ink.width,y+1)).getextrema()[0]>130, key, number, 'material cut', y)
+    for index, block in enumerate(blocks):
+        for left, top, right, bottom, *gaps in block:
+            line = ink.crop((left,top,right,bottom))
+            check(line.getextrema()[0]<130,key,number,index,'empty line')
+            for x in (left, *gaps, right-1):
+                check(ink.crop((x,top,x+1,bottom)).getextrema()[0]>130,
+                      key,number,index,'vertical cut',x)
+            for y in (top,bottom-1):
+                check(ink.crop((left,y,right,y+1)).getextrema()[0]>130,
+                      key,number,index,'horizontal cut',y)
+
+
 def verify_source(row, source, pixels):
     key = row['round'], row['level']
     if row['round'] == 55:
         folder = source/'ps5-q55-3'
         check(hashlib.sha256((source/'ps5-a55-3').read_bytes()).hexdigest()==row['answerSha256'], key)
         bundle = hashlib.sha256()
+        reading = read(CONTENT / row['reading'])
         for j,entry in enumerate(row['images'],1):
             path = folder/f'{j:02}.jpg'
             data = path.read_bytes()
             with Image.open(path) as image:
                 check([hashlib.sha256(data).hexdigest(),len(data),*image.size]==entry,key,j)
                 if pixels:
-                    image.load()
+                    verify_layout(image.convert('L'),reading[j-1],key,j)
             bundle.update(data)
         check(bundle.hexdigest()==row['bundleHash'], key)
         return
@@ -122,6 +168,7 @@ def verify_source(row, source, pixels):
         expected = row['answers'][i]
         check(num == i + 1 and answer == ('없음' if expected == '*' else expected)
               and points == row['points'][i], key, num, answer, points)
+    reading = read(CONTENT / row['reading'])
     with fitz.open(paper) as doc:
         check(len(doc) == 12, key)
         if not pixels:
@@ -131,6 +178,10 @@ def verify_source(row, source, pixels):
             mat = fitz.Matrix(SCALE[0]/pdf.rect.width, SCALE[1]/pdf.rect.height)
             pix = pdf.get_pixmap(matrix=mat, colorspace=fitz.csGRAY)
             ink = Image.frombytes('L', (pix.width, pix.height), pix.samples).resize(SCALE)
+            for j, item in enumerate(reading, 1):
+                p, x, y, end, bottom = row['boxes'][j - 1]
+                if p == page:
+                    verify_layout(ink.crop((x,y,end,bottom)),item,key,j)
             boxes = [r for r in row['boxes'] if r[0] == page]
             boxes.extend(set(tuple(r) for r in row['shared'].values() if r[0] == page))
             for _, x, y, end, bottom in boxes:

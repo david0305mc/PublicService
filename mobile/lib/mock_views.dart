@@ -461,7 +461,10 @@ class _TimedExamViewState extends State<_TimedExamView>
       final stem = <Widget>[
         if (!paused) ...[
           const SizedBox(height: 18),
-          Text('${c.bank.subjectName(q.subject)} · 원문 ${q.data['number']}번'),
+          Text(
+            '${c.bank.subjectName(q.subject)} · 원문 ${q.data['number']}번'
+            "${q.data['points'] == null ? '' : ' · ${q.data['points']}점'}",
+          ),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),

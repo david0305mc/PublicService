@@ -19,14 +19,14 @@ Widget _questionStem(Question q) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      for (final (i, region) in regions.indexed)
+      if (regions.length > 1)
         _DocumentRegion(
-          key: ValueKey('${q.id}:$i'),
+          key: ValueKey('${q.id}:shared'),
           paper: paper,
-          region: region,
-          label:
-              '${paper.name} · ${i == regions.length - 1 ? "${q.data['number']}번" : "공통 자료"}',
+          region: regions.first,
+          label: '${paper.name} · 공통 자료',
         ),
+      _HannPrint(q, 0, key: ValueKey('${q.id}:print')),
       if (_figureDescriptions[q.id] case final description?)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -38,6 +38,204 @@ Widget _questionStem(Question q) {
       ),
     ],
   );
+}
+
+// The header and buttons can live in separate panes. Render the source only
+// once per visible question. Dropping the last widget releases the bytes.
+class _HannPage extends ValueNotifier<Future<Uint8List>> {
+  _HannPage(this.question) : super(_load(question));
+  final Question question;
+  static final _visible = <Question, _HannPage>{};
+  int _users = 0;
+  static Future<Uint8List> _load(Question q) {
+    final p = q.hannPaper!;
+    return HannFiles.render(p, p.regions(q.data['number'] as int).last);
+  }
+
+  static _HannPage acquire(Question q) {
+    final page = _visible.putIfAbsent(q, () => _HannPage(q));
+    page._users++;
+    return page;
+  }
+
+  void retry() => value = _load(question);
+  void release() {
+    if (--_users == 0) {
+      _visible.remove(question);
+      dispose();
+    }
+  }
+}
+
+class _HannPrint extends StatefulWidget {
+  const _HannPrint(this.question, this.index, {required super.key});
+  final Question question;
+  final int index;
+  @override
+  State<_HannPrint> createState() => _HannPrintState();
+}
+
+class _HannPrintState extends State<_HannPrint> {
+  late _HannPage page = _HannPage.acquire(widget.question);
+  @override
+  void didUpdateWidget(_HannPrint oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.question != widget.question) {
+      page.release();
+      page = _HannPage.acquire(widget.question);
+    }
+  }
+
+  @override
+  void dispose() {
+    page.release();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = widget.question;
+    final paper = q.hannPaper!;
+    final layout = q.hannLayout!;
+    final prompt = widget.index == 0;
+    final box = paper.regions(q.data['number'] as int).last;
+    final width = box[3] - box[1], height = box[4] - box[2];
+    final picker = _ZoomPicker.maybeOf(context);
+    return ValueListenableBuilder(
+      valueListenable: page,
+      builder: (context, loading, _) => FutureBuilder<Uint8List>(
+        future: loading,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            if (!prompt) return const Text('원문을 확인해 주세요.');
+            return Column(
+              children: [
+                const Text('문제지를 읽을 수 없습니다.'),
+                TextButton(onPressed: page.retry, child: const Text('다시 시도')),
+                TextButton(
+                  onPressed: () => _openExamSource(context, paper),
+                  child: const Text('공식 원문'),
+                ),
+              ],
+            );
+          }
+          final bytes = snapshot.data;
+          if (bytes == null) {
+            return const SizedBox(
+              height: 26,
+              child: Center(child: LinearProgressIndicator()),
+            );
+          }
+          Widget clip(int l, int t, int r, int b, {Key? key}) {
+            final w = r - l, h = b - t;
+            return AspectRatio(
+              aspectRatio: w / h,
+              child: ClipRect(
+                child: FractionallySizedBox(
+                  key: key,
+                  widthFactor: width / w,
+                  heightFactor: height / h,
+                  alignment: Alignment(
+                    w == width ? 0 : 2 * l / (width - w) - 1,
+                    h == height ? 0 : 2 * t / (height - h) - 1,
+                  ),
+                  child: Image.memory(
+                    bytes,
+                    fit: BoxFit.fill,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+              ),
+            );
+          }
+
+          final size = MediaQuery.textScalerOf(context).scale(prompt ? 18 : 16);
+          final print = LayoutBuilder(
+            builder: (context, c) {
+              final pieces = <Widget>[];
+              for (final line in layout.lines[widget.index]) {
+                final top = line[1], bottom = line[3];
+                final scale = size / (bottom - top - 8);
+                var left = line.first;
+                for (final right in HannLayout.breaks(
+                  line,
+                  c.maxWidth / scale,
+                )) {
+                  pieces.add(
+                    SizedBox(
+                      width: ((right - left) * scale).clamp(0.0, c.maxWidth),
+                      child: clip(left, top, right, bottom),
+                    ),
+                  );
+                  left = right;
+                }
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: pieces,
+              );
+            },
+          );
+          if (!prompt) {
+            return Semantics(label: '${widget.index}번 보기', child: print);
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                button: true,
+                label: '${q.prompt} · 전체 원문 확대',
+                child: InkWell(
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => Dialog.fullscreen(
+                      child: Scaffold(
+                        appBar: AppBar(title: Text(q.prompt)),
+                        bottomNavigationBar: picker?.bar(),
+                        body: SafeArea(
+                          child: SizedBox.expand(
+                            child: InteractiveViewer(
+                              maxScale: 8,
+                              child: Image.memory(bytes, fit: BoxFit.contain),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ColoredBox(
+                        color: Colors.white,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: print,
+                        ),
+                      ),
+                      if (layout.hasMaterial)
+                        clip(
+                          0,
+                          layout.start,
+                          width,
+                          layout.end,
+                          key: ValueKey('${q.id}:material'),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              ExpansionTile(
+                key: ValueKey('${q.id}:original'),
+                title: const Text('인쇄된 문제와 보기 확인'),
+                children: [Image.memory(bytes, fit: BoxFit.contain)],
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }
 
 /// The key includes the question and region: an outstanding decode for a

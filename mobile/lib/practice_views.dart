@@ -163,7 +163,14 @@ class _AnswerChoices extends StatelessWidget {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                      PaperHtml(choices[i]),
+                      if (question.hannLayout != null)
+                        _HannPrint(
+                          question,
+                          i + 1,
+                          key: ValueKey('${question.id}:option:$i'),
+                        )
+                      else
+                        PaperHtml(choices[i]),
                     ],
                   ),
                 ),
