@@ -19,10 +19,33 @@ class MockLobby extends StatelessWidget {
       final c = controller;
       final current = c.activeMock;
       final offered = c.offeredMocks;
+      final mixed = c.mixedExams;
       final canSkipHistory = offered.any((m) => m.withoutHistory != null);
       final papers = [
         for (final m in offered) c.skipsHistory ? m.withoutHistory ?? m : m,
       ];
+      Future<void> launch(Future<void> Function() start) async {
+        try {
+          await start();
+          if (context.mounted) {
+            await Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => TimedExamScreen(controller: c),
+              ),
+            );
+          }
+        } catch (error) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(_failure(error, '시작하지 못했습니다. 저장 상태를 확인해 주세요.')),
+              ),
+            );
+          }
+        }
+      }
+
       return Scaffold(
         appBar: AppBar(title: const Text('실전 모의고사')),
         body: ListView(
@@ -123,6 +146,36 @@ class MockLobby extends StatelessWidget {
                   ),
                 ),
               ),
+            if (mixed.isNotEmpty)
+              Card(
+                child: ExpansionTile(
+                  leading: const Icon(Icons.shuffle),
+                  title: const Text('랜덤 모의고사'),
+                  subtitle: const Text('여러 연도·회차의 기출을 과목별로 섞어요.'),
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        '시간은 가장 최근 수록 회차 기준이며, 정답은 각 문항의 출제 당시 기준입니다.',
+                      ),
+                    ),
+                    for (final pool in mixed)
+                      ListTile(
+                        title: Text(pool.name),
+                        subtitle: Text(
+                          '${pool.range}\n${pool.latest.expected}문항 · ${pool.latest.minutes}분',
+                        ),
+                        isThreeLine: true,
+                        trailing: FilledButton(
+                          onPressed: current != null || c.busy
+                              ? null
+                              : () => launch(() => c.startMixedMock(pool)),
+                          child: const Text('랜덤 시작'),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             for (final paper in papers)
               Card(
                 child: Padding(
@@ -153,33 +206,7 @@ class MockLobby extends StatelessWidget {
                       FilledButton(
                         onPressed: !paper.available || current != null || c.busy
                             ? null
-                            : () async {
-                                try {
-                                  await c.startMock(paper);
-                                  if (context.mounted) {
-                                    await Navigator.push(
-                                      context,
-                                      MaterialPageRoute<void>(
-                                        builder: (_) =>
-                                            TimedExamScreen(controller: c),
-                                      ),
-                                    );
-                                  }
-                                } catch (error) {
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          _failure(
-                                            error,
-                                            '시작하지 못했습니다. 저장 상태를 확인해 주세요.',
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                }
-                              },
+                            : () => launch(() => c.startMock(paper)),
                         child: const Text('모의고사 시작'),
                       ),
                     ],
@@ -688,6 +715,8 @@ class MockResultScreen extends StatelessWidget {
                       '제출 답안: ${row['answer'] == null ? '미응답' : row['answer'] + 1} · 채점 당시 정답: ${(row['key'] as List).map((v) => v + 1).join(' 또는 ')}',
                     ),
                     if (q != null) ...[
+                      if ((result['paperId'] as String).startsWith('mixed::'))
+                        Text(q.label),
                       if (result['revisions'][id] != q.revision)
                         const Text('이후 정답 버전이 변경되었습니다. 결과 점수는 제출 당시 기준입니다.'),
                       PaperHtml(q.presentation.stem),

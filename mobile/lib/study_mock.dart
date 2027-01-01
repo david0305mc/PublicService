@@ -179,6 +179,64 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
   return List.unmodifiable([...result, ..._civilExams(bank)]);
 }
 
+/// Complete sittings with the same subjects, track and exam authority.
+class MixedExam {
+  MixedExam._(this.papers);
+  final List<TimedExam> papers;
+  TimedExam get latest => papers.first;
+  String get id => 'mixed::${latest.id}';
+  String get name => switch (latest.profile) {
+    'hann-advanced' => '한능검 심화',
+    'realtor-stage1' => '공인중개사 1차',
+    'realtor-stage2' => '공인중개사 2차 ${latest.expected == 80 ? 1 : 2}교시',
+    _ => latest.title.replaceFirst(RegExp(r'^\d+년 '), ''),
+  };
+  String get range {
+    final start = papers.last.questions.first.year;
+    final end = latest.questions.first.year;
+    return '${start == end ? end : "$start~$end"}년 · ${papers.length}회분';
+  }
+
+  // Match the latest sitting's subject and point distribution. Draw in
+  // rounds so that a year with more sittings does not dominate the sample.
+  List<Question> _draw(Random random) {
+    final multipleYears =
+        latest.questions.first.year != papers.last.questions.first.year;
+    final result = <Question>[];
+    for (final subject in latest.subjects) {
+      final rows = <Question>[];
+      final quotas = <int, int>{};
+      final buckets = <int, Map<Object, List<Question>>>{};
+      for (final p in papers) {
+        for (final q in p.questions.where((q) => q.subject == subject)) {
+          final points = latest.profile == 'hann-advanced'
+              ? q.data['points'] as int
+              : 1;
+          if (p == latest) quotas[points] = (quotas[points] ?? 0) + 1;
+          final group = multipleYears ? q.year : p.id;
+          ((buckets[points] ??= {})[group] ??= []).add(q);
+        }
+      }
+      for (final entry in quotas.entries) {
+        final groups = buckets[entry.key]!.values.toList()..shuffle(random);
+        for (final group in groups) {
+          group.shuffle(random);
+        }
+        var left = entry.value;
+        while (left > 0) {
+          for (final group in groups) {
+            if (group.isEmpty) continue;
+            rows.add(group.removeLast());
+            if (--left == 0) break;
+          }
+        }
+      }
+      result.addAll(rows..shuffle(random));
+    }
+    return result;
+  }
+}
+
 int mockRemaining(Map mock, DateTime now) {
   final remaining = mock['remainingMs'] as int;
   final since = mock['runningSince'] as int?;
@@ -250,23 +308,57 @@ extension TimedStudy on StudyController {
             activeMock!['revisions'][id] == bank.byId[id]!.revision,
       );
 
-  Future<void> startMock(TimedExam paper, {DateTime? now}) => change((s) {
+  List<MixedExam> get mixedExams {
+    final groups = <String, List<TimedExam>>{};
+    for (final original in offeredMocks) {
+      final p = skipsHistory ? original.withoutHistory ?? original : original;
+      if (!p.available) continue;
+      final key =
+          '${p.profile}:${p.trackId}:${p.questions.first.data['examType']}:${p.subjects.join(",")}';
+      (groups[key] ??= []).add(p);
+    }
+    return [
+      for (final papers in groups.values)
+        if (papers.first.questions.first.year !=
+                papers.last.questions.first.year ||
+            papers.first.profile == 'hann-advanced' && papers.length > 1)
+          MixedExam._(List.unmodifiable(papers)),
+    ];
+  }
+
+  Future<void> startMixedMock(MixedExam exam) async {
+    final pool = mixedExams.where((e) => e.id == exam.id).firstOrNull;
+    if (pool == null) throw StateError('시험 설정을 다시 확인해 주세요.');
+    await _startTimed(pool.latest, pool._draw(Random()), mixed: pool);
+  }
+
+  Future<void> startMock(TimedExam paper, {DateTime? now}) async {
     final actual = bank.timedExams
         .expand((p) => [p, ?p.withoutHistory])
         .where((p) => p.id == paper.id)
         .firstOrNull;
-    if (activeMock != null || actual == null || !actual.available) {
-      throw StateError('진행 중인 모의고사를 마치거나 수록 상태를 확인해 주세요.');
+    if (actual == null || !actual.available) {
+      throw StateError('모의고사 수록 상태를 확인해 주세요.');
     }
+    await _startTimed(actual, actual.questions, now: now);
+  }
+
+  Future<void> _startTimed(
+    TimedExam actual,
+    List<Question> questions, {
+    DateTime? now,
+    MixedExam? mixed,
+  }) => change((s) {
+    if (s['mobileMock'] != null) throw StateError('진행 중인 모의고사를 마쳐 주세요.');
     if (mockHistory.length >= 5000) throw StateError('모의고사 이력 용량을 확인해 주세요.');
     final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
     s['mobileMock'] = {
       'id': 'timed-$at-${Random.secure().nextInt(1 << 32)}',
-      'paperId': actual.id,
-      'title': actual.title,
+      'paperId': mixed?.id ?? actual.id,
+      'title': mixed == null ? actual.title : '랜덤 · ${mixed.name}',
       'profile': actual.profile,
-      'ids': actual.questions.map((q) => q.id).toList(),
-      'revisions': {for (final q in actual.questions) q.id: q.revision},
+      'ids': questions.map((q) => q.id).toList(),
+      'revisions': {for (final q in questions) q.id: q.revision},
       'index': 0,
       'answers': <String, dynamic>{},
       'flags': <String>[],
@@ -276,7 +368,7 @@ extension TimedStudy on StudyController {
       'startedAt': at,
       'updatedAt': at,
     };
-  }, needs: paper.questions);
+  }, needs: questions);
 
   Future<void> chooseMockAnswer(int? selected, {DateTime? now}) async {
     final time = now ?? DateTime.now();
