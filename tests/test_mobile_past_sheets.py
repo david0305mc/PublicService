@@ -100,7 +100,8 @@ class PastSheets(unittest.TestCase):
                 '알고리즘': [7, 12, 16, 20], '데이터베이스론': [6, 10, 12, 16, 19, 20],
                 '디지털공학': [6, 11, 17, 20], '인공지능': [7, 11, 17, 20],
                 '통신이론': [8, 16, 20], '회로이론': [7, 12, 17, 20],
-                '전기자기학': [10, 18, 20]}
+                '전기자기학': [10, 18, 20], '자동제어': [6, 10, 15, 20],
+                '기계설계': [7, 13, 20], '기계공작법': [9, 16, 20]}
         files = list((CONTENT / 'paper-notes').glob('seoul-4028-*.json'))
         original = json.loads((CONTENT/'reviews/guide-localfinance.json').read_text())
         archive = sheets.ROOT / original['originals'][0]['archive']['path']

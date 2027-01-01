@@ -104,6 +104,9 @@ void main() {
       '통신이론': '41223114242324143342',
       '회로이론': '42331332414331241242',
       '전기자기학': '32432341431144323212',
+      '자동제어': '43314122113424143422',
+      '기계설계': '44113132313423241221',
+      '기계공작법': '41242233121414332134',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -240,6 +243,9 @@ void main() {
     '통신이론',
     '회로이론',
     '전기자기학',
+    '자동제어',
+    '기계설계',
+    '기계공작법',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
