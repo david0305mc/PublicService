@@ -77,7 +77,7 @@ extension _CatalogViews on _HomeState {
         PopupMenuItem(
           value: () => Navigator.push(
             context,
-            MaterialPageRoute<void>(builder: (_) => const ExamGuides()),
+            MaterialPageRoute<void>(builder: (_) => ExamGuides(controller: c)),
           ),
           child: const Text('공식 문제지와 함께 보는 기출 해설집'),
         ),
@@ -268,6 +268,7 @@ extension _CatalogViews on _HomeState {
                             context,
                             MaterialPageRoute<void>(
                               builder: (_) => PaperCatalog(
+                                controller: c,
                                 papers: loadPaperCatalog(),
                                 agency: '국사편찬위원회',
                                 subject:

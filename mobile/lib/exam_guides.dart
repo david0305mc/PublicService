@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:math';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -5,11 +7,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'hann_papers.dart';
-import 'study.dart' show hannGrade;
+import 'study.dart' show hannGrade, StudyController;
 
 part 'driving_practice.dart';
 part 'paper_sheet.dart';
 part 'paper_catalog.dart';
+part 'uniform_practice.dart';
 
 typedef ExamGuideData = Map<String, dynamic>;
 
@@ -70,7 +73,8 @@ Future<List<ExamGuideData>> loadExamGuides() async {
 }
 
 class ExamGuides extends StatefulWidget {
-  const ExamGuides({super.key, this.loader = loadExamGuides});
+  final StudyController? controller;
+  const ExamGuides({super.key, this.controller, this.loader = loadExamGuides});
   final Future<List<ExamGuideData>> Function() loader;
 
   @override
@@ -106,8 +110,10 @@ class _ExamGuidesState extends State<ExamGuides> {
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        PaperCatalog(papers: loadPaperCatalog(snapshot.data!)),
+                    builder: (_) => PaperCatalog(
+                      controller: widget.controller,
+                      papers: loadPaperCatalog(snapshot.data!),
+                    ),
                   ),
                 ),
                 label: const Text('경찰·소방·한능검 답안지'),

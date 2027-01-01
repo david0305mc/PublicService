@@ -47,7 +47,22 @@ class MockLobby extends StatelessWidget {
       }
 
       return Scaffold(
-        appBar: AppBar(title: const Text('실전 모의고사')),
+        appBar: AppBar(
+          title: const Text('실전 모의고사'),
+          actions: [
+            TextButton(
+              onPressed: current != null
+                  ? null
+                  : () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => UniformPractice(controller: c),
+                      ),
+                    ),
+              child: const Text('경찰·소방'),
+            ),
+          ],
+        ),
         body: ListView(
           padding: _mockListPadding(context),
           children: [

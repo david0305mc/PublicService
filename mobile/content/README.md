@@ -2172,3 +2172,7 @@ npm run mobile:validate
 ### 한능검 오프라인 문제지 (2027-01-01)
 
 심화 80·81회는 기존 앱 자료를 유지한다. 나머지 심화 23세트와 기본 15세트의 WebP는 회차별로 `images/hann-offline/*.webp-pack`에 보관한다. 각 파일은 파일명 순서로 이어 붙인 WebP이며 길이와 SHA-256은 `hann-offline.json`, 원본 해시와 좌표는 `hann-papers.json`에 있다. 원본을 보유한 경우 `.venv/bin/python scripts/embed-mobile-hann.py --source data/originals/exam-sheets`로 재검증하고 만들 수 있다. 평상시에는 원본 없이 `npm run mobile:content`가 각 문항과 공통 자료의 해시를 검증하고 개별 WebP로 분리한다. 기존 채점 ID와 회차별 해설을 유지한다.
+
+### 경찰·소방 시험지 연결 (2027-01-01)
+
+`scripts/prepare-uniform-papers.py --originals <ps5 원본 폴더> --copies <ps5-read PDF 폴더> --check`로 기존 원장과 `uniform-papers.json`을 대조한다. 2026년 원본은 이 저장소의 로컬 원장 경로에서 읽는다. 재생성할 때만 --check를 생략한다. PDF 13종과 별도 HWP 4종에서 과목을 연결하며, 인쇄 쪽과 PDF 쪽의 차이를 반영한다. 경찰의 법령 변경 및 검토 대기 메모는 reviews/police-choice-notes.md와 reviews/police-nine-notes.md를 사용한다. 앱에는 메타데이터와 검토 메모만 포함한다. 공식 HWP·열람본 PDF와 소방 원본 PDF 자체는 Git에 넣지 않는다.

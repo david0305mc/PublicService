@@ -77,7 +77,9 @@ Future<List<ExamGuideData>> loadPaperCatalog([
 }
 
 class PaperCatalog extends StatefulWidget {
+  final StudyController? controller;
   const PaperCatalog({
+    this.controller,
     super.key,
     required this.papers,
     this.agency = '경찰청',
@@ -183,6 +185,20 @@ class _PaperCatalogState extends State<PaperCatalog> {
                       ),
                 ],
               ),
+              if (agency == '경찰청' || agency == '소방청')
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.quiz_outlined),
+                  label: const Text('PDF로 풀기 · 모의고사'),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => UniformPractice(
+                        controller: widget.controller,
+                        fire: agency == '소방청',
+                      ),
+                    ),
+                  ),
+                ),
               if (agency == '경찰청' && year == '2026')
                 const Text('1차는 최종정답 확인 중입니다.'),
               if (agency == '경찰청' && year == '2022')

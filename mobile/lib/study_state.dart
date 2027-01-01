@@ -51,6 +51,24 @@ Map<String, dynamic> parseState(String value) {
     throw const FormatException('스마트 기출 학습 기록 형식이 아닙니다.');
   }
   validateDrivingRuns(raw['mobileDrivingRuns']);
+  final practice = raw['mobilePaperResults'];
+  if (practice != null) {
+    if (practice is! Map || practice.length > 10000) {
+      throw const FormatException('기출 연습 기록 형식 오류');
+    }
+    for (final row in practice.entries) {
+      final value = row.value;
+      if (row.key.length > 180 ||
+          value is! Map ||
+          value['at'] is! int ||
+          value['at'] < 0 ||
+          value['choice'] is! int ||
+          value['choice'] < 0 ||
+          value['choice'] > 4) {
+        throw const FormatException('기출 연습 답안 오류');
+      }
+    }
+  }
   final date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
   for (final item in (raw['progress'] as Map).entries) {
     final p = item.value;

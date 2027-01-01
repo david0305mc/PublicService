@@ -496,4 +496,5 @@ bool hasStudyRecords(Map<String, dynamic> state) =>
     (state['mobileMockSummaries'] as Map).isNotEmpty ||
     state['mobileSession'] != null ||
     state['mobileMock'] != null ||
+    (state['mobilePaperResults'] as Map?)?.isNotEmpty == true ||
     (state['mobileDrivingRuns'] as Map?)?.isNotEmpty == true;
