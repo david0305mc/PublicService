@@ -125,6 +125,9 @@ void main() {
       '화학개론': '12431142241331324342',
       '화공열역학': '44433312413124332412',
       '반응공학': '13423422134424112342',
+      '전달현상': '22423123114141143342',
+      '전기기기': '43124421341213222314',
+      '정보보호론': '21413432212341441323',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -137,8 +140,12 @@ void main() {
         expect(q['notes'], hasLength(4));
       }
     }
-    final sheet = seoul.singleWhere((g) => g['subject'] == '전달현상');
-    expect(sheet['hasSolutions'], isFalse);
+    for (final sheet in seoul) {
+      final subject = sheet['subject'] as String;
+      if (sheet['guideId'] != null || keys.containsKey(subject)) continue;
+      expect(sheet['hasSolutions'], isFalse, reason: subject);
+      expect(sheet['solutionCount'], 0, reason: subject);
+    }
   });
   test('every history sheet includes located explanations', () {
     final history = sheets.where(
@@ -282,6 +289,9 @@ void main() {
     '화학개론',
     '화공열역학',
     '반응공학',
+    '전달현상',
+    '전기기기',
+    '정보보호론',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
