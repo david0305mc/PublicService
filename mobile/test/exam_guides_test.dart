@@ -273,6 +273,8 @@ void main() {
       MaterialApp(home: ExamGuides(loader: () async => [guide])),
     );
     await tester.pumpAndSettle();
+    expect(find.textContaining('서울시 7급'), findsOneWidget);
+    expect(find.text('공식 문제지 답안지'), findsOneWidget);
     await tester.tap(find.text('응급처치학개론'));
     await tester.pumpAndSettle();
     final pending = find.text('5번 · 해설 검토 중');

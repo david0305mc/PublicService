@@ -573,6 +573,64 @@ void main() {
     expect(find.text('1980년 헌법 제122조'), findsOneWidget);
   });
 
+  testWidgets(
+    'Seoul subject search opens the matching sheet and resets on agency change',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PaperCatalog(agency: '서울특별시', papers: Future.value(sheets)),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final search = find.byType(TextField);
+      await tester.ensureVisible(search);
+      expect(find.text('전체 47과목'), findsOneWidget);
+      await tester.enterText(search, '수의');
+      await tester.pumpAndSettle();
+      expect(find.text('전체 47과목 중 5과목'), findsOneWidget);
+      await tester.enterText(search, '수의 약리');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.text('전체 47과목 중 1과목'), findsOneWidget);
+      expect(find.text('수의약리학 · 20문항'), findsOneWidget);
+      final open = find.text('답안지 작성');
+      await tester.ensureVisible(open);
+      await tester.pumpAndSettle();
+      await tester.tap(open);
+      await tester.pumpAndSettle();
+      expect(find.text('수의약리학 답안지'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('전체 47과목 중 1과목'), findsOneWidget);
+      await tester.enterText(search, '없는과목');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('일치하는 과목이 없습니다'), findsOneWidget);
+      expect(open, findsNothing);
+      await tester.tap(find.byTooltip('검색어 지우기'));
+      await tester.pumpAndSettle();
+      expect(find.text('전체 47과목'), findsOneWidget);
+      await tester.enterText(search, '지방재정');
+      await tester.pumpAndSettle();
+      expect(find.text('지방재정론 · 20문항'), findsOneWidget);
+      for (final agency in ['경찰', '서울시 7급']) {
+        final chip = find.widgetWithText(ChoiceChip, agency);
+        await tester.ensureVisible(chip);
+        await tester.pumpAndSettle();
+        await tester.tap(chip);
+        await tester.pumpAndSettle();
+        if (agency == '경찰') expect(search, findsNothing);
+      }
+      expect(find.text('전체 47과목'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('catalog switches years and opens police sheet', (tester) async {
     await tester.pumpWidget(
       MaterialApp(home: PaperCatalog(papers: Future.value(sheets))),

@@ -101,7 +101,7 @@ class _ExamGuidesState extends State<ExamGuides> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
             children: [
               const Text(
-                '공식 문제지를 펼치고 번호를 선택하면 정답과 선지별 풀이를 확인할 수 있어요. 답안지가 있는 과목은 직접 채점할 수 있어요. 결과는 학습 기록에 저장되지 않습니다.',
+                '공식 문제지를 보며 번호별 해설을 확인하세요. 서울시 7급·경찰·소방·한능검 등은 답안지에서 직접 채점할 수 있어요. 결과는 학습 기록에 저장되지 않습니다.',
                 style: TextStyle(height: 1.6),
               ),
               const SizedBox(height: 16),
@@ -116,7 +116,7 @@ class _ExamGuidesState extends State<ExamGuides> {
                     ),
                   ),
                 ),
-                label: const Text('경찰·소방·한능검 답안지'),
+                label: const Text('공식 문제지 답안지'),
               ),
               for (final guide in snapshot.data!)
                 Card(

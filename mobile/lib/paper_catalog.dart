@@ -106,6 +106,14 @@ class _PaperCatalogState extends State<PaperCatalog> {
   late String agency = widget.agency;
   late String level = widget.subject;
   String year = '2026';
+  final subjectSearch = TextEditingController();
+
+  @override
+  void dispose() {
+    subjectSearch.dispose();
+    super.dispose();
+  }
+
   bool get history => agency == '국사편찬위원회';
 
   @override
@@ -126,12 +134,25 @@ class _PaperCatalogState extends State<PaperCatalog> {
               .map((g) => (g['examDate'] as String).substring(0, 4))
               .toSet();
           // History learners look for a round, so every year is listed at once.
-          final shown = history
+          final papers = history
               ? (all.where((g) => g['subject'].endsWith(level)).toList()..sort(
                   (a, b) => b['examDate'].compareTo(a['examDate'] as String),
                 ))
               : all.where((g) => g['examDate'].startsWith(year));
+          final seoul = agency == '서울특별시';
+          final query = subjectSearch.text.replaceAll(RegExp(r'\s+'), '');
+          final shown = seoul
+              ? (papers
+                    .where((g) => (g['subject'] as String).contains(query))
+                    .toList()
+                  ..sort(
+                    (a, b) => (a['subject'] as String).compareTo(
+                      b['subject'] as String,
+                    ),
+                  ))
+              : papers;
           return ListView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.all(16),
             children: [
               const Text(
@@ -153,6 +174,7 @@ class _PaperCatalogState extends State<PaperCatalog> {
                       label: Text(a.value),
                       selected: agency == a.key,
                       onSelected: (_) => setState(() {
+                        if (agency != a.key) subjectSearch.clear();
                         agency = a.key;
                         final own = snapshot.data!
                             .where((g) => g['agency'] == agency)
@@ -205,6 +227,36 @@ class _PaperCatalogState extends State<PaperCatalog> {
                 const Text('2차 경찰학 31번은 공식 답안에 정답 없음으로 표시돼 채점에서 제외합니다.'),
               if (history && level == '심화')
                 const Text('80·81회 심화는 기출문제에서 바로 풀 수 있습니다.'),
+              if (seoul) ...[
+                const SizedBox(height: 12),
+                TextField(
+                  controller: subjectSearch,
+                  textInputAction: TextInputAction.search,
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    labelText: '과목명 검색',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: subjectSearch.text.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: '검색어 지우기',
+                            icon: const Icon(Icons.clear),
+                            onPressed: () => setState(subjectSearch.clear),
+                          ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    shown.isEmpty
+                        ? '일치하는 과목이 없습니다. 과목명의 일부를 입력해 보세요.'
+                        : query.isEmpty
+                        ? '전체 ${shown.length}과목'
+                        : '전체 ${papers.length}과목 중 ${shown.length}과목',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+              ],
               for (final guide in shown)
                 Card(
                   child: Padding(
