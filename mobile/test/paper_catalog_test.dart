@@ -86,13 +86,29 @@ void main() {
       expect(find.text('내 답 $pick · 공식 정답 3번 또는 4번'), findsOneWidget);
     }
   });
-  test('Seoul grade seven sheets are graded without explanations', () {
+  test('Seoul grade seven keeps all keys and links reviewed explanations', () {
     final seoul = sheets.where((g) => g['agency'] == '서울특별시');
     expect(seoul.length, 47);
     expect(seoul.where((g) => g['guideId'] != null).single['subject'], '지방재정론');
     for (final g in seoul) {
       expect(g['items'], hasLength(20));
       expect(g['pending'], isEmpty);
+    }
+    const keys = {
+      '소프트웨어공학': '12422144323131413324',
+      '자료구조론': '21333424111442213232',
+      '알고리즘': '12234313323144212441',
+    };
+    for (final entry in keys.entries) {
+      final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
+      expect(guide['hasSolutions'], isTrue);
+      expect(guide['solutionCount'], 20);
+      final items = guide['items'] as List;
+      expect(items.map((q) => q['answer']).join(), entry.value);
+      for (final q in items) {
+        expect(q['summary'], startsWith('문제지 '));
+        expect(q['notes'], hasLength(4));
+      }
     }
     final sheet = seoul.singleWhere((g) => g['subject'] == '환경공학');
     expect(sheet['hasSolutions'], isFalse);
@@ -197,7 +213,8 @@ void main() {
     for (final sheet in sheets.where((g) => g['paperUrl'] != null)) {
       if (sheet['guideId'] != null || sheet['subject'] == '심화') continue;
       final notes = [for (final q in sheet['items']) q['notes'] as List?];
-      if (sheet['subject'] == '기본') {
+      if (sheet['subject'] == '기본' ||
+          (sheet['agency'] == '서울특별시' && sheet['hasSolutions'] == true)) {
         expect(notes, everyElement(hasLength(4)));
       } else if (sheet['agency'] != '경찰청' || notes.first == null) {
         expect(notes, everyElement(isNull));
@@ -206,40 +223,46 @@ void main() {
       }
     }
   });
-  testWidgets('police choice notes open after grading on a narrow phone', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(360, 800);
-    tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final sheet = sheets.singleWhere(
-      (g) => '${g['paperUrl']}'.contains('140811') && g['subject'] == '헌법',
-    );
-    final first = sheet['items'][0];
-    final notes = (first['notes'] as List).cast<String>();
-    final wrong = first['answer'] == 1 ? 2 : 1;
-    await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: sheet)));
-    expect(find.text(notes.first, skipOffstage: false), findsNothing);
-    await tester.tap(find.byKey(ValueKey('answer-1-$wrong')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('채점하기'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('제출'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('1번 · 오답'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('1번 · 오답'));
-    await tester.pumpAndSettle();
-    for (final note in notes) {
-      await tester.scrollUntilVisible(find.text(note), 100);
+  for (final subject in ['헌법', '소프트웨어공학', '자료구조론', '알고리즘']) {
+    testWidgets('$subject choice notes open after grading on a narrow phone', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final sheet = sheets.singleWhere(
+        (g) =>
+            g['subject'] == subject &&
+            (subject == '헌법'
+                ? '${g['paperUrl']}'.contains('140811')
+                : g['agency'] == '서울특별시'),
+      );
+      final first = sheet['items'][0];
+      final notes = (first['notes'] as List).cast<String>();
+      final wrong = first['answer'] == 1 ? 2 : 1;
+      await tester.pumpWidget(MaterialApp(home: PaperSheet(guide: sheet)));
+      expect(find.text(notes.first, skipOffstage: false), findsNothing);
+      await tester.tap(find.byKey(ValueKey('answer-1-$wrong')));
       await tester.pumpAndSettle();
-      expect(tester.getRect(find.text(note)).right, lessThanOrEqualTo(344));
-    }
-    expect(tester.takeException(), isNull);
-  });
+      await tester.tap(find.text('채점하기'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('제출'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('1번 · 오답'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('1번 · 오답'));
+      await tester.pumpAndSettle();
+      for (final note in notes) {
+        await tester.scrollUntilVisible(find.text(note), 100);
+        await tester.pumpAndSettle();
+        expect(tester.getRect(find.text(note)).right, lessThanOrEqualTo(344));
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
   testWidgets('history catalog lists advanced rounds newest first', (
     tester,
   ) async {

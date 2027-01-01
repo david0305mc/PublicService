@@ -1,4 +1,6 @@
+import hashlib
 import json
+import zipfile
 import sys
 import unittest
 from pathlib import Path
@@ -92,6 +94,39 @@ class PastSheets(unittest.TestCase):
                 self.assertTrue(row['topic'])
                 self.assertGreater(len(row['summary']), 35)
 
+    def test_seoul_commentary_sources(self):
+        sheet, = [s for s in self.all if s['agency'] == '서울특별시']
+        ends = {'소프트웨어공학': [9, 14, 20], '자료구조론': [7, 12, 15, 20],
+                '알고리즘': [7, 12, 16, 20]}
+        files = list((CONTENT / 'paper-notes').glob('seoul-4028-*.json'))
+        original = json.loads((CONTENT/'reviews/guide-localfinance.json').read_text())
+        archive = sheets.ROOT / original['originals'][0]['archive']['path']
+        with zipfile.ZipFile(archive) as bundle:
+            for path in files:
+                doc = json.loads(path.read_text())
+                subject = doc['subject']
+                limits = ends.pop(subject)
+                self.assertEqual(doc['archiveSha256'], sheet['paperSha256'])
+                self.assertEqual(doc['answerSha256'], sheet['answerSha256'])
+                self.assertTrue(doc['member'].startswith(subject + '(7급'))
+                raw = bundle.read(doc['member'])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), doc['paperSha256'])
+                with sheets.fitz.open(stream=raw, filetype='pdf') as pdf:
+                    self.assertEqual(len(pdf), len(limits))
+                for field in ('examDate', 'booklet', 'paperUrl'):
+                    self.assertEqual(doc[field], sheet[field])
+                self.assertFalse(doc['expertReviewed'])
+                self.assertFalse(doc['currentStandardReviewed'])
+                rows = doc['items']
+                self.assertEqual([q['number'] for q in rows], list(range(1, 21)))
+                for i, row in enumerate(rows, 1):
+                    self.assertEqual(row['page'], 1 + sum(i > n for n in limits))
+                    self.assertTrue(row['topic'])
+                    self.assertGreater(len(row['summary']), 35)
+                    self.assertEqual(len(row['notes']), 4)
+                    self.assertTrue(set(row['sources']).issubset(doc['sources']))
+        self.assertFalse(ends)
+
     def test_choice_notes(self):
         seen = {}
         rounds = set()
@@ -101,8 +136,10 @@ class PastSheets(unittest.TestCase):
             doc = json.loads(path.read_text())
             if not any('notes' in row for row in doc['items']):
                 continue
-            sheet, = [s for s in self.sheets if s['paperUrl'] == doc['paperUrl']]
-            if sheet['agency'] == '경찰청':
+            sheet, = [s for s in self.all if s['paperUrl'] == doc['paperUrl']]
+            if sheet['agency'] == '서울특별시':
+                self.assertIn(doc['subject'], sheet['subjects'])
+            elif sheet['agency'] == '경찰청':
                 # A round counts only when every scored question of the subject has notes.
                 scored = [n for n, k in enumerate(sheet['subjects'][doc['subject']], 1) if k in '1234+']
                 self.assertEqual([row['number'] for row in doc['items'] if 'notes' in row], scored)
