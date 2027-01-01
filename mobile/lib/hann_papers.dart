@@ -29,13 +29,19 @@ class HannLayout {
       kind = kinds[row[2] as int],
       // A flat rectangle keeps the printed number, artwork and caption together.
       hasTiles = row.length > 4 && (row[4] as List).first is int,
+      passage = row[3] is Map ? _lines(row[3]['passage'] as List) : const [],
       lines = [
-        for (final block in row.skip(3))
+        _lines((row[3] is Map ? row[3]['stem'] : row[3]) as List),
+        for (final block in row.skip(4))
           if ((block as List).first is int)
             [block.cast<int>()]
           else
-            [for (final line in block) (line as List).cast<int>()],
+            _lines(block),
       ];
+  static List<List<int>> _lines(List block) => [
+    for (final line in block) (line as List).cast<int>(),
+  ];
+  final List<List<int>> passage;
   static const kinds = [
     '자료 해석',
     '맞지 않는 내용 찾기',

@@ -200,12 +200,15 @@ class _HannPrintState extends State<_HannPrint> {
           }
 
           final size = MediaQuery.textScalerOf(context).scale(prompt ? 18 : 16);
-          final print = LayoutBuilder(
+          Widget printed(
+            List<List<int>> lines, {
+            bool passage = false,
+          }) => LayoutBuilder(
             builder: (context, c) {
               final pieces = <Widget>[];
-              for (final line in layout.lines[widget.index]) {
+              for (final line in lines) {
                 final top = line[1], bottom = line[3];
-                final scale = size / (bottom - top - 8);
+                final scale = passage ? size / 21 : size / (bottom - top - 8);
                 var left = line.first;
                 for (final right in HannLayout.breaks(
                   line,
@@ -222,10 +225,12 @@ class _HannPrintState extends State<_HannPrint> {
               }
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: passage ? 4 : 0,
                 children: pieces,
               );
             },
           );
+          final print = printed(layout.lines[widget.index]);
           if (!prompt) {
             return Semantics(label: '${widget.index}번 보기', child: print);
           }
@@ -275,6 +280,51 @@ class _HannPrintState extends State<_HannPrint> {
                   ),
                 ),
               ),
+              if (layout.passage.isNotEmpty)
+                ExpansionTile(
+                  key: ValueKey('${q.id}:passage'),
+                  title: const Text('자료 크게 읽기'),
+                  leading: const Icon(Icons.format_size),
+                  childrenPadding: const EdgeInsets.only(bottom: 10),
+                  children: [
+                    Semantics(
+                      label: '문제 자료 확대',
+                      // Only the enlarged reading copy uses high contrast.
+                      // Always keep the full-colour facsimile above it.
+                      child: ColoredBox(
+                        color: Colors.white,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: ColorFiltered(
+                            colorFilter: const ColorFilter.matrix([
+                              .48,
+                              .95,
+                              .18,
+                              0,
+                              -60,
+                              .48,
+                              .95,
+                              .18,
+                              0,
+                              -60,
+                              .48,
+                              .95,
+                              .18,
+                              0,
+                              -60,
+                              0,
+                              0,
+                              0,
+                              1,
+                              0,
+                            ]),
+                            child: printed(layout.passage, passage: true),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ExpansionTile(
                 key: ValueKey('${q.id}:original'),
                 title: const Text('인쇄된 문제와 보기 확인'),

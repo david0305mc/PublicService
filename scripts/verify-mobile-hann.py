@@ -42,6 +42,17 @@ def audit(row, sheets):
         check(0 < y < z <= height, key, j, y, z)
         check((len(choices)==(4 if level=='기본' else 5) and z<height) or
               (not choices and z==height), key, j, 'option count')
+        if isinstance(stem, dict):
+            check(set(stem)=={'stem','passage'},key,j,'unexpected layout')
+            passage,stem=stem['passage'],stem['stem']
+            check(len(passage)>=2,key,j,'empty passage')
+            prev=y
+            for line in passage:
+                a,t,b,u,*gaps=line
+                check(all(type(x) is int for x in line) and
+                      0<=a<b<=width and prev<=t<u<=z and u-t>8 and
+                      [a,*gaps,b]==sorted(set([a,*gaps,b])),key,j,'passage',line)
+                prev=u
         tiles = bool(choices and choices[0] and type(choices[0][0]) is int)
         previous = None
         boxes = []
@@ -127,6 +138,10 @@ def verify_layout(ink, layout, key, number):
     start, end, _, *blocks = layout
     for y in (start,end-1):
         check(ink.crop((0,y,ink.width,y+1)).getextrema()[0]>130, key, number, 'material cut', y)
+    if isinstance(blocks[0],dict):
+        heading=blocks[0]
+        blocks[0]=heading['stem']
+        blocks.append(heading['passage'])
     for index, block in enumerate(blocks):
         if type(block[0]) is int:
             block = [block]

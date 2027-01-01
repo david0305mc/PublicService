@@ -291,7 +291,10 @@ void main() {
           expect(layout.lines.length, anyOf(1, q.options.length + 1));
           expect(q.presentation.choices, hasLength(layout.lines.length - 1));
           expect(q.data, isNot(contains('layout')));
-          for (final piece in layout.lines) {
+          for (final piece in [
+            ...layout.lines,
+            if (layout.passage.isNotEmpty) layout.passage,
+          ]) {
             expect(piece, isNotEmpty);
             for (final line in piece) {
               for (final width in [92.0, 214.0, 480.0]) {
@@ -681,6 +684,53 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+  testWidgets(
+    'reading reflows a passage at maximum size and keeps the original',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 740);
+      addTearDown(tester.view.reset);
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+        HannFiles.channel,
+        (call) async => base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAE0lEQVR4nGP8//8/AxgwQSgUFgBUJAMDB977AAAAAABJRU5ErkJggg==',
+        ),
+      );
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+      );
+      final q = bank.byId['hann-79-advanced-7']!;
+      expect(q.hannLayout!.passage, hasLength(7));
+      expect(bank.byId['hann-78-advanced-23']!.hannLayout!.passage, isEmpty);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.setReaderSize(23);
+      await c.start([q]);
+      await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+      await tester.pumpAndSettle();
+      final toggle = find.text('자료 크게 읽기');
+      await tester.ensureVisible(toggle);
+      await tester.pumpAndSettle();
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(find.byKey(ValueKey('${q.id}:material')), findsOneWidget);
+      expect(
+        find
+            .descendant(
+              of: find.byKey(ValueKey('${q.id}:passage')),
+              matching: find.byType(FractionallySizedBox),
+            )
+            .evaluate()
+            .length,
+        greaterThan(7),
+      );
+      expect(find.text(q.explanation), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets('photo zoom leaves answer unchanged until a tile is selected', (
     tester,
   ) async {
