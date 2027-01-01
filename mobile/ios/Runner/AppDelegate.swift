@@ -1,8 +1,11 @@
 import Flutter
 import UIKit
+import UniformTypeIdentifiers
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private let papers = HannDocuments()
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -12,5 +15,124 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let channel = FlutterMethodChannel(
+      name: "kr.smartgichul.app/hann", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    channel.setMethodCallHandler(papers.handle)
+  }
+}
+
+private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
+  private let worker = DispatchQueue(label: "kr.smartgichul.app.hann.pdf", qos: .userInitiated)
+  private var pending: (URL, Int, FlutterResult)?
+
+  private func directory() throws -> URL {
+    let files = FileManager.default
+    var dir = try files.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                            appropriateFor: nil, create: true).appendingPathComponent("hann")
+    try files.createDirectory(at: dir, withIntermediateDirectories: true)
+    var flags = URLResourceValues()
+    flags.isExcludedFromBackup = true
+    try dir.setResourceValues(flags)
+    return dir
+  }
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    do {
+      let dir = try directory()
+      if call.method == "directory" { result(dir.path); return }
+      guard let args = call.arguments as? [String: Any], let sha = args["sha"] as? String,
+            sha.utf8.count == 64, sha.allSatisfy({ $0.isHexDigit }) else {
+        throw CocoaError(.fileReadInvalidFileName)
+      }
+      switch call.method {
+      case "render":
+        guard let region = args["region"] as? [Int] else { throw CocoaError(.fileReadCorruptFile) }
+        let file = dir.appendingPathComponent(sha + ".pdf")
+        worker.async {
+          let data = autoreleasepool { Self.render(file, region) }
+          DispatchQueue.main.async {
+            if let bytes = data { result(FlutterStandardTypedData(bytes: bytes)) }
+            else { result(FlutterError(code: "pdf", message: "Cannot read paper", details: nil)) }
+          }
+        }
+      case "pick":
+        guard pending == nil, let size = args["bytes"] as? Int, (1...64000000).contains(size),
+              let scene = UIApplication.shared.connectedScenes.first(where: {
+                $0.activationState == .foregroundActive
+              }) as? UIWindowScene,
+              var presenter = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
+        else { throw CocoaError(.fileReadUnknown) }
+        while let next = presenter.presentedViewController { presenter = next }
+        pending = (dir.appendingPathComponent(sha + ".part"), size, result)
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf], asCopy: false)
+        picker.delegate = self
+        picker.allowsMultipleSelection = false
+        presenter.present(picker, animated: true)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    } catch {
+      result(FlutterError(code: "pdf", message: "Cannot open documents", details: nil))
+    }
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+    pending?.2(false)
+    pending = nil
+  }
+
+  func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+    guard let (dest, size, reply) = pending else { return }
+    pending = nil
+    guard let source = urls.first else { reply(false); return }
+    worker.async {
+      let scoped = source.startAccessingSecurityScopedResource()
+      defer { if scoped { source.stopAccessingSecurityScopedResource() } }
+      do {
+        let input = try FileHandle(forReadingFrom: source)
+        defer { try? input.close() }
+        try Data().write(to: dest)
+        let output = try FileHandle(forWritingTo: dest)
+        defer { try? output.close() }
+        var total = 0
+        while let chunk = try input.read(upToCount: 65536), !chunk.isEmpty {
+          total += chunk.count
+          guard total <= size else { throw CocoaError(.fileReadTooLarge) }
+          try output.write(contentsOf: chunk)
+        }
+        DispatchQueue.main.async { reply(true) }
+      } catch {
+        DispatchQueue.main.async {
+          reply(FlutterError(code: "picker", message: "Cannot read file", details: nil))
+        }
+      }
+    }
+  }
+
+  private static func render(_ url: URL, _ region: [Int]) -> Data? {
+    guard region.count == 5, let doc = CGPDFDocument(url as CFURL),
+          let page = doc.page(at: region[0]) else { return nil }
+    let r = region.map { CGFloat($0) }
+    guard r[1] >= 0, r[2] >= 0, r[3] > r[1], r[4] > r[2], r[3] <= 1456, r[4] <= 2064 else {
+      return nil
+    }
+    let width: CGFloat = 1152
+    let height = min(3600, (width * (r[4] - r[2]) / (r[3] - r[1])).rounded())
+    let sx = width / (r[3] - r[1])
+    let sy = height / (r[4] - r[2])
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.opaque = true
+    let size = CGSize(width: width, height: height)
+    return UIGraphicsImageRenderer(size: size, format: format).pngData { renderer in
+      let context = renderer.cgContext
+      context.setFillColor(UIColor.white.cgColor)
+      context.fill(CGRect(origin: .zero, size: size))
+      context.translateBy(x: -r[1] * sx, y: (2064 - r[2]) * sy)
+      let box = page.getBoxRect(.cropBox)
+      context.scaleBy(x: sx * 1456 / box.width, y: -sy * 2064 / box.height)
+      context.translateBy(x: -box.minX, y: -box.minY)
+      context.drawPDFPage(page)
+    }
   }
 }

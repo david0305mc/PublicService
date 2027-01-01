@@ -1,0 +1,465 @@
+part of 'main.dart';
+
+// Some native PDF renderers omit layers inside drawings of phone screens.
+// Describe the visible elements only, without naming the answer.
+const _figureDescriptions = {
+  'hann-74-advanced-33':
+      '세 화면에 차례로 여행권, 사탕수수밭에서 일하는 사람들, 태극기와 함께 찍은 단체 사진이 있습니다.',
+  'hann-73-advanced-39':
+      '영상에는 다리 아래로 양 떼를 모는 사람들이 보입니다. 영상 제목은 ‘북선의 양은 말한다’입니다.',
+  'hann-72-advanced-26':
+      '제주도 모양의 섬에 두 학생과 흰옷을 입고 앉은 인물이 있습니다. 인물 옆 건물에는 ‘귤림 서원’이라고 적혀 있습니다.',
+  'hann-60-advanced-32': '태블릿 속 옛 사진에는 왼쪽에 황궁우, 오른쪽에 환구단이 표시되어 있습니다.',
+};
+
+Widget _questionStem(Question q) {
+  final paper = q.hannPaper;
+  if (paper == null) return PaperHtml(q.presentation.stem);
+  final regions = paper.regions(q.data['number'] as int);
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (i, region) in regions.indexed)
+        _HannRegion(
+          key: ValueKey('${q.id}:$i'),
+          paper: paper,
+          region: region,
+          label:
+              '${paper.name} · ${i == regions.length - 1 ? "${q.data['number']}번" : "공통 자료"}',
+        ),
+      if (_figureDescriptions[q.id] case final description?)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text('그림 설명 · $description'),
+        ),
+      const Text(
+        '국사편찬위원회 · 원문을 누르면 확대됩니다.',
+        style: TextStyle(fontSize: 12, color: Colors.black54),
+      ),
+    ],
+  );
+}
+
+/// The key includes the question and region: an outstanding decode for a
+/// previous question can never flash underneath another answer sheet.
+class _HannRegion extends StatefulWidget {
+  const _HannRegion({
+    super.key,
+    required this.paper,
+    required this.region,
+    required this.label,
+  });
+  final HannPaper paper;
+  final List<int> region;
+  final String label;
+  @override
+  State<_HannRegion> createState() => _HannRegionState();
+}
+
+class _HannRegionState extends State<_HannRegion> {
+  late Future<Uint8List> loading = render();
+  Future<Uint8List> render() => HannFiles.render(widget.paper, widget.region);
+  @override
+  Widget build(BuildContext context) {
+    final r = widget.region;
+    final picker = _ZoomPicker.maybeOf(context);
+    return FutureBuilder<Uint8List>(
+      future: loading,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Column(
+            children: [
+              const Text('문제지를 읽을 수 없습니다. 다시 시도하거나 공식 원문을 확인해 주세요.'),
+              TextButton(
+                onPressed: () => setState(() => loading = render()),
+                child: const Text('다시 시도'),
+              ),
+              TextButton(
+                onPressed: () => _openHannSource(context, widget.paper),
+                child: const Text('공식 자료실'),
+              ),
+            ],
+          );
+        }
+        final bytes = snapshot.data;
+        return AspectRatio(
+          aspectRatio: (r[3] - r[1]) / (r[4] - r[2]),
+          child: bytes == null
+              ? const Center(child: CircularProgressIndicator())
+              : Semantics(
+                  button: true,
+                  label: '${widget.label} 확대',
+                  child: InkWell(
+                    onTap: () => showDialog<void>(
+                      context: context,
+                      builder: (_) => Dialog.fullscreen(
+                        child: Scaffold(
+                          appBar: AppBar(title: Text(widget.label)),
+                          bottomNavigationBar: picker?.bar(),
+                          body: SafeArea(
+                            child: SizedBox.expand(
+                              child: InteractiveViewer(
+                                maxScale: 8,
+                                child: Image.memory(bytes, fit: BoxFit.contain),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    child: Image.memory(bytes, fit: BoxFit.contain),
+                  ),
+                ),
+        );
+      },
+    );
+  }
+}
+
+Future<void> _openHannSource(BuildContext context, HannPaper paper) async {
+  try {
+    await openSource(paper.source);
+  } catch (_) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('공식 자료실을 열지 못했습니다.')));
+    }
+  }
+}
+
+class _HannEntry extends StatelessWidget {
+  const _HannEntry({required this.controller});
+  final StudyController controller;
+  @override
+  Widget build(BuildContext context) => Card(
+    color: Theme.of(context).colorScheme.secondaryContainer,
+    child: ListTile(
+      leading: const Icon(Icons.download_for_offline_outlined, color: pine),
+      title: const Text(
+        '한능검 기출 추가',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+      subtitle: const Text('공식 문제지를 저장하면 앱에서 한 문제씩 풀 수 있어요.'),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => HannLibrary(controller: controller),
+        ),
+      ),
+    ),
+  );
+}
+
+class HannLibrary extends StatefulWidget {
+  const HannLibrary({super.key, required this.controller});
+  final StudyController controller;
+  @override
+  State<HannLibrary> createState() => _HannLibraryState();
+}
+
+class _HannLibraryState extends State<HannLibrary> {
+  final catalog = HannPaper.catalog();
+  StudyController get c => widget.controller;
+  late String level = c.examTrack?['id'] == 'hann-basic' ? '기본' : '심화';
+  String? pending;
+  double? progress;
+  String? failed;
+  String? failure;
+
+  Future<void> install(HannPaper paper, {required bool pick}) async {
+    if (c.busy || pending != null) return;
+    setState(() {
+      pending = paper.examId;
+      progress = null;
+      failed = null;
+    });
+    try {
+      final files = await HannFiles.open();
+      await c.addHannPaper(
+        paper,
+        files,
+        pick: pick,
+        progress: (value) {
+          if (mounted) setState(() => progress = value);
+        },
+      );
+    } catch (e) {
+      failed = paper.examId;
+      failure = e is HannFileError
+          ? e.message
+          : pick
+          ? '파일을 읽지 못했습니다. 회차와 등급이 맞는 공식 문제지 PDF를 선택해 주세요.'
+          : '다운로드하지 못했어요. 연결과 저장 공간을 확인하거나 공식 자료실에서 직접 받아 PDF를 선택해 주세요.';
+    } finally {
+      if (mounted) setState(() => pending = null);
+    }
+  }
+
+  Future<void> remove(HannPaper paper) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('${paper.name} 문제지를 삭제할까요?'),
+        content: const Text(
+          '이 기기에 저장한 PDF만 삭제합니다. 풀이 기록은 남으며, 다시 받으면 같은 문항을 복습할 수 있어요.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('취소'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('삭제'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      await c.removeHannPaper(paper, await HannFiles.open());
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              e is HannFileError ? e.message : '삭제하지 못했어요. 다시 시도해 주세요.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> solve(HannPaper paper, bool timed) async {
+    try {
+      if (timed) {
+        await c.startMock(
+          c.bank.timedExams.firstWhere(
+            (t) => t.questions.first.data['examId'] == paper.examId,
+          ),
+        );
+      } else {
+        await c.openPaper(
+          c.bank.papers.firstWhere(
+            (p) => p.first.data['examId'] == paper.examId,
+          ),
+        );
+      }
+      if (mounted) {
+        await Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                timed ? TimedExamScreen(controller: c) : Reader(controller: c),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('풀이를 시작할 수 없습니다. 진행 중인 시험과 저장 공간을 확인해 주세요.'),
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('한능검 기출 추가')),
+    body: SafeArea(
+      child: FutureBuilder<List<HannPaper>>(
+        future: catalog,
+        builder: (context, snap) {
+          if (snap.hasError) {
+            return const Center(child: Text('회차 목록을 열 수 없습니다.'));
+          }
+          if (!snap.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final papers = snap.requireData
+              .where((p) => p.level == level)
+              .toList();
+          return ListenableBuilder(
+            listenable: c,
+            builder: (context, _) {
+              final count = papers.where(c.bank.hasHannPaper).length;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Wrap(
+                      spacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        for (final item in ['심화', '기본'])
+                          ChoiceChip(
+                            label: Text(item),
+                            selected: item == level,
+                            onSelected: pending != null
+                                ? null
+                                : (_) => setState(() => level = item),
+                          ),
+                        Text('저장 $count / ${papers.length}회분'),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView.builder(
+                      key: ValueKey(level),
+                      padding: const EdgeInsets.all(16),
+                      itemCount: papers.length + 1,
+                      itemBuilder: (context, index) {
+                        if (index == 0) {
+                          return const Padding(
+                            padding: EdgeInsets.only(bottom: 16),
+                            child: Text(
+                              '국사편찬위원회에서 회차별 문제지 PDF를 한 번 받으면 오프라인으로 풀 수 있어요. 저장한 회차는 랜덤 모의고사에도 포함됩니다.\n사진 등은 원저작자에게 권리가 있습니다. PDF는 이 기기에서만 사용하며 학습 백업에 포함되지 않습니다.',
+                              style: TextStyle(height: 1.55, fontSize: 14),
+                            ),
+                          );
+                        }
+                        return card(papers[index - 1]);
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          );
+        },
+      ),
+    ),
+  );
+
+  Widget card(HannPaper paper) {
+    final saved = c.bank.hasHannPaper(paper);
+    final loading = pending == paper.examId;
+    final locked = c.busy || pending != null;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    paper.name,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                if (saved) const Icon(Icons.offline_pin, color: pine),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              "${paper.meta['examDate']} · 50문항 · ${paper.basic ? 70 : 80}분",
+            ),
+            const SizedBox(height: 12),
+            if (loading) ...[
+              LinearProgressIndicator(value: progress),
+              const SizedBox(height: 8),
+              const Text('문제지 파일을 확인하고 있어요.'),
+            ] else if (saved) ...[
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton(
+                    onPressed: locked ? null : () => solve(paper, false),
+                    child: const Text('기출 풀기'),
+                  ),
+                  OutlinedButton(
+                    onPressed: locked || c.activeMock != null
+                        ? null
+                        : () => solve(paper, true),
+                    child: const Text('모의고사'),
+                  ),
+                ],
+              ),
+              if (c.activeMock != null)
+                const Text('진행 중인 모의고사를 마치면 새 시험을 볼 수 있어요.'),
+            ] else ...[
+              FilledButton.icon(
+                onPressed: locked ? null : () => install(paper, pick: false),
+                icon: const Icon(Icons.download),
+                label: Text(
+                  '문제지 받기 · ${(paper.size / 1000000).toStringAsFixed(1)} MB',
+                ),
+              ),
+              if (failed == paper.examId)
+                Text(
+                  failure!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+            ],
+            Wrap(
+              spacing: 12,
+              children: [
+                TextButton(
+                  onPressed: () => _openHannSource(context, paper),
+                  child: const Text('공식 자료실'),
+                ),
+                if (!saved)
+                  TextButton(
+                    onPressed: locked ? null : () => install(paper, pick: true),
+                    child: const Text('내 PDF 선택'),
+                  ),
+                if (saved)
+                  TextButton(
+                    onPressed: locked ? null : () => remove(paper),
+                    child: const Text('PDF 삭제'),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HannBreakdown extends StatelessWidget {
+  const _HannBreakdown({required this.bank, required this.result});
+  final QuestionBank bank;
+  final Map<String, dynamic> result;
+  @override
+  Widget build(BuildContext context) {
+    final groups = <String, List<bool>>{};
+    for (final id in result['ids'] as List) {
+      final unit = bank.byId[id]?.data['unit'];
+      if (unit is String) {
+        (groups[unit] ??= []).add(result['results'][id]['correct'] == true);
+      }
+    }
+    if (groups.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      title: const Text('시대별 정답률'),
+      children: [
+        for (final unit in HannPaper.eras.values)
+          if (groups[unit] case final answers?)
+            ListTile(
+              title: Text(unit),
+              subtitle: LinearProgressIndicator(
+                value: answers.where((v) => v).length / answers.length,
+              ),
+              trailing: Text(
+                '${answers.where((v) => v).length}/${answers.length}',
+              ),
+            ),
+        if (groups.values.fold<int>(0, (n, g) => n + g.length) !=
+            result['ids'].length)
+          const Text('현재 기기에 있는 문제지만 집계했습니다.'),
+      ],
+    );
+  }
+}

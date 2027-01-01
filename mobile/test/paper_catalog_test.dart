@@ -193,11 +193,11 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
-  test('choice notes cover whole papers and skip most basic history', () {
+  test('choice notes cover each reviewed basic paper in full', () {
     for (final sheet in sheets.where((g) => g['paperUrl'] != null)) {
       if (sheet['guideId'] != null || sheet['subject'] == '심화') continue;
       final notes = [for (final q in sheet['items']) q['notes'] as List?];
-      if (sheet['exam'].contains('제55회')) {
+      if (RegExp(r'제(55|75)회').hasMatch(sheet['exam'])) {
         expect(notes, everyElement(hasLength(4)));
       } else if (sheet['agency'] != '경찰청' || notes.first == null) {
         expect(notes, everyElement(isNull));

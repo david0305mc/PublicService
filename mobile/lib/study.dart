@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show FileSystemException;
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:html/parser.dart' as html;
 import 'package:sqflite/sqflite.dart';
 
+import 'hann_papers.dart';
 import 'study_state.dart';
 import 'study_merge.dart';
 import 'sync_items.dart';
@@ -16,13 +18,25 @@ part 'study_account.dart';
 part 'study_library.dart';
 part 'study_points.dart';
 part 'study_mock.dart';
+part 'study_hann.dart';
 part 'study_quick.dart';
 
 String dayKey(DateTime date) =>
     '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 
 class Question {
-  Question(this.data);
+  Question(this.data, {this.hannPaper, this.topic, this.autoCredit = false});
+
+  // Device-only materials are not part of the bundled split-file schema.
+  factory Question.hann(Map<String, dynamic> record) => Question(
+    record,
+    hannPaper: record.remove('hannPaper') as HannPaper,
+    topic: record.remove('topic') as String,
+    autoCredit: record.remove('autoCredit') == true,
+  );
+  final HannPaper? hannPaper;
+  final String? topic;
+  final bool autoCredit;
   final Map<String, dynamic> data;
   String get id => data['id'] as String;
   String get subject => data['subjectId'] as String;
@@ -98,7 +112,9 @@ class Question {
   // Library badges use any pending review; timed mocks only the subject's own.
   bool get reviewPending => data['partialReview'] != null;
   bool get subjectReviewPending => data['partialReview'] == 'subject';
-  String get packPath => 'packs/${data['examType'] ?? 'sample'}/$subject.json';
+  String get packPath => hannPaper != null
+      ? 'device/${data['examId']}'
+      : 'packs/${data['examType'] ?? 'sample'}/$subject.json';
   String get label => official
       ? '${data['examName']} · $year년 · ${data['number']}번'
       : '스마트 기출 자체 예제';
@@ -665,9 +681,47 @@ class SqliteStudyStorage implements StudyStorage {
 }
 
 class StudyController extends ChangeNotifier {
-  StudyController(this.storage, this.bank, this.state, this.guestId);
+  StudyController(this.storage, this._bank, this.state, this.guestId);
   final StudyStorage storage;
-  final QuestionBank bank;
+  QuestionBank _bank;
+  QuestionBank get bank => _bank;
+
+  Future<void> addHannPaper(
+    HannPaper paper,
+    HannFiles files, {
+    required bool pick,
+    required void Function(double) progress,
+  }) async {
+    if (busy || bank.hasHannPaper(paper)) return;
+    busy = true;
+    notifyListeners();
+    try {
+      final records = await paper.records();
+      if (!await files.install(paper, pick: pick, progress: progress)) return;
+      _bank = _bank._withHann(records.map(Question.hann).toList());
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
+    await finishExpiredMock();
+  }
+
+  Future<void> removeHannPaper(HannPaper paper, HannFiles files) async {
+    if (busy || usingHannPaper(paper)) {
+      throw const HannFileError('진행 중인 풀이를 마치고 삭제해 주세요.');
+    }
+    busy = true;
+    notifyListeners();
+    try {
+      final file = files.file(paper);
+      if (await file.exists()) await file.delete();
+      _bank = _bank._withHann([], remove: paper.examId);
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
+  }
+
   Map<String, dynamic> state;
   // Device identity is held separately from portable learning data. Importing
   // another backup must never import its guest or future account credentials.

@@ -146,6 +146,7 @@ class MockLobby extends StatelessWidget {
                   ),
                 ),
               ),
+            if (c.examTrack?['programId'] == 'hann') _HannEntry(controller: c),
             if (mixed.isNotEmpty)
               Card(
                 child: ExpansionTile(
@@ -377,7 +378,12 @@ class _TimedExamViewState extends State<_TimedExamView>
   Future<void> submit() async {
     final m = c.activeMock;
     if (m == null || c.busy || finishing) return;
-    final blanks = m['ids'].length - m['answers'].length;
+    final blanks = (m['ids'] as List)
+        .where(
+          (id) =>
+              m['answers'][id] == null && c.bank.byId[id]?.autoCredit != true,
+        )
+        .length;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -441,7 +447,7 @@ class _TimedExamViewState extends State<_TimedExamView>
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: PaperHtml(q.presentation.stem),
+              child: _questionStem(q),
             ),
           ),
         ],
@@ -642,15 +648,9 @@ class MockResultScreen extends StatelessWidget {
 
   Widget results(BuildContext context) {
     final c = controller;
-    final hann = result['profile'] == 'hann-advanced';
+    final hann = isHannProfile(result['profile']);
     final score = result['score'] as num;
-    final grade = score >= 80
-        ? '1급'
-        : score >= 70
-        ? '2급'
-        : score >= 60
-        ? '3급'
-        : '급수 기준 미달';
+    final grade = hannGrade(score, basic: result['profile'] == 'hann-basic');
     return Scaffold(
       appBar: AppBar(title: const Text('모의고사 결과')),
       body: ListView(
@@ -690,6 +690,7 @@ class MockResultScreen extends StatelessWidget {
                 '${(entry.value['score'] as num).toStringAsFixed(1)}점',
               ),
             ),
+          if (hann) _HannBreakdown(bank: c.bank, result: result),
           const Divider(),
           const Text(
             '문항별 해설',
@@ -711,21 +712,32 @@ class MockResultScreen extends StatelessWidget {
                   ),
                   childrenPadding: const EdgeInsets.all(12),
                   children: [
-                    Text(
-                      '제출 답안: ${row['answer'] == null ? '미응답' : row['answer'] + 1} · 채점 당시 정답: ${(row['key'] as List).map((v) => v + 1).join(' 또는 ')}',
-                    ),
+                    if (q?.autoCredit == true)
+                      const Text('공식 정정 · 미응답을 포함해 전원 정답 처리한 문항입니다.')
+                    else
+                      Text(
+                        '제출 답안: ${row['answer'] == null ? '미응답' : row['answer'] + 1} · 채점 당시 정답: ${(row['key'] as List).map((v) => v + 1).join(' 또는 ')}',
+                      ),
                     if (q != null) ...[
-                      if ((result['paperId'] as String).startsWith('mixed::'))
+                      if ((result['paperId'] as String?)?.startsWith(
+                            'mixed::',
+                          ) ==
+                          true)
                         Text(q.label),
                       if (result['revisions'][id] != q.revision)
                         const Text('이후 정답 버전이 변경되었습니다. 결과 점수는 제출 당시 기준입니다.'),
-                      PaperHtml(q.presentation.stem),
+                      _questionStem(q),
                       _AnswerChoices(
                         question: q,
                         selected: row['answer'] as int?,
                         correct: (row['key'] as List).cast<int>(),
                       ),
                       const Divider(),
+                      if (q.topic != null)
+                        Text(
+                          "${q.data['unit']} · ${q.topic}",
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       Text(q.explanation),
                       if (q.solutionHtml.isNotEmpty) PaperHtml(q.solutionHtml),
                       for (final entry in q.choiceNotes.asMap().entries)

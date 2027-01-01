@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'exam_guides.dart';
+import 'hann_papers.dart';
 import 'study.dart';
 import 'study_brand.dart';
 import 'login_screen.dart';
@@ -32,6 +33,7 @@ part 'mock_views.dart';
 part 'practice_views.dart';
 part 'phone_reader.dart';
 part 'question_text.dart';
+part 'hann_views.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -186,10 +188,17 @@ class Bootstrap extends StatefulWidget {
 
 class _BootstrapState extends State<Bootstrap> {
   late Future<StudyController> loading = load();
-  Future<StudyController> load() async => StudyController.load(
-    await SqliteStudyStorage.open(),
-    await QuestionBank.load(),
-  );
+  Future<StudyController> load() async {
+    final storage = await SqliteStudyStorage.open();
+    var bank = await QuestionBank.load();
+    try {
+      bank = await bank.restoreHann();
+    } on Exception {
+      // The built-in bank remains available if device storage is unavailable.
+    }
+    return StudyController.load(storage, bank);
+  }
+
   @override
   Widget build(BuildContext context) => FutureBuilder<StudyController>(
     future: loading,
@@ -1201,14 +1210,14 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 6),
         Text(
-          '책형 ${q.data['booklet'] ?? '—'} · ${q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
+          '책형 ${q.data['booklet'] ?? '—'} · ${q.hannPaper != null ? c.bank.subjectName(q.subject) : q.data['unit'] ?? ''}${q.data['points'] != null ? ' · ${q.data['points']}점' : ''}',
           style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
         ),
         const SizedBox(height: 20),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(18),
-            child: PaperHtml(q.presentation.stem),
+            child: _questionStem(q),
           ),
         ),
         if (q.official && !q.structured)

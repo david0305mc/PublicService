@@ -401,7 +401,7 @@ extension _ReviewViews on _HomeState {
                 ),
               ),
               const SizedBox(height: 12),
-              panel(PaperHtml(focus.presentation.stem)),
+              panel(_questionStem(focus)),
               _AnswerChoices(
                 question: focus,
                 selected: null,

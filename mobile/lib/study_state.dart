@@ -241,6 +241,7 @@ void validateTimedMock(dynamic m, {bool finished = false}) {
         'realtor-stage1',
         'realtor-stage2',
         'hann-advanced',
+        'hann-basic',
         civilMockProfile,
       ].contains(m['profile']) ||
       m['ids'] is! List ||

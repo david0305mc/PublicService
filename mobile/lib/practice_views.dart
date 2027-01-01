@@ -19,6 +19,11 @@ class _Explanation extends StatelessWidget {
         ),
       const Text('스마트 기출 자체 해설', style: TextStyle(fontWeight: FontWeight.w700)),
       const SizedBox(height: 8),
+      if (q.topic != null)
+        Text(
+          "${q.data['unit']} · ${q.topic}",
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
       Text(q.explanation, style: const TextStyle(fontSize: 16, height: 1.7)),
       if (q.solutionHtml.isNotEmpty) PaperHtml(q.solutionHtml),
       if (focus != null && q.choiceNotes.isNotEmpty) ...[
@@ -277,7 +282,7 @@ class _PracticeSummary extends StatelessWidget {
                         Card(
                           child: Padding(
                             padding: const EdgeInsets.all(16),
-                            child: PaperHtml(q.presentation.stem),
+                            child: _questionStem(q),
                           ),
                         ),
                         _AnswerChoices(

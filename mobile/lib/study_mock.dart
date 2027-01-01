@@ -116,6 +116,7 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
       'realtor-stage1',
       'realtor-stage2',
       'hann-advanced',
+      'hann-basic',
     ].contains(profile)) {
       continue;
     }
@@ -173,9 +174,13 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
       );
     }
   }
-  result.sort(
-    (a, b) => b.questions.first.year.compareTo(a.questions.first.year),
-  );
+  result.sort((a, b) {
+    final year = b.questions.first.year.compareTo(a.questions.first.year);
+    if (year != 0) return year;
+    return (b.questions.first.data['examDate'] as String? ?? '').compareTo(
+      a.questions.first.data['examDate'] as String? ?? '',
+    );
+  });
   return List.unmodifiable([...result, ..._civilExams(bank)]);
 }
 
@@ -187,6 +192,7 @@ class MixedExam {
   String get id => 'mixed::${latest.id}';
   String get name => switch (latest.profile) {
     'hann-advanced' => '한능검 심화',
+    'hann-basic' => '한능검 기본',
     'realtor-stage1' => '공인중개사 1차',
     'realtor-stage2' => '공인중개사 2차 ${latest.expected == 80 ? 1 : 2}교시',
     _ => latest.title.replaceFirst(RegExp(r'^\d+년 '), ''),
@@ -209,16 +215,23 @@ class MixedExam {
       final buckets = <int, Map<Object, List<Question>>>{};
       for (final p in papers) {
         for (final q in p.questions.where((q) => q.subject == subject)) {
-          final points = latest.profile == 'hann-advanced'
+          final points = isHannProfile(latest.profile)
               ? q.data['points'] as int
               : 1;
           if (p == latest) quotas[points] = (quotas[points] ?? 0) + 1;
+          // A corrected question that awards points even when left blank
+          // belongs on its historical paper only.
+          if (q.autoCredit == true) continue;
           final group = multipleYears ? q.year : p.id;
           ((buckets[points] ??= {})[group] ??= []).add(q);
         }
       }
       for (final entry in quotas.entries) {
-        final groups = buckets[entry.key]!.values.toList()..shuffle(random);
+        final groups = buckets[entry.key]?.values.toList() ?? [];
+        if (groups.fold<int>(0, (n, g) => n + g.length) < entry.value) {
+          throw StateError('배점에 맞는 문항이 부족합니다.');
+        }
+        groups.shuffle(random);
         for (final group in groups) {
           group.shuffle(random);
         }
@@ -321,7 +334,7 @@ extension TimedStudy on StudyController {
       for (final papers in groups.values)
         if (papers.first.questions.first.year !=
                 papers.last.questions.first.year ||
-            papers.first.profile == 'hann-advanced' && papers.length > 1)
+            isHannProfile(papers.first.profile) && papers.length > 1)
           MixedExam._(List.unmodifiable(papers)),
     ];
   }
@@ -466,7 +479,7 @@ extension TimedStudy on StudyController {
       for (final id in m['ids']) {
         final q = bank.byId[id]!;
         final selected = m['answers'][id] as int?;
-        final correct = q.key.contains(selected);
+        final correct = q.autoCredit == true || q.key.contains(selected);
         final result = {
           'questionId': id,
           'answer': selected,
@@ -516,7 +529,7 @@ extension TimedStudy on StudyController {
         };
       }
       for (final bucket in subjects.values) {
-        bucket['score'] = m['profile'] == 'hann-advanced'
+        bucket['score'] = isHannProfile(m['profile'])
             ? (bucket['points'] as int).toDouble()
             : bucket['correct'] * 100 / bucket['total'];
       }
@@ -534,7 +547,7 @@ extension TimedStudy on StudyController {
         'results': answers,
         'subjects': subjects,
         'score': score,
-        'thresholdMet': m['profile'] == 'hann-advanced'
+        'thresholdMet': isHannProfile(m['profile'])
             ? score >= 60
             : m['profile'] == civilMockProfile
             ? subjects.values.every((v) => v['score'] >= 40)

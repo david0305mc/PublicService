@@ -2772,3 +2772,42 @@
 - 검사(회차마다): 공식 정답 원본 대조, 해설 4개·빈 해설·같은 해설 확인, `check.sh` 전체 검사(기존 실패 목록 유지). `--rebuild`, 실제 휴대폰 화면 확인, 전문감수는 하지 않았다.
 - 2020년 1차 검토 대기 19문항을 다시 확인해 6문항을 해소하고 13문항을 남겼다. 16문항의 핵심 해설 6개와 선지 해설 17개를 고쳤다. 공식 정답은 모두 유지했다. 형사소송법 11번, 한국사 4번, 경찰학개론 1·2·3·15번의 대기를 해제했다. 과학 12번은 엽록체의 ATP 생성 근거와 공식 정답 ④의 충돌을 그대로 기록했다.
 - **경찰 2020·2021년 네 회차를 모두 마쳤다. 다음에는 추가 근거를 확보한 검토 대기 문항부터 재검토한다. 한능검 나머지 회차와 소방은 공식 자료 부족으로 보류한다.**
+
+## 한능검 심화 79~57회·기본 79·77·75회 기기 내 풀이 (2027-01-01)
+
+국사편찬위원회 원본 PDF를 한 번 받거나 파일로 선택하면 26세트 1,300문항을 추가로 풀 수 있다. 기본 75회 선지 해설 200개를 작성했다. 기존 80·81회와 앱 내장 19,087문항은 그대로 유지한다.
+심화·기본 분리, 기출·모의고사, 공통 자료, 확대, 시대별 결과, 재시작·삭제·재등록을 지원한다. 심화 63회 42번은 전원 정답 처리하고 무작위 출제에서 제외한다. 74회 33번·73회 39번·72회 26번·60회 32번은 iOS에서 일부 그림이 빠질 수 있어 그림 설명을 덧붙였다. 다음은 기본 73회부터 역순으로 선지 해설을 보완한다.
+
+국사편찬위원회 자료실과 기존 정답 원장을 대조했다. 원본과 사진은 저장소에서 제외하며 기기에 저장한 원문은 백업에 넣지 않는다. 원본·정답 SHA-256과 확인된 날짜, 공지, 배점, 해설 경로는 `mobile/content/hann-papers.json`에 있다. 미확인 시험일과 책형은 비워 두었다.
+
+| 회차 | 공식 자료실 | 정답 공지 또는 근거 |
+|---|---|---|
+| 79회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5280) | [공지](https://www.historyexam.go.kr/web/notice/list/4803?page=2) |
+| 79회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5279) | [공지](https://www.historyexam.go.kr/web/notice/list/4803?page=2) |
+| 78회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5277) | [공지](https://www.historyexam.go.kr/web/notice/list/4798?page=2) |
+| 77회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5275) | 자료실 정답표 |
+| 77회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5274) | 자료실 정답표 |
+| 76회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5273) | [공지](https://www.historyexam.go.kr/web/notice/list/4787) |
+| 75회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5272) | [공지](https://www.historyexam.go.kr/web/notice/list/4776) |
+| 75회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5271) | [공지](https://www.historyexam.go.kr/web/notice/list/4776) |
+| 74회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5270) | [공지](https://www.historyexam.go.kr/web/notice/list/4772) |
+| 73회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5269) | [공지](https://www.historyexam.go.kr/web/notice/list/4765) |
+| 72회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5266) | [공지](https://www.historyexam.go.kr/web/notice/list/4760) |
+| 71회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5264) | [공지](https://www.historyexam.go.kr/web/notice/list/4759) |
+| 70회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5262) | [공지](https://www.historyexam.go.kr/web/notice/list/4750) |
+| 69회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5260) | [공지](https://www.historyexam.go.kr/web/notice/list/4747) |
+| 68회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5259) | [공지](https://www.historyexam.go.kr/web/notice/list/4741) |
+| 67회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5257) | 자료실 정답표 |
+| 66회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5256) | [공지](https://www.historyexam.go.kr/web/notice/list/4732) |
+| 65회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5254) | [공지](https://www.historyexam.go.kr/web/notice/list/4726) |
+| 64회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5253) | 자료실 정답표 |
+| 63회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5251) | [공지](https://www.historyexam.go.kr/web/notice/list/4716) |
+| 62회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5247) | 자료실 정답표 |
+| 61회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5245) | 자료실 정답표 |
+| 60회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5243) | 자료실 정답표 |
+| 59회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5242) | 자료실 정답표 |
+| 58회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5240) | 자료실 정답표 |
+| 57회 심화 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5238) | 자료실 정답표 |
+
+- 원본 대조와 문항 경계 검사는 `scripts/verify-mobile-hann.py --pixels`로 수행했다. 각 회차 50문항 100점, 정답과 배점, 해설 개수, 영역과 자료 연결을 확인했다.
+- check.sh 통과. Flutter 1,737건 통과·2건 건너뜀, Node 159건 통과·기존 실패 7건, Python 653건 중 기존 실패 3건. 웹 고정 4,291개 일치. Dart 분석, Kotlin 컴파일과 Swift 타입 검사 통과. 9급 원본 전체 재생성, 실제 단말의 온라인 다운로드, 전문감수와 APK 빌드는 하지 않았다.

@@ -191,7 +191,7 @@ extension _CatalogViews on _HomeState {
           )
           .toList();
     }
-    // Only two history papers are in the bank; the rest need the official PDF.
+    // Saved PDFs appear alongside the built-in history papers.
     final history =
         papers.isNotEmpty &&
         papers.every((p) => p.source == 'hann') &&
@@ -246,6 +246,7 @@ extension _CatalogViews on _HomeState {
                       ),
                     ...rows,
                     if (history) ...[
+                      _HannEntry(controller: c),
                       Card(
                         margin: const EdgeInsets.symmetric(vertical: 8),
                         child: ListTile(
@@ -266,7 +267,9 @@ extension _CatalogViews on _HomeState {
                         ),
                       ),
                       Text(
-                        "앱에서 바로 풀기 · ${rounds.join('·')}회",
+                        rounds.length > 5
+                            ? '앱에서 바로 풀기 · ${rounds.length}회분'
+                            : "앱에서 바로 풀기 · ${rounds.join('·')}회",
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,

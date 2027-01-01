@@ -225,7 +225,7 @@ class _PhonePaper extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: Padding(
         padding: EdgeInsets.all(compact ? 4 : 12),
-        child: PaperHtml(q.presentation.stem),
+        child: _questionStem(q),
       ),
     );
     return SafeArea(
@@ -360,7 +360,7 @@ class _PhonePaper extends StatelessWidget {
                     title: const Text('문항 정보 및 출처'),
                     children: [
                       Text(
-                        '책형 ${q.data['booklet'] ?? "—"} · ${q.data['unit'] ?? ""}${q.data['points'] != null ? " · ${q.data['points']}점" : ""}',
+                        '책형 ${q.data['booklet'] ?? "—"} · ${q.hannPaper != null ? controller.bank.subjectName(q.subject) : q.data['unit'] ?? ""}${q.data['points'] != null ? " · ${q.data['points']}점" : ""}',
                       ),
                       ...sources,
                     ],
