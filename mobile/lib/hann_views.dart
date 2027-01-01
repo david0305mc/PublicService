@@ -386,12 +386,14 @@ class HannLibrary extends StatefulWidget {
     super.key,
     required this.controller,
     this.papers,
+    this.files,
     this.initialLevel,
     this.priority = const [],
   });
   final String? initialLevel;
   final List<int> priority;
   final List<HannPaper>? papers;
+  final HannFiles? files;
   final StudyController controller;
   @override
   State<HannLibrary> createState() => _HannLibraryState();
@@ -409,6 +411,130 @@ class _HannLibraryState extends State<HannLibrary> {
   String? failed;
   String? failure;
 
+  List<HannPaper> remaining = const [];
+  int total = 0;
+  bool stopping = false;
+
+  Future<void> chooseGroup(List<HannPaper> papers) async {
+    final selected = await Navigator.push<List<HannPaper>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => _HannGroup(
+          papers,
+          widget.initialLevel == level ? widget.priority : const [],
+        ),
+      ),
+    );
+    if (!mounted || selected == null || selected.isEmpty) return;
+    await downloadGroup(selected);
+  }
+
+  Future<void> downloadGroup(List<HannPaper> selected) async {
+    if (pending != null || c.busy) return;
+    final queue = selected
+        .where((p) => !p.imagesOnly && !c.bank.hasHannPaper(p))
+        .toList();
+    if (queue.isEmpty) {
+      setState(() => remaining = const []);
+      return;
+    }
+    setState(() {
+      remaining = queue;
+      total = queue.length;
+      stopping = false;
+      pending = queue.first.examId;
+      progress = null;
+      failed = null;
+      failure = null;
+    });
+    try {
+      final files = widget.files ?? await HannFiles.open();
+      while (mounted && queue.isNotEmpty && !stopping) {
+        final p = queue.first;
+        setState(() {
+          pending = p.examId;
+          progress = null;
+        });
+        await c.addHannPaper(
+          p,
+          files,
+          pick: false,
+          progress: (v) {
+            if (mounted) setState(() => progress = v);
+          },
+        );
+        if (!c.bank.hasHannPaper(p)) break;
+        queue.removeAt(0);
+      }
+    } catch (e) {
+      failed = queue.first.examId;
+      failure = e is HannFileError
+          ? e.message
+          : '연결과 저장 공간을 확인하거나 PDF를 직접 선택해 주세요.';
+    } finally {
+      if (mounted) {
+        setState(() {
+          total = 0;
+          pending = null;
+          stopping = false;
+        });
+        if (queue.isEmpty) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('선택한 문제지를 모두 저장했어요.')));
+        }
+      }
+    }
+  }
+
+  Widget groupStatus() {
+    final current = remaining.first;
+    final active = total > 0;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (active)
+            LinearProgressIndicator(
+              value: (total - remaining.length + (progress ?? 0)) / total,
+            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  active
+                      ? '${current.name} · ${total - remaining.length + 1}/$total'
+                      : "${failed == current.examId ? '저장 실패 · ' : ''}${current.name}부터 ${remaining.length}회분 남음",
+                ),
+              ),
+              if (active)
+                TextButton(
+                  onPressed: stopping
+                      ? null
+                      : () => setState(() => stopping = true),
+                  child: Text(stopping ? '저장 후 중단' : '이번 회차까지만'),
+                )
+              else ...[
+                TextButton(
+                  onPressed: c.busy || pending != null
+                      ? null
+                      : () => downloadGroup(remaining),
+                  child: const Text('이어 받기'),
+                ),
+                IconButton(
+                  onPressed: () => setState(() => remaining = const []),
+                  tooltip: '선택 목록 닫기',
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> install(HannPaper paper, {required bool pick}) async {
     if (c.busy || pending != null) return;
     setState(() {
@@ -417,7 +543,7 @@ class _HannLibraryState extends State<HannLibrary> {
       failed = null;
     });
     try {
-      final files = await HannFiles.open();
+      final files = widget.files ?? await HannFiles.open();
       await c.addHannPaper(
         paper,
         files,
@@ -436,7 +562,12 @@ class _HannLibraryState extends State<HannLibrary> {
           ? '파일을 읽지 못했습니다. 회차와 등급이 맞는 공식 문제지 PDF를 선택해 주세요.'
           : '다운로드하지 못했어요. 연결과 저장 공간을 확인하거나 공식 자료실에서 직접 받아 PDF를 선택해 주세요.';
     } finally {
-      if (mounted) setState(() => pending = null);
+      if (mounted) {
+        setState(() {
+          pending = null;
+          remaining = remaining.where((p) => !c.bank.hasHannPaper(p)).toList();
+        });
+      }
     }
   }
 
@@ -462,7 +593,7 @@ class _HannLibraryState extends State<HannLibrary> {
     );
     if (confirmed != true || !mounted) return;
     try {
-      await c.removeHannPaper(paper, await HannFiles.open());
+      await c.removeHannPaper(paper, widget.files ?? await HannFiles.open());
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -539,6 +670,9 @@ class _HannLibraryState extends State<HannLibrary> {
             listenable: c,
             builder: (context, _) {
               final count = papers.where(c.bank.hasHannPaper).length;
+              final available = papers
+                  .where((p) => !p.imagesOnly && !c.bank.hasHannPaper(p))
+                  .toList();
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -554,12 +688,23 @@ class _HannLibraryState extends State<HannLibrary> {
                             selected: item == level,
                             onSelected: pending != null
                                 ? null
-                                : (_) => setState(() => level = item),
+                                : (_) => setState(() {
+                                    if (level != item) remaining = const [];
+                                    level = item;
+                                  }),
                           ),
                         Text('저장 $count / ${papers.length}회분'),
+                        if (available.isNotEmpty && remaining.isEmpty)
+                          TextButton(
+                            onPressed: c.busy || pending != null
+                                ? null
+                                : () => chooseGroup(available),
+                            child: const Text('여러 회차 받기'),
+                          ),
                       ],
                     ),
                   ),
+                  if (remaining.isNotEmpty) groupStatus(),
                   Expanded(
                     child: ListView.builder(
                       key: ValueKey(level),
@@ -570,7 +715,7 @@ class _HannLibraryState extends State<HannLibrary> {
                           return const Padding(
                             padding: EdgeInsets.only(bottom: 16),
                             child: Text(
-                              '국사편찬위원회 문제지를 한 번 저장하면 오프라인으로 풀 수 있어요. 기본 55회는 원본 JPG 50장이 필요합니다. 저장한 회차는 랜덤 모의고사에도 포함됩니다.\n사진 등은 원저작자에게 권리가 있습니다. 원문은 이 기기에서만 사용하며 학습 백업에 포함되지 않습니다.',
+                              '저장한 문제지는 오프라인 풀이와 랜덤 모의고사에 쓸 수 있어요. 기본 55회는 원본 JPG 50장을 선택하세요.\n사진 등은 원저작자에게 권리가 있습니다. 원문은 이 기기에서만 사용하며 학습 백업에 포함되지 않습니다.',
                               style: TextStyle(height: 1.55, fontSize: 14),
                             ),
                           );
@@ -724,6 +869,108 @@ class _HannBreakdown extends StatelessWidget {
             result['ids'].length)
           const Text('현재 기기에 있는 문제지만 집계했습니다.'),
       ],
+    );
+  }
+}
+
+/// Only unsaved PDFs appear. An image-only paper still uses the local picker.
+class _HannGroup extends StatefulWidget {
+  const _HannGroup(this.papers, this.priority);
+  final List<HannPaper> papers;
+  final List<int> priority;
+  @override
+  State<_HannGroup> createState() => _HannGroupState();
+}
+
+class _HannGroupState extends State<_HannGroup> {
+  late final priority = widget.papers
+      .where((p) => widget.priority.contains(p.round))
+      .toSet();
+  late final recent =
+      (widget.papers.toList()..sort((a, b) => b.round.compareTo(a.round))).take(
+        3,
+      );
+  late final selected = priority.isEmpty ? recent.toSet() : {...priority};
+
+  void choose(Iterable<HannPaper> papers) => setState(() {
+    selected
+      ..clear()
+      ..addAll(papers);
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final mb = selected.fold<int>(0, (sum, p) => sum + p.size) / 1000000;
+    return Scaffold(
+      appBar: AppBar(title: Text('${widget.papers.first.level} 문제지 선택')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          children: [
+            const Text(
+              '국사편찬위원회에서 선택한 PDF를 한 회씩 받습니다. 데이터 요금이 발생할 수 있어요. 이미 저장한 회차는 제외했어요.',
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              children: [
+                if (priority.isNotEmpty)
+                  ActionChip(
+                    onPressed: () => choose(priority),
+                    label: const Text('이어 풀기에 필요'),
+                  ),
+                if (widget.papers.length > 3)
+                  ActionChip(
+                    onPressed: () => choose(recent),
+                    label: const Text('최신 3회'),
+                  ),
+                ActionChip(
+                  onPressed: () => choose(widget.papers),
+                  label: const Text('전체 선택'),
+                ),
+                ActionChip(
+                  onPressed: () => choose(const []),
+                  label: const Text('선택 해제'),
+                ),
+              ],
+            ),
+            for (final paper in widget.papers)
+              CheckboxListTile(
+                key: ValueKey('select-${paper.examId}'),
+                value: selected.contains(paper),
+                title: Text(paper.name),
+                subtitle: Text(
+                  "${paper.meta['examDate']} · ${(paper.size / 1000000).toStringAsFixed(1)} MB",
+                ),
+                onChanged: (v) => setState(() {
+                  if (v == true) {
+                    selected.add(paper);
+                  } else {
+                    selected.remove(paper);
+                  }
+                }),
+              ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: FilledButton(
+            key: const ValueKey('download-selected'),
+            onPressed: selected.isEmpty
+                ? null
+                : () => Navigator.pop(
+                    context,
+                    widget.papers.where(selected.contains).toList(),
+                  ),
+            child: Text(
+              '${selected.length}회분 받기 · ${mb.toStringAsFixed(1)} MB',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

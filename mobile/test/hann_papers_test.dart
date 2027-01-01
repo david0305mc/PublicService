@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -16,6 +17,25 @@ class _Files extends HannFiles {
   _Files() : super(Directory.systemTemp);
   @override
   Future<bool> matches(File input, ExamDocument paper) async => true;
+}
+
+class _BatchFiles extends _Files {
+  final gate = Completer<bool>();
+  bool fail = false;
+  final requested = <int>[];
+  @override
+  Future<bool> install(
+    ExamDocument paper, {
+    required bool pick,
+    required void Function(double) progress,
+  }) async {
+    expect(pick, isFalse);
+    expect(paper.imagesOnly, isFalse);
+    requested.add((paper as HannPaper).round);
+    progress(.6);
+    if (fail) throw const HannFileError('연결 실패');
+    return gate.future;
+  }
 }
 
 void main() {
@@ -546,6 +566,90 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+  testWidgets(
+    'multi-paper selection excludes images, stops after current and resumes',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 760);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bundled);
+      final files = _BatchFiles();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.35)),
+            child: HannLibrary(
+              controller: c,
+              papers: catalog,
+              initialLevel: '기본',
+              files: files,
+              priority: const [77, 73],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('여러 회차 받기'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('2회분 받기'), findsOneWidget);
+      await tester.tap(find.text('전체 선택'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('14회분 받기'), findsOneWidget);
+      await tester.tap(find.text('선택 해제'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.byKey(const ValueKey('download-selected')),
+            )
+            .onPressed,
+        isNull,
+      );
+      await tester.tap(find.text('최신 3회'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('3회분 받기'), findsOneWidget);
+      await tester.tap(find.text('이어 풀기에 필요'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('download-selected')));
+      // AssetBundle loads use real IO even when the downloader is a fake.
+      Future<void> waitForAttempt(int count) async {
+        for (var i = 0; i < 150 && files.requested.length < count; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(files.requested, hasLength(count));
+        await tester.pumpAndSettle();
+      }
+
+      await waitForAttempt(1);
+      expect(files.requested, [77]);
+      await tester.tap(find.text('이번 회차까지만'));
+      await tester.pump();
+      files.gate.complete(true);
+      await tester.pumpAndSettle();
+      expect(find.text('저장 1 / 15회분'), findsOneWidget);
+      expect(files.requested, [77]);
+      expect(c.busy, isFalse);
+      files.fail = true;
+      await tester.tap(find.text('이어 받기'));
+      await waitForAttempt(2);
+      expect(files.requested, [77, 73]);
+      expect(find.text('저장 1 / 15회분'), findsOneWidget);
+      expect(find.text('이어 받기'), findsOneWidget);
+      files.fail = false;
+      await tester.tap(find.text('이어 받기'));
+      await waitForAttempt(3);
+      expect(files.requested, [77, 73, 73]);
+      expect(find.text('저장 2 / 15회분'), findsOneWidget);
+      expect(find.text('이어 받기'), findsNothing);
+      expect(c.busy, isFalse);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets('library fits narrow screens and preserves cancellation', (
     tester,
   ) async {
