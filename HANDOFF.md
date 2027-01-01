@@ -2811,3 +2811,27 @@
 
 - 원본 대조와 문항 경계 검사는 `scripts/verify-mobile-hann.py --pixels`로 수행했다. 각 회차 50문항 100점, 정답과 배점, 해설 개수, 영역과 자료 연결을 확인했다.
 - check.sh 통과. Flutter 1,737건 통과·2건 건너뜀, Node 159건 통과·기존 실패 7건, Python 653건 중 기존 실패 3건. 웹 고정 4,291개 일치. Dart 분석, Kotlin 컴파일과 Swift 타입 검사 통과. 9급 원본 전체 재생성, 실제 단말의 온라인 다운로드, 전문감수와 APK 빌드는 하지 않았다.
+
+## 한능검 기본 73·71·69·67·66·64·63·61·60·58·57회 (2027-01-01)
+
+기본 550문항에 선지 해설 2200개를 추가하고 기기 내 풀이를 지원한다. PDF 선택 수록 누계 37세트 1,850문항.
+기본 71회 25번은 초대장 속 씨름과 정답 그림 무동을 구분하도록 주제와 핵심 해설도 정정했다. 공식 정답과 배점, 기존 ID는 그대로다. 다음은 공식 문항별 이미지로 남은 기본 55회이다.
+
+국사편찬위원회 자료실과 기존 정답 원장을 대조했다. 원본과 사진은 저장소에서 제외하며 기기에 저장한 원문은 백업에 넣지 않는다. 원본·정답 SHA-256과 확인된 날짜, 공지, 배점, 해설 경로는 `mobile/content/hann-papers.json`에 있다. 미확인 시험일과 책형은 비워 두었다.
+
+| 회차 | 공식 자료실 | 정답 공지 또는 근거 |
+|---|---|---|
+| 73회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5268) | [공지](https://www.historyexam.go.kr/web/notice/list/4765) |
+| 71회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5263) | [공지](https://www.historyexam.go.kr/web/notice/list/4759) |
+| 69회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5261) | [공지](https://www.historyexam.go.kr/web/notice/list/4747) |
+| 67회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5258) | 자료실 정답표 |
+| 66회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5255) | [공지](https://www.historyexam.go.kr/web/notice/list/4732) |
+| 64회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5252) | 자료실 정답표 |
+| 63회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5248) | [공지](https://www.historyexam.go.kr/web/notice/list/4716) |
+| 61회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5246) | 자료실 정답표 |
+| 60회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5244) | 자료실 정답표 |
+| 58회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5241) | 자료실 정답표 |
+| 57회 기본 | [문제·정답](https://www.historyexam.go.kr/web/qbank/res/5239) | 자료실 정답표 |
+
+- 원본 대조와 문항 경계 검사는 `scripts/verify-mobile-hann.py --pixels`로 수행했다. 각 회차 50문항 100점, 정답과 배점, 해설 개수, 영역과 자료 연결을 확인했다.
+- check.sh 통과. Flutter 1,737건 통과·2건 건너뜀, Node 159건 통과·기존 실패 7건, Python 653건 중 기존 실패 3건. 웹 고정 4,291개 일치. 9급 원본 전체 재생성, 전문감수, 실기기 검사와 APK 빌드는 수행하지 않았다.

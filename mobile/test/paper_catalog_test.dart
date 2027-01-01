@@ -197,7 +197,7 @@ void main() {
     for (final sheet in sheets.where((g) => g['paperUrl'] != null)) {
       if (sheet['guideId'] != null || sheet['subject'] == '심화') continue;
       final notes = [for (final q in sheet['items']) q['notes'] as List?];
-      if (RegExp(r'제(55|75)회').hasMatch(sheet['exam'])) {
+      if (sheet['subject'] == '기본') {
         expect(notes, everyElement(hasLength(4)));
       } else if (sheet['agency'] != '경찰청' || notes.first == null) {
         expect(notes, everyElement(isNull));

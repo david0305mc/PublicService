@@ -10,7 +10,7 @@ CONTENT = Path(__file__).resolve().parents[1] / 'mobile/content'
 # Advanced rounds whose five choices all have their own explanation.
 NOTED = set(range(57, 77))
 # Basic rounds with the same detail, four choices each.
-NOTED_BASIC = {75, 55}
+NOTED_BASIC = {55, 57, 58, 60, 61, 63, 64, 66, 67, 69, 71, 73, 75}
 # Served question by question on the official practice pages, so there are no page numbers.
 ONLINE = {'55'}
 NOTED_POLICE = {140811, 140531, 140237, 140028, 139902, 139716, 134406, 131517}

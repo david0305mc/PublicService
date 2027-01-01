@@ -36,7 +36,7 @@ void main() {
       );
       expect(
         catalog.where((p) => p.basic).map((p) => p.round),
-        containsAll([79, 77]),
+        [79, 77, 75, 73, 71, 69, 67, 66, 64, 63, 61, 60, 58, 57],
       );
       expect(
         bank.questions.length,
