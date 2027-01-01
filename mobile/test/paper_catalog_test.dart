@@ -131,6 +131,8 @@ void main() {
       '조경학': '12323121312443343342',
       '조림학': '41142113332344322442',
       '임업경영학': '44313314142121323214',
+      '지방자치론': '34212424421331143124',
+      '지방세법': '44112224212333133243',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -298,6 +300,8 @@ void main() {
     '조경학',
     '조림학',
     '임업경영학',
+    '지방자치론',
+    '지방세법',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
