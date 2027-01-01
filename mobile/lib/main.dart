@@ -36,6 +36,7 @@ part 'practice_views.dart';
 part 'phone_reader.dart';
 part 'question_text.dart';
 part 'hann_views.dart';
+part 'hann_practice.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

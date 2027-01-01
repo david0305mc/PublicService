@@ -128,3 +128,76 @@ extension HannStudy on StudyController {
     return uses(activeMock) || uses(session);
   }
 }
+
+enum HannPracticeFilter {
+  all('전체 문제'),
+  newOnly('안 푼 문제'),
+  wrong('최근 오답'),
+  saved('즐겨찾기');
+
+  const HannPracticeFilter(this.label);
+  final String label;
+}
+
+/// A short, untimed set from either the library selection or my history track.
+/// Never count automatic credits as practice or evidence of mastery.
+class HannPracticePool {
+  HannPracticePool(
+    Iterable<Question> candidates,
+    String profile,
+    HannPracticeFilter filter,
+    StudyController controller,
+  ) {
+    final stars = controller.bookmarks.toSet();
+    for (final q in candidates) {
+      final era = q.data['unit'];
+      if (!isHannProfile(profile) ||
+          q.data['profileId'] != profile ||
+          !q.official ||
+          q.autoCredit ||
+          q.key.isEmpty ||
+          !HannPaper.eras.containsValue(era)) {
+        continue;
+      }
+      final progress = controller.progress[q.id];
+      final include = switch (filter) {
+        HannPracticeFilter.all => true,
+        HannPracticeFilter.newOnly => progress == null,
+        HannPracticeFilter.wrong => progress?['correct'] == false,
+        HannPracticeFilter.saved => stars.contains(q.id),
+      };
+      if (include) (groups[era as String] ??= []).add(q);
+    }
+  }
+  final groups = <String, List<Question>>{};
+  int count(Set<String> eras) => groups.entries
+      .where((e) => eras.isEmpty || eras.contains(e.key))
+      .fold(0, (sum, e) => sum + e.value.length);
+
+  /// Rotate through selected eras, then through papers within each era.
+  List<Question> draw(Set<String> eras, int count, {Random? random}) {
+    final dice = random ?? Random();
+    final rows = <List<List<Question>>>[];
+    for (final entry in groups.entries) {
+      if (eras.isNotEmpty && !eras.contains(entry.key)) continue;
+      final papers = <String, List<Question>>{};
+      for (final q in entry.value) {
+        (papers[q.data['examId'] as String] ??= []).add(q);
+      }
+      rows.add(
+        [for (final paper in papers.values) paper..shuffle(dice)]
+          ..shuffle(dice),
+      );
+    }
+    rows.shuffle(dice);
+    final result = <Question>[];
+    while (result.length < count && rows.isNotEmpty) {
+      final row = rows.removeAt(0);
+      final paper = row.removeAt(0);
+      result.add(paper.removeLast());
+      if (paper.isNotEmpty) row.add(paper);
+      if (row.isNotEmpty) rows.add(row);
+    }
+    return result;
+  }
+}

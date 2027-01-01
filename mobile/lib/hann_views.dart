@@ -894,8 +894,17 @@ class _HannBreakdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final groups = <String, List<bool>>{};
+    var credits = 0;
     for (final id in result['ids'] as List) {
-      final unit = bank.byId[id]?.data['unit'];
+      final question = bank.byId[id];
+      if (question == null || question.revision != result['revisions'][id]) {
+        continue;
+      }
+      if (question.autoCredit) {
+        credits++;
+        continue;
+      }
+      final unit = question.data['unit'];
       if (unit is String) {
         (groups[unit] ??= []).add(result['results'][id]['correct'] == true);
       }
@@ -915,9 +924,10 @@ class _HannBreakdown extends StatelessWidget {
                 '${answers.where((v) => v).length}/${answers.length}',
               ),
             ),
-        if (groups.values.fold<int>(0, (n, g) => n + g.length) !=
+        if (credits > 0) Text('전원 정답 $credits문항은 점수에 반영하고 시대별 정답률에서는 제외했습니다.'),
+        if (groups.values.fold<int>(credits, (n, g) => n + g.length) !=
             result['ids'].length)
-          const Text('현재 기기에 있는 문제지만 집계했습니다.'),
+          const Text('기기에 있고 채점 기준이 같은 문항만 집계했습니다.'),
       ],
     );
   }

@@ -247,6 +247,15 @@ extension _CatalogViews on _HomeState {
                     ...rows,
                     if (history) ...[
                       _HannEntry(controller: c),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.shuffle),
+                        label: const Text('선택한 회차로 시대별 연습'),
+                        onPressed: c.busy
+                            ? null
+                            : () => chooseHannPractice(
+                                papers.expand((p) => p.questions),
+                              ),
+                      ),
                       Card(
                         margin: const EdgeInsets.symmetric(vertical: 8),
                         child: ListTile(

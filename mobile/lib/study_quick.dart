@@ -10,6 +10,7 @@ extension QuickStudy on StudyController {
       .where(
         (q) =>
             q.official &&
+            !q.autoCredit &&
             q.key.isNotEmpty &&
             q.data['voided'] != true &&
             q.data['partialReview'] != true &&

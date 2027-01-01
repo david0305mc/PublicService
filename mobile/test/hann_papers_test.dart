@@ -152,6 +152,88 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 3)));
   }
   test(
+    'history era drill balances papers and uses only the requested progress',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.configureExam('hann-advanced', ['hann']);
+      expect(c.quickPool, hasLength(1249));
+      expect(c.quickPool.any((q) => q.autoCredit), isFalse);
+      HannPracticePool pool(
+        HannPracticeFilter filter, {
+        String profile = 'hann-advanced',
+      }) => HannPracticePool(bank.questions, profile, filter, c);
+      final all = pool(HannPracticeFilter.all);
+      expect(all.count({}), 1249);
+      expect(
+        pool(HannPracticeFilter.all, profile: 'hann-basic').count({}),
+        750,
+      );
+      final sample = all.draw({'고려', '조선'}, 20, random: Random(0));
+      expect(sample.where((q) => q.data['unit'] == '고려'), hasLength(10));
+      expect(sample.where((q) => q.data['unit'] == '조선'), hasLength(10));
+      for (final era in ['고려', '조선']) {
+        expect(
+          sample
+              .where((q) => q.data['unit'] == era)
+              .map((q) => q.data['examId'])
+              .toSet(),
+          hasLength(10),
+        );
+      }
+      expect(all.draw({}, 2000).map((q) => q.id).toSet(), hasLength(1249));
+      final q = sample.first;
+      await c.star(q.id);
+      expect(pool(HannPracticeFilter.saved).draw({}, 5).single.id, q.id);
+      await c.start([q], mode: 'quick');
+      await c.answer(q, (q.key.first + 1) % 5, 'unsure');
+      expect(pool(HannPracticeFilter.wrong).draw({}, 5).single.id, q.id);
+      expect(pool(HannPracticeFilter.newOnly).count({}), 1248);
+      await c.start([q], mode: 'quick');
+      await c.answer(q, q.key.first, 'sure');
+      expect(pool(HannPracticeFilter.wrong).count({}), 0);
+      expect(
+        bank.byId['hann-64-advanced-37']!.choiceNotes[1],
+        contains('민족 협동 전선'),
+      );
+      expect(bank.byId['hann-64-advanced-37']!.choiceNotes[2], contains('부민관'));
+      expect(bank.byId['hann-55-basic-16']!.data['unit'], '선사·고대');
+      expect(bank.byId['hann-69-basic-34']!.data['unit'], '일제 강점기');
+    },
+  );
+
+  testWidgets('history home selects an era without starting a timed mock', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(340, 740);
+    addTearDown(tester.view.reset);
+    final c = await StudyController.load(MemoryStorage(), bundled);
+    await c.configureExam('hann-advanced', ['hann']);
+    await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
+    await tester.pumpAndSettle();
+    Future<void> tap(String name) async {
+      final button = find.text(name);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+    }
+
+    await tap('시대별 연습');
+    await tap('최근 오답');
+    expect(find.textContaining('조건에 맞는 문항이 없습니다.'), findsOneWidget);
+    await tap('안 푼 문제');
+    await tap('고려 17');
+    await tap('5문항');
+    await tap('17문항 중 5문항 풀기');
+    expect(c.sessionQuestions, hasLength(5));
+    expect(c.sessionQuestions.every((q) => q.data['unit'] == '고려'), isTrue);
+    expect(c.session!['mode'], 'quick');
+    expect(c.activeMock, isNull);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+  test(
     'official PDFs are optional and never collide with bundled packs',
     () async {
       expect(
@@ -287,6 +369,35 @@ void main() {
       }
     },
   );
+
+  testWidgets('corrected credit counts toward points only in era feedback', (
+    tester,
+  ) async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    final mock = bank.timedExams.singleWhere(
+      (e) => e.questions.first.data['examId'] == 'hann-advanced-63',
+    );
+    await c.startMock(mock);
+    await c.finishMock();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MockResultScreen(
+          controller: c,
+          result: Map<String, dynamic>.from(c.mockHistory.last),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final tile = find.text('시대별 정답률');
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('전원 정답 1문항은'), findsOneWidget);
+    expect(find.text('0/6'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   test('practice images are reordered and verified before decoding', () async {
     final folder = await Directory.systemTemp.createTemp('hann-images');

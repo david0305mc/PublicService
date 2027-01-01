@@ -447,7 +447,12 @@ extension _HomeLibraryViews on _HomeState {
               spacing: 10,
               children: [
                 Expanded(
-                  child: secondary('한 과목만', () => quickV2(oneSubject: true)),
+                  child: isHannProfile(c.examTrack?['id'])
+                      ? secondary(
+                          '시대별 연습',
+                          () => chooseHannPractice(c.quickPool),
+                        )
+                      : secondary('한 과목만', () => quickV2(oneSubject: true)),
                 ),
                 Expanded(child: secondary('문제 고르기', library)),
               ],
