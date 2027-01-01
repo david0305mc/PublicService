@@ -33,3 +33,9 @@ replace('mobile/lib/login_screen.dart', 'final showGoogle =\n        !kIsWeb && 
 replace('mobile/lib/login_screen.dart', '학습을 시작할 방법을 선택해 주세요.', '학습 기록은 이 기기에 저장됩니다.')
 replace('mobile/lib/my_page.dart', 'if (!(sync?.active ?? false) && !google)', 'if ((GoogleAccountScope.maybeOf(context)?.supported ?? false) && !google)')
 replace('mobile/lib/google_account.dart', "import 'package:flutter/foundation.dart';\n", '')
+
+# This offline package has no account, server sync or direct APK updates on Play installs.
+replace('mobile/android/app/src/main/AndroidManifest.xml', '<application', '<application android:allowBackup="false"')
+replace('mobile/lib/privacy_links.dart', "smart-gichul-privacy/';", "smart-gichul-privacy/note.html';")
+replace('mobile/lib/privacy_links.dart', 'smart-gichul-privacy/delete-account.html', 'smart-gichul-privacy/note.html#delete')
+replace('mobile/lib/privacy_links.dart', '계정·데이터 삭제 요청', '학습 기록 삭제 안내')
