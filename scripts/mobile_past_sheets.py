@@ -22,6 +22,8 @@ POLICE = {
 # year, session, exam day, paper post, final key post, day the final key was posted.
 POLICE_NINE = [
     (2021, 2, '2021-08-21', 5506, 5507, '2021-08-23'),
+    (2021, 1, '2021-03-06', 5460, 5454, '2021-03-08'),
+    (2020, 2, '2020-09-19', 5433, 5434, '2020-09-21'),
 ]
 NINE_BOARD = 'https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId='
 NINE_SUBJECTS = {'한국사': '한국사', '영어': '영어', '형법': '형법', '형소법': '형사소송법',
