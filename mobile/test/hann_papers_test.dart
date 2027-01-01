@@ -288,7 +288,7 @@ void main() {
           expect(q.explanation, isNotEmpty);
           final layout = q.hannLayout!;
           expect(q.preview, contains(paper.name));
-          expect(layout.lines.length, anyOf(1, q.options.length + 1));
+          expect(layout.lines.length, q.options.length + 1);
           expect(q.presentation.choices, hasLength(layout.lines.length - 1));
           expect(q.data, isNot(contains('layout')));
           for (final piece in [
@@ -625,6 +625,89 @@ void main() {
     },
   );
 
+  testWidgets(
+    'open practice and bookmarks recover both missing levels without losing answers',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 900);
+      addTearDown(tester.view.reset);
+      final storage = MemoryStorage();
+      final owner = await StudyController.load(storage, bank);
+      await owner.configureExam('hann-basic', ['hann']);
+      final questions = [
+        for (final id in [
+          'hann-79-basic-1',
+          'hann-79-basic-2',
+          'hann-69-advanced-5',
+          'hann-57-basic-3',
+        ])
+          bank.byId[id]!,
+      ];
+      await owner.start(questions, label: '내 연습');
+      await owner.answer(questions.first, questions.first.key.single, 'sure');
+      await owner.next();
+      for (final q in questions) {
+        await owner.star(q.id);
+      }
+      final c = await StudyController.load(storage, bundled);
+      expect(c.canResume, isFalse);
+      expect(c.missingHannPapers(c.bookmarks), {
+        '기본': [79, 57],
+        '심화': [69],
+      });
+      expect(
+        c.missingHannPapers([
+          'hann-56-basic-1',
+          'hann-60-advanced-0',
+          'hann-79-basic-51',
+          'other-69-advanced-1',
+          null,
+        ]),
+        isEmpty,
+      );
+      await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
+      await tester.pumpAndSettle();
+      Future<void> touch(Finder f) async {
+        await tester.ensureVisible(f);
+        await tester.pumpAndSettle();
+        await tester.tap(f);
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('이 기기에 없는 문제지 · 기본 79·57회'), findsOneWidget);
+      expect(find.text('이 기기에 없는 문제지 · 심화 69회'), findsOneWidget);
+      final add = find.text('기본 문제지 추가');
+      await tester.ensureVisible(add);
+      await tester.pumpAndSettle();
+      await tester.tap(add);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      final view = tester.widget<HannLibrary>(find.byType(HannLibrary));
+      expect(view.initialLevel, '기본');
+      expect(view.priority, [79, 57]);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await touch(find.byType(NavigationDestination).at(3));
+      await touch(find.text('즐겨찾기 0 · 미저장 3회분'));
+      expect(find.text('즐겨찾기가 비어 있어요'), findsNothing);
+      expect(find.text('심화 문제지 추가'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.runAsync(() async {
+        final files = _BatchFiles()..gate.complete(true);
+        for (final p in questions.map((q) => q.hannPaper!).toSet()) {
+          await c.addHannPaper(p, files, pick: false, progress: (_) {});
+        }
+      });
+      expect(c.canResume, isTrue);
+      expect(c.session!['index'], 1);
+      expect(c.session!['answers'], owner.session!['answers']);
+      expect(c.missingHannPapers(c.bookmarks), isEmpty);
+      expect(c.examTrack!['id'], 'hann-basic');
+      expect(c.sessionQuestions.map((q) => q.id), questions.map((q) => q.id));
+      expect(c.usingHannPaper(questions.last.hannPaper!), isTrue);
+      expect(tester.takeException(), isNull);
+    },
+  );
   test('backup identifies missing papers across levels and recovers the paused mock', () async {
     for (final basic in [true, false]) {
       final store = MemoryStorage();
@@ -710,7 +793,7 @@ void main() {
         bank.byId['hann-79-advanced-6']!.presentation.choices,
         hasLength(5),
       );
-      expect(bank.byId['hann-79-basic-16']!.presentation.choices, isEmpty);
+      expect(bank.byId['hann-79-basic-16']!.presentation.choices, hasLength(4));
       final horizontal = bank.byId['hann-77-basic-2']!.hannLayout!.lines.skip(
         1,
       );
@@ -718,6 +801,76 @@ void main() {
       final offsets = horizontal.map((e) => e.first.first).toList();
       expect(offsets, orderedEquals([...offsets]..sort()));
       await tester.pumpWidget(const SizedBox());
+    },
+  );
+  testWidgets(
+    'all nine classroom scenes retain the full illustration and selectable printed replies',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 720);
+      addTearDown(tester.view.reset);
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+        HannFiles.channel,
+        (call) async => base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAE0lEQVR4nGP8//8/AxgwQSgUFgBUJAMDB977AAAAAABJRU5ErkJggg==',
+        ),
+      );
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+      );
+      final c = await StudyController.load(MemoryStorage(), bank);
+      const items = {
+        79: 16,
+        77: 8,
+        71: 18,
+        69: 6,
+        64: 25,
+        63: 13,
+        60: 20,
+        58: 16,
+        57: 13,
+      };
+      var lines = 0;
+      for (final entry in items.entries) {
+        final q = bank.byId['hann-${entry.key}-basic-${entry.value}']!;
+        final rect = q.hannPaper!.regions(entry.value).single;
+        expect(q.hannLayout!.end, rect[4] - rect[2]);
+        expect(q.presentation.choices, hasLength(4));
+        for (final block in q.hannLayout!.lines.skip(1)) {
+          expect(block.length, inInclusiveRange(2, 4));
+          lines += block.length;
+        }
+        await c.start([q]);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: MediaQuery(
+              data: const MediaQueryData(textScaler: TextScaler.linear(1.7)),
+              child: Reader(controller: c),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(ValueKey('${q.id}:material')), findsOneWidget);
+        expect(find.text(q.explanation), findsNothing);
+        final pick = find.byKey(ValueKey('practice-option-${q.key.single}'));
+        await tester.scrollUntilVisible(
+          pick,
+          160,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(ValueKey('${q.id}:option:${q.key.single}')),
+          findsOneWidget,
+        );
+        await tester.tap(pick);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      }
+      expect(lines, 99);
     },
   );
   testWidgets(

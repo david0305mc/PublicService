@@ -460,27 +460,47 @@ class _RestoreHann extends StatelessWidget {
     final missing = controller.missingHannRounds(run);
     if (missing.isEmpty) return const SizedBox.shrink();
     final level = run['profile'] == 'hann-basic' ? '기본' : '심화';
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text('이 기기에 없는 문제지 · $level ${missing.join("·")}회'),
-        TextButton.icon(
-          icon: const Icon(Icons.download_for_offline_outlined),
-          label: const Text('빠진 문제지 추가'),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => HannLibrary(
-                controller: controller,
-                initialLevel: level,
-                priority: missing,
-              ),
-            ),
-          ),
+    return _HannRecovery(controller: controller, missing: {level: missing});
+  }
+}
+
+class _HannRecovery extends StatelessWidget {
+  const _HannRecovery({required this.controller, required this.missing});
+  final StudyController controller;
+  final Map<String, List<int>> missing;
+  static void open(
+    BuildContext context,
+    StudyController controller,
+    MapEntry<String, List<int>> item,
+  ) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => HannLibrary(
+          controller: controller,
+          initialLevel: item.key,
+          priority: item.value,
         ),
-      ],
+      ),
     );
   }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (final item in missing.entries) ...[
+        Text('이 기기에 없는 문제지 · ${item.key} ${item.value.join("·")}회'),
+        TextButton.icon(
+          icon: const Icon(Icons.download_for_offline_outlined),
+          label: Text(missing.length > 1 ? '${item.key} 문제지 추가' : '빠진 문제지 추가'),
+          onPressed: controller.busy
+              ? null
+              : () => open(context, controller, item),
+        ),
+      ],
+    ],
+  );
 }
 
 class HannLibrary extends StatefulWidget {
@@ -507,7 +527,8 @@ class _HannLibraryState extends State<HannLibrary> {
       : Future.value(widget.papers!);
   StudyController get c => widget.controller;
   late String level =
-      widget.initialLevel ?? (c.examTrack?['id'] == 'hann-basic' ? '기본' : '심화');
+      widget.initialLevel ??
+      (c.state['settings']['trackId'] == 'hann-basic' ? '기본' : '심화');
   String? pending;
   double? progress;
   String? failed;

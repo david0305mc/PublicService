@@ -59,8 +59,6 @@ class HannLayout {
     return r - l > 3 * (b - t);
   }
 
-  bool get embeddedChoices => lines.length == 1;
-
   /// Use the widest available gap without cutting a printed word. If the
   /// word itself exceeds the available space, the view fits just that word.
   static Iterable<int> breaks(List<int> line, double available) sync* {
@@ -166,7 +164,7 @@ class HannPaper extends ExamDocument {
         throw FormatException('$name $n번 해설을 확인해 주세요.');
       }
       final layout = HannLayout(rows[i] as List);
-      if (!layout.embeddedChoices && layout.lines.length != count + 1) {
+      if (layout.lines.length != count + 1) {
         throw FormatException('$name $n번 보기 수를 확인해 주세요.');
       }
       return <String, dynamic>{
@@ -195,7 +193,7 @@ class HannPaper extends ExamDocument {
         'preview': '$name $n번 · ${layout.kind}',
         'text':
             '${layout.kind}\n${item['topic']}\n$summary\n${(item['notes'] as List).join("\n")}',
-        'answerLabelsOnly': layout.embeddedChoices,
+        'answerLabelsOnly': false,
         'structured': true,
         'optionsHtml': List.generate(count, (j) => '${j + 1}'),
         'bodyHtml': '', 'hannPaper': this,

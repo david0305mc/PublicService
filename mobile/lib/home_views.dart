@@ -226,6 +226,11 @@ extension _HomeLibraryViews on _HomeState {
     final minutes = c.reviewMinutes(batch.length);
     final current = c.session;
     final resume = current != null && c.canResume;
+    final missing = current != null && !resume
+        ? c.missingHannPapers(current['ids'] as List)
+        : const <String, List<int>>{};
+    final needsBasic =
+        c.state['settings']['trackId'] == 'hann-basic' && c.examTrack == null;
     final currentQuestion = resume ? c.bank.byId[current['ids'].first] : null;
     final otherExam =
         currentQuestion != null && !c.matchesMyExam(currentQuestion);
@@ -462,6 +467,7 @@ extension _HomeLibraryViews on _HomeState {
       ),
       const SizedBox(height: 12),
       homeStats(now),
+      if (needsBasic && !missing.containsKey('기본')) _HannEntry(controller: c),
       if (current != null) ...[
         const SizedBox(height: 12),
         Card(
@@ -472,6 +478,8 @@ extension _HomeLibraryViews on _HomeState {
                 ? null
                 : resume
                 ? openReader
+                : missing.isNotEmpty
+                ? () => _HannRecovery.open(context, c, missing.entries.first)
                 : library,
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -510,12 +518,16 @@ extension _HomeLibraryViews on _HomeState {
                   Text(
                     resume
                         ? '${(current['answers'] as Map).length}/${current['ids'].length}문제 풀이 · ${current['index'] + 1}번 문항'
+                        : missing.isNotEmpty
+                        ? '문제지를 다시 추가하면 저장된 답안으로 이어 풀 수 있어요.'
                         : '자료가 변경됐어요. 시험지에서 새로 시작해 주세요.',
                     style: const TextStyle(
                       color: Color(0xFF52665F),
                       fontSize: 13,
                     ),
                   ),
+                  if (missing.isNotEmpty)
+                    _HannRecovery(controller: c, missing: missing),
                   if (resume) ...[
                     const SizedBox(height: 8),
                     LinearProgressIndicator(

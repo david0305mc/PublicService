@@ -103,20 +103,55 @@ extension HannBank on QuestionBank {
 
 extension HannStudy on StudyController {
   /// Backup files keep IDs and answers, never the original question papers.
-  List<int> missingHannRounds(Map? run) {
-    if (run == null || !isHannProfile(run['profile'])) return const [];
-    final level = run['profile'] == 'hann-basic' ? 'basic' : 'advanced';
-    final rounds = <int>{};
-    for (final id in run['ids'] as List) {
-      if (bank.byId.containsKey(id) || id is! String) continue;
-      final parts = id.split('-');
-      if (parts.length != 4 || parts.first != 'hann' || parts[2] != level) {
+  Map<String, List<int>> missingHannPapers(Iterable<dynamic> ids) {
+    // A regular drill can span both levels and has no mock profile.
+    final missing = <String, Set<int>>{};
+    for (final id in ids) {
+      if (id is! String ||
+          !id.startsWith('hann-') ||
+          bank.byId.containsKey(id)) {
         continue;
       }
-      final n = int.tryParse(parts[1]);
-      if (n != null && n >= 55 && n <= 79) rounds.add(n);
+      final parts = id.split('-');
+      if (parts.length != 4) continue;
+      final round = int.tryParse(parts[1]);
+      final number = int.tryParse(parts[3]);
+      if (round == null || number == null || number < 1 || number > 50) {
+        continue;
+      }
+      if (parts[2] == 'basic' &&
+          const {
+            79,
+            77,
+            75,
+            73,
+            71,
+            69,
+            67,
+            66,
+            64,
+            63,
+            61,
+            60,
+            58,
+            57,
+            55,
+          }.contains(round)) {
+        (missing['기본'] ??= {}).add(round);
+      } else if (parts[2] == 'advanced' && round >= 57 && round <= 79) {
+        (missing['심화'] ??= {}).add(round);
+      }
     }
-    return rounds.toList()..sort((a, b) => b.compareTo(a));
+    return {
+      for (final entry in missing.entries)
+        entry.key: entry.value.toList()..sort((a, b) => b.compareTo(a)),
+    };
+  }
+
+  List<int> missingHannRounds(Map? run) {
+    if (run == null || !isHannProfile(run['profile'])) return const [];
+    final level = run['profile'] == 'hann-basic' ? '기본' : '심화';
+    return missingHannPapers(run['ids'] as List)[level] ?? const [];
   }
 
   bool usingHannPaper(HannPaper paper) {

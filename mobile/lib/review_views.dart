@@ -173,6 +173,22 @@ extension _ReviewViews on _HomeState {
     final r = revisions;
     final plan = _ReviewPlan(c, r, DateTime.now());
     final today = r.mode == _ReviewMode.today;
+    final myLevel = r.exam == null && !r.allExams && c.hasExam
+        ? c.examTrack!['id']
+        : null;
+    final missing =
+        r.search.text.trim().isEmpty &&
+            (r.exam == null || r.exam == examGroup('hann')) &&
+            (myLevel == null || isHannProfile(myLevel))
+        ? c.missingHannPapers(c.bookmarks)
+        : <String, List<int>>{};
+    if (myLevel != null) missing.remove(myLevel == 'hann-basic' ? '심화' : '기본');
+    if (r.subject != null) {
+      if (r.subject != 'hann-basic-history') missing.remove('기본');
+      if (r.subject != 'hann-history') missing.remove('심화');
+    }
+    final lost = missing.values.fold<int>(0, (n, v) => n + v.length);
+    final recover = r.mode == _ReviewMode.starred && lost > 0;
     void choose(_ReviewMode mode, {int day = 0}) => updateView(() {
       r.select(mode, offset: day);
       r.top();
@@ -258,7 +274,9 @@ extension _ReviewViews on _HomeState {
                 strip([
                   for (final mode in _ReviewMode.values)
                     chip(
-                      '${mode.title} ${plan.groups[mode]!.length}',
+                      mode == _ReviewMode.starred && lost > 0
+                          ? '${mode.title} ${plan.groups[mode]!.length} · 미저장 $lost회분'
+                          : '${mode.title} ${plan.groups[mode]!.length}',
                       r.mode == mode && r.day == 0,
                       () => choose(mode),
                     ),
@@ -278,7 +296,9 @@ extension _ReviewViews on _HomeState {
                       ),
                   ]),
                 const SizedBox(height: 10),
-                if (plan.pool.isEmpty) emptyReview(plan) else reviewStart(plan),
+                if (recover) _HannRecovery(controller: c, missing: missing),
+                if (plan.pool.isEmpty && !recover) emptyReview(plan),
+                if (plan.pool.isNotEmpty) reviewStart(plan),
                 if (today && plan.hasProgress)
                   reviewWeek(plan, (i) => choose(_ReviewMode.today, day: i)),
                 if (plan.pool.isNotEmpty)

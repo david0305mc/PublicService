@@ -48,8 +48,12 @@ def audit(row, sheets):
         check(all(type(v) is int for v in (y,z,kind)) and kind in range(6), key, j, 'layout')
         check(z-y > 24 or str(j) in row.get('shared', {}), key, j, 'missing material')
         check(0 < y < z <= height, key, j, y, z)
-        check((len(choices)==(4 if level=='기본' else 5) and z<height) or
-              (not choices and z==height), key, j, 'option count')
+        # In the classroom cartoons the four answers are part of the scene.
+        # Keep the scene intact and show each speech bubble again at reading size.
+        dialogue = level=='기본' and (n,j) in {
+            (79,16),(77,8),(71,18),(69,6),(64,25),(63,13),(60,20),(58,16),(57,13)}
+        check(len(choices)==(4 if level=='기본' else 5) and
+              (z==height)==dialogue, key, j, 'option count')
         if isinstance(stem, dict):
             check(set(stem)=={'stem','passage'},key,j,'unexpected layout')
             passage,stem=stem['passage'],stem['stem']
@@ -66,6 +70,15 @@ def audit(row, sheets):
         boxes = []
         for ix, block in enumerate([stem, *choices]):
             check(block, key, j, ix)
+            if ix and dialogue:
+                check(not tiles and 2<=len(block)<=4, key,j,ix,'speech')
+                previous = None
+                a,t,b,u=min(i[0] for i in block),block[0][1],max(i[2] for i in block),block[-1][3]
+                for idx,(l,top,r,bot) in enumerate(boxes):
+                    # Each row is read left-to-right, then top-to-bottom.
+                    check((b<=width and a>=r and t<bot and u>top) if idx//2==(ix-1)//2
+                          else t>=bot, key,j,ix,'speech order')
+                boxes.append((a,t,b,u))
             if ix and tiles:
                 check(len(block)==4 and all(type(x) is int for x in block),key,j,ix,'tile')
                 for l,t,r,b in boxes:
@@ -78,7 +91,7 @@ def audit(row, sheets):
                 check(all(type(v) is int for v in line) and
                       0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height and y2-y1>8,
                       key, j, ix, 'line', line)
-                check((y2<=y if ix==0 else y1>=z), key, j, ix, 'bounds')
+                check((y2<=y if ix==0 else y1>=(y if dialogue else z)), key, j, ix, 'bounds')
                 check([x1, *gaps, x2] == sorted(set([x1, *gaps, x2])), key, j, ix, 'wrapping')
                 if previous:
                     check(y1>=previous[3] or
