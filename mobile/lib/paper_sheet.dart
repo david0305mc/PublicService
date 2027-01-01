@@ -82,7 +82,11 @@ List<Widget> _choiceNotes(List? notes) => [
 ];
 
 class PaperSheet extends StatefulWidget {
-  const PaperSheet({super.key, required this.guide, this.public = false});
+  const PaperSheet({super.key, required this.guide, this.public = false})
+    : _retry = null;
+  const PaperSheet._retrying(this.guide, this.public, this._retry);
+
+  final List<int>? _retry;
   final ExamGuideData guide;
   final bool public;
   @override
@@ -93,9 +97,10 @@ class _PaperSheetState extends State<PaperSheet> {
   ExamGuideData get guide => widget.guide;
   late final items = (guide['items'] as List).cast<ExamGuideData>();
   late final byNumber = {for (final q in items) q['number'] as int: q};
-  late final numbers = widget.public
+  late final paperNumbers = widget.public
       ? (guide['publicNumbers'] as List).cast<int>()
       : byNumber.keys.toList();
+  late final numbers = widget._retry ?? paperNumbers;
   final answers = <int, int>{};
   final scroll = ScrollController();
   bool submitted = false;
@@ -180,9 +185,11 @@ class _PaperSheetState extends State<PaperSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final visible = mistakes
+    final wrong = submitted
         ? numbers.where((n) => !correct(n)).toList()
-        : blanks ?? numbers;
+        : const <int>[];
+    final visible = mistakes ? wrong : blanks ?? numbers;
+    final retrying = widget._retry != null;
     final right = numbers.where(correct);
     final requiredAnswers = numbers
         .where((n) => byNumber[n]!['answer'] != '*')
@@ -195,7 +202,9 @@ class _PaperSheetState extends State<PaperSheet> {
         ? ''
         : (widget.public ? '공채 ' : '경채 ');
     return Scaffold(
-      appBar: AppBar(title: Text("$track${guide['subject']} 답안지")),
+      appBar: AppBar(
+        title: Text("$track${guide['subject']} ${retrying ? '오답 연습' : '답안지'}"),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -233,9 +242,15 @@ class _PaperSheetState extends State<PaperSheet> {
                       children: [
                         Text(guide['exam']),
                         if (history && submitted) report(),
+                        if (retrying)
+                          Text(
+                            '틀리거나 건너뛴 ${numbers.length}문항만 채점합니다. 뒤로 가면 처음 결과를 볼 수 있어요.',
+                          ),
                         if (blanks != null)
                           Text(
-                            '미응답으로 모은 ${blanks!.length}문항 · 전체 답안 기준으로 채점합니다.',
+                            retrying
+                                ? '미응답으로 모은 ${blanks!.length}문항 · 오답 연습 전체를 채점합니다.'
+                                : '미응답으로 모은 ${blanks!.length}문항 · 전체 답안 기준으로 채점합니다.',
                           ),
                         if (history &&
                             guide['paperUrl'] == null &&
@@ -252,7 +267,7 @@ class _PaperSheetState extends State<PaperSheet> {
                                 _SourceLink('이의 심사 결과', guide['reviewUrl']),
                             ],
                           ),
-                        if (guide['autoCredit'] == true)
+                        if (!retrying && guide['autoCredit'] == true)
                           const Text('42번은 문항 오류로 전원 정답 처리합니다.'),
                         const Text(
                           '공식 문제지의 번호에 맞춰 답을 선택하세요. 화면을 닫으면 답안이 사라집니다.',
@@ -268,7 +283,7 @@ class _PaperSheetState extends State<PaperSheet> {
                   final n = visible[index - 1];
                   final q = byNumber[n]!;
                   final label =
-                      "${widget.public ? numbers.indexOf(n) + 1 : n}번";
+                      "${widget.public ? paperNumbers.indexOf(n) + 1 : n}번";
                   final notes = q['notes'] as List?;
                   if (q['answer'] == '*') {
                     return ListTile(
@@ -356,9 +371,8 @@ class _PaperSheetState extends State<PaperSheet> {
                 spacing: 8,
                 alignment: WrapAlignment.center,
                 children: [
-                  if (history &&
-                      (blanks != null ||
-                          (answers.isNotEmpty && skippedNumbers.isNotEmpty)))
+                  if (blanks != null ||
+                      (answers.isNotEmpty && skippedNumbers.isNotEmpty))
                     TextButton(
                       onPressed: () {
                         scroll.jumpTo(0);
@@ -385,6 +399,17 @@ class _PaperSheetState extends State<PaperSheet> {
                     },
                     child: Text(mistakes ? '전체 보기' : '오답만 보기'),
                   ),
+                  if (!history && !retrying && wrong.isNotEmpty)
+                    TextButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              PaperSheet._retrying(guide, widget.public, wrong),
+                        ),
+                      ),
+                      child: const Text('오답 다시 풀기'),
+                    ),
                   FilledButton(
                     onPressed: () {
                       scroll.jumpTo(0);

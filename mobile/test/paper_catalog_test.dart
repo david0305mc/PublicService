@@ -11,6 +11,112 @@ void main() {
   setUpAll(() async {
     sheets = await loadPaperCatalog();
   });
+  testWidgets('서울시 답안지에서 미응답과 오답을 원번호로 다시 풀고 처음 결과로 돌아간다', (tester) async {
+    final guide = sheets.singleWhere(
+      (g) => g['agency'] == '서울특별시' && g['subject'] == '수의보건학',
+    );
+    final items = guide['items'] as List;
+    final first = items.first['answer'] as int;
+    final second = items[1]['answer'] as int;
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 760);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(1.5)),
+          child: child!,
+        ),
+        home: PaperSheet(guide: guide),
+      ),
+    );
+    Future<void> tap(Finder f) async {
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    Finder answer(int n, int i) => find.byKey(ValueKey('answer-$n-$i'));
+    await tap(answer(1, first));
+    await tap(find.text('미응답 모아보기'));
+    expect(answer(1, first), findsNothing);
+    await tap(answer(2, second % 4 + 1));
+    expect(find.text('2번'), findsOneWidget);
+    await tap(find.text('전체 답안 보기'));
+    expect(find.text('응답 2/20'), findsOneWidget);
+    await tap(find.text('채점하기'));
+    await tap(find.text('제출'));
+    expect(find.text('정답 1/20'), findsOneWidget);
+    await tap(find.text('오답만 보기'));
+    await tap(find.text('오답 다시 풀기'));
+    expect(find.text('응답 0/19'), findsOneWidget);
+    expect(answer(1, first), findsNothing);
+    expect(find.text(items[1]['topic']), findsNothing);
+    expect(
+      tester.widget<ChoiceChip>(answer(2, second % 4 + 1)).selected,
+      isFalse,
+    );
+    await tap(answer(2, second));
+    await tap(find.text('채점하기'));
+    await tap(find.text('제출'));
+    expect(find.text('정답 1/19'), findsOneWidget);
+    expect(find.text('오답 다시 풀기'), findsNothing);
+    await tap(find.text('2번 · 정답'));
+    expect(find.text(items[1]['topic']), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('정답 1/20'), findsOneWidget);
+    expect(find.text('2번 · 오답'), findsOneWidget);
+    expect(find.text('전체 보기'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('공채 원번호, 복수정답, 전원정답은 오답 연습에서도 유지한다', (tester) async {
+    final guide = <String, dynamic>{
+      'agency': '소방청',
+      'exam': '시험',
+      'subject': '소방',
+      'publicNumbers': [2, 5, 8],
+      'choices': 4,
+      'pending': [],
+      'items': [
+        {'number': 2, 'answer': '*'},
+        {
+          'number': 5,
+          'answer': [1, 3],
+        },
+        {'number': 8, 'answer': 4},
+      ],
+    };
+    await tester.pumpWidget(
+      MaterialApp(home: PaperSheet(guide: guide, public: true)),
+    );
+    Future<void> tap(Finder f) async {
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.byKey(const ValueKey('answer-5-3')));
+    await tap(find.byKey(const ValueKey('answer-8-1')));
+    await tap(find.text('채점하기'));
+    expect(find.text('정답 2/3'), findsOneWidget);
+    await tap(find.text('오답 다시 풀기'));
+    expect(find.text('응답 0/1'), findsOneWidget);
+    expect(find.text('3번'), findsOneWidget);
+    await tap(find.byKey(const ValueKey('answer-8-4')));
+    await tap(find.text('채점하기'));
+    expect(find.text('정답 1/1'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tap(find.text('다시 풀기'));
+    await tap(find.byKey(const ValueKey('answer-5-1')));
+    await tap(find.byKey(const ValueKey('answer-8-4')));
+    await tap(find.text('채점하기'));
+    expect(find.text('정답 3/3'), findsOneWidget);
+    expect(find.text('오답 다시 풀기'), findsNothing);
+  });
   test('historic rows preserve answer numbers, weights and exclusions', () {
     final old = sheets.where(
       (g) => g['paperUrl'] != null && g['agency'] != '서울특별시',
