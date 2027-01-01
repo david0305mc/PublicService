@@ -383,9 +383,12 @@ class ExamFiles {
 
   static Future<Uint8List> render(ExamDocument paper, List<int> region) async {
     if (paper.imagesOnly) return (await open()).imageAt(paper, region.first);
+    final pages = paper is HannPaper ? paper.meta['appleRendering'] : null;
+    final hints = pages is Map ? pages[region.first.toString()] : null;
     final bytes = await channel.invokeMethod<Uint8List>('render', {
       'sha': paper.sha,
       'region': region,
+      if (hints case final List instructions) 'appleRendering': instructions,
     });
     if (bytes == null || bytes.isEmpty) {
       throw const HannFileError('문제지를 표시할 수 없습니다.');

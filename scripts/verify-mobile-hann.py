@@ -28,6 +28,14 @@ def audit(row, sheets):
     token = 'basic' if level == '기본' else 'advanced'
     key = f'hann-{token}-{n}'
     check(row.get('reading') == f'hann-reading/{key}.json', key)
+    for page, entries in row.get('appleRendering', {}).items():
+        check(n!=55 and page in {str(i) for i in range(1,13)} and
+              1<=len(entries)<=32, key, 'render hints', page)
+        for entry in entries:
+            check(len(entry) in (1,2) and all(type(v) is int for v in entry)
+                  and 0<=entry[0]<row['bytes']-17 and
+                  (len(entry)==1 or 150<=entry[1]<=4096 and sum(entry)+10<=row['bytes']),
+                  key, 'render hints', page, entry)
     text = read(CONTENT / row['reading'])
     check(len(text) == 50, key, 'length')
     for j, record in enumerate(text, 1):
@@ -156,6 +164,46 @@ def verify_layout(ink, layout, key, number):
                       key,number,index,'horizontal cut',y)
 
 
+def check_apple_rendering(doc, paper, row):
+    """Constrain in-memory iOS render hints to the exact archived PDF objects."""
+    hints = row.get('appleRendering')
+    if not hints:
+        return
+    data = paper.read_bytes()
+    for number, entries in hints.items():
+        page = doc[int(number)-1]
+        images = set()
+        for ref, _, w, h, bits, space, _, _, codec, *_ in page.get_images():
+            if (bits, space, codec) != (8, 'Indexed', 'JPXDecode'):
+                continue
+            raw = doc.xref_stream_raw(ref)
+            start = data.index(raw)
+            length = raw.index(b'jp2c') - 4
+            header = raw.index(b'ihdr') + 4
+            check(raw[4:8]==b'jP  ' and b'pclr' in raw[:length] and
+                  raw[header:header+8]==h.to_bytes(4,'big')+w.to_bytes(4,'big') and
+                  raw[header+8:header+14]==bytes([0,1,7,7,1,0]), paper, number, ref)
+            images.add((start, length))
+        masks = set()
+        for ref, *_ in page.get_xobjects():
+            states = doc.xref_get_key(ref, 'Resources/ExtGState')[1]
+            for state in re.findall(r'(\d+) 0 R', states):
+                obj = doc.xref_get_key(int(state), 'SMask')[1]
+                if not obj.endswith(' 0 R'):
+                    continue
+                mask = int(obj.split()[0])
+                if doc.xref_get_key(mask, 'S')[1] != '/Luminosity':
+                    continue
+                bc = doc.xref_get_key(mask,'BC')[1]
+                if bc.endswith(' 0 R'):
+                    tag = ('\r'+bc.split()[0]+' 0 obj\r').encode()
+                    pos = data.find(tag+b'[1.0 1.0 1.0 1.0]')
+                    if pos >= 0:
+                        masks.add((pos+len(tag),))
+        for entry in entries:
+            check(tuple(entry) in images | masks, paper, number, entry)
+
+
 def verify_source(row, source, pixels):
     key = row['round'], row['level']
     if row['round'] == 55:
@@ -197,6 +245,7 @@ def verify_source(row, source, pixels):
     reading = read(CONTENT / row['reading'])
     with fitz.open(paper) as doc:
         check(len(doc) == 12, key)
+        check_apple_rendering(doc, paper, row)
         if not pixels:
             return
         for page, pdf in enumerate(doc, 1):

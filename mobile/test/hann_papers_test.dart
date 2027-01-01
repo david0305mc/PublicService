@@ -402,6 +402,42 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('native history reader only sends hints for affected PDF pages', (
+    tester,
+  ) async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final calls = <Map>[];
+    messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+      calls.add(call.arguments as Map);
+      return Uint8List.fromList([0]);
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+    );
+    for (final id in [
+      'hann-74-advanced-33',
+      'hann-72-advanced-26',
+      'hann-79-advanced-6',
+    ]) {
+      final q = bank.byId[id]!;
+      final paper = q.hannPaper!;
+      final region = paper.regions(q.data['number'] as int).last;
+      await HannFiles.render(paper, region);
+      expect(calls.last['sha'], paper.sha);
+      expect(calls.last['region'], region);
+    }
+    expect(
+      (calls[0]['appleRendering'] as List).every((e) => e.length == 2),
+      isTrue,
+    );
+    expect(
+      (calls[1]['appleRendering'] as List).every((e) => e.length == 1),
+      isTrue,
+    );
+    expect(calls[2].containsKey('appleRendering'), isFalse);
+  });
+
   test('practice images are reordered and verified before decoding', () async {
     final folder = await Directory.systemTemp.createTemp('hann-images');
     addTearDown(() => folder.delete(recursive: true));

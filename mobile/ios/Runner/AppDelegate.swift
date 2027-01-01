@@ -58,8 +58,9 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
       case "render":
         guard let region = args["region"] as? [Int] else { throw CocoaError(.fileReadCorruptFile) }
         let file = dir.appendingPathComponent(sha + ".pdf")
+        let images = args["appleRendering"] as? [[Int]] ?? []
         worker.async {
-          let data = autoreleasepool { Self.render(file, region) }
+          let data = autoreleasepool { Self.render(file, region, images) }
           DispatchQueue.main.async {
             if let bytes = data { result(FlutterStandardTypedData(bytes: bytes)) }
             else { result(FlutterError(code: "pdf", message: "Cannot read paper", details: nil)) }
@@ -145,8 +146,8 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
     }
   }
 
-  private static func render(_ url: URL, _ region: [Int]) -> Data? {
-    guard region.count == 5, let doc = CGPDFDocument(url as CFURL),
+  private static func render(_ url: URL, _ region: [Int], _ images: [[Int]]) -> Data? {
+    guard region.count == 5, let doc = HistoryImageReader.read(url, images),
           let page = doc.page(at: region[0]) else { return nil }
     let r = region.map { CGFloat($0) }
     guard r[1] >= 0, r[2] >= 0, r[3] > r[1], r[4] > r[2], r[3] <= 1456, r[4] <= 2064 else {
@@ -170,5 +171,68 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
       context.translateBy(x: -box.minX, y: -box.minY)
       context.drawPDFPage(page)
     }
+  }
+}
+
+// Certain original papers use a single-channel JPEG 2000 index plane.
+// Apple may skip the picture when its JP2 header also declares a CMYK
+// palette. Let the PDF's own Indexed colour space supply that palette.
+// Keep the encoded samples, stream lengths and PDF offsets unchanged.
+private enum HistoryImageReader {
+  static func read(_ url: URL, _ images: [[Int]]) -> CGPDFDocument? {
+    if !images.isEmpty, images.count <= 32,
+       var data = try? Data(contentsOf: url, options: .mappedIfSafe),
+       adapt(&data, images), let source = CGDataProvider(data: data as CFData),
+       let document = CGPDFDocument(source) {
+      return document
+    }
+    return CGPDFDocument(url as CFURL)
+  }
+
+  static func adapt(_ data: inout Data, _ images: [[Int]]) -> Bool {
+    let signature: [UInt8] = [0,0,0,12,106,80,32,32,13,10,135,10]
+    for entry in images {
+      // Luminosity masks use a white backdrop. On these CMYK pages
+      // Core Graphics interprets four unit components as solid ink.
+      if entry.count == 1 {
+        let original = "[1.0 1.0 1.0 1.0]".utf8
+        let offset = entry[0]
+        guard offset >= 0, offset <= data.count - original.count else { return false }
+        let range = offset..<(offset + original.count)
+        guard data[range].elementsEqual(original) else { return false }
+        data.replaceSubrange(range, with: "[0.0 0.0 0.0 0.0]".utf8)
+        continue
+      }
+      guard entry.count == 2 else { return false }
+      let offset = entry[0], length = entry[1]
+      guard (150...4096).contains(length), offset >= 0,
+            offset <= data.count - length - 10 else { return false }
+      let end = offset + length
+      guard data[offset..<(offset+12)].elementsEqual(signature),
+            data[(end+4)..<(end+8)].elementsEqual("jp2c".utf8),
+            data[end+8] == 255, data[end+9] == 79,
+            let header = data.range(of: Data("ihdr".utf8), in: offset..<end),
+            data.range(of: Data("pclr".utf8), in: offset..<end) != nil else { return false }
+      let start = header.upperBound
+      guard start + 14 <= end,
+            data[(start+8)..<(start+14)].elementsEqual([0,1,7,7,1,0]) else { return false }
+
+      var result = Data()
+      func box(_ name: String, _ payload: Data) {
+        var size = UInt32(payload.count + 8).bigEndian
+        withUnsafeBytes(of: &size) { result.append(contentsOf: $0) }
+        result.append(contentsOf: name.utf8)
+        result.append(payload)
+      }
+      box("ihdr", Data(data[start..<(start+12)]) + Data([0,0]))
+      box("colr", Data([1,0,0,0,0,0,17]))
+      let plane = result
+      result = Data(signature)
+      box("ftyp", Data("jp2 ".utf8) + Data(count: 4) + Data("jp2 ".utf8))
+      box("jp2h", plane)
+      box("free", Data(count: length - result.count - 8))
+      data.replaceSubrange(offset..<end, with: result)
+    }
+    return true
   }
 }

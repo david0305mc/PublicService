@@ -2983,3 +2983,25 @@
 
 국사편찬위원회 원본은 앞 회차 표와 같다. 자료 2,038줄과 줄바꿈 후보 11,893곳을 원본 및 PDF의 Core Graphics 출력과 대조했다. 320 화면의 최대 글자 크기, 360 화면 6개, 38세트 원본 대조 및 한능검 테스트 20건, 정적 분석·웹 고정 검사 통과. Flutter 1,758건 통과·2건 건너뜀. Node 159건 통과에 기존 실패 7건, Python 655건 중 기존 실패 3건. 새 실패 없음. 실기기와 전문감수는 미확인이다.
 다음은 Apple에서 일부 사진이 빠지는 현상과 57회 39번 안내문 대조다.
+
+### 2027-01-01 Apple PDF 자료 표시 점검
+
+Core Graphics로 표시했을 때 심화 74회 33번·73회 39번·60회 32번의 사진과 57회 39번의 전차 안내문, 72회 26번의 그림이 누락됐다. 원본에 포함된 JPEG 2000 색인 채널의 색상표를 PDF에서 읽고 CMYK 투명도 마스크의 흰색 배경을 인식하게 했다. 해당 쪽을 표시하는 동안 메모리에서만 처리한다. 보관 PDF, 채점, 동기화 및 백업 형식은 그대로다. 기기별 차이에 대비해 그림 설명을 유지한다.
+
+국사편찬위원회 원본별 앱 표시 보완 범위
+
+- [74회 심화](https://www.historyexam.go.kr/web/qbank/res/5270) 1·4·8·10쪽
+- [73회 심화](https://www.historyexam.go.kr/web/qbank/res/5269) 1·3·5·7·10쪽
+- [72회 심화](https://www.historyexam.go.kr/web/qbank/res/5266) 6쪽
+- [70회 심화](https://www.historyexam.go.kr/web/qbank/res/5262) 8쪽
+- [67회 기본](https://www.historyexam.go.kr/web/qbank/res/5258) 6쪽
+- [67회 심화](https://www.historyexam.go.kr/web/qbank/res/5257) 3·4·5·6·10·11쪽
+- [65회 심화](https://www.historyexam.go.kr/web/qbank/res/5254) 5·8·11·12쪽
+- [63회 기본](https://www.historyexam.go.kr/web/qbank/res/5248) 11쪽
+- [61회 기본](https://www.historyexam.go.kr/web/qbank/res/5246) 3·4·9쪽
+- [60회 심화](https://www.historyexam.go.kr/web/qbank/res/5243) 1·4·7·8·11쪽
+- [59회 심화](https://www.historyexam.go.kr/web/qbank/res/5242) 6쪽
+- [57회 기본](https://www.historyexam.go.kr/web/qbank/res/5239) 2·7쪽
+- [57회 심화](https://www.historyexam.go.kr/web/qbank/res/5238) 2·4·5·6·7·8·10쪽
+
+공식 원본 38세트의 해시와 PDF 내부 참조를 대조했다. macOS에서 Core Graphics 출력 352문항의 149×200 회색조 평균 절대 오차를 비교했다. 소수 둘째 자리 기준 55문항은 감소했고 297문항은 같았다. 보완 대상 13세트 41쪽의 170개 영역을 앱에 넣은 Swift 코드로 다시 렌더링해 검증용 출력과 바이트까지 대조했다. iOS SDK 타입 검사, 한능검 원본 포함 Flutter 21건과 정적 분석, 웹 고정 검사 통과. 전체 Flutter 1,759건 통과·2건 건너뜀. Node 159건 통과에 기존 실패 7건, Python 655건 중 기존 실패 3건. 새 실패 없음. 실기기는 미확인이다. 다음은 PDFium의 크기 반올림 차이와 그림 확인이다.
