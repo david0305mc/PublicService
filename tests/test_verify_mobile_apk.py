@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('verify_apk', ROOT / 'scripts/verify-mobile-apk.py')
@@ -34,20 +35,26 @@ def encode(files):
 
 def manifest(files):
     rows = [{'path': p, 'bytes': len(v), 'sha256': hashlib.sha256(v).hexdigest()} for p, v in files.items()]
-    return json.dumps({'contentVersion': 'mobile-test', 'questions': 2, 'images': 1,
+    return json.dumps({'contentVersion': 'mobile-test', 'questions': 2, 'images': sum(p.endswith('.webp') for p in files),
                        'files': [r for r in rows if r['path'].endswith('.json')],
                        'imageFiles': [r for r in rows if r['path'].endswith('.webp')]}).encode()
 
 
 class VerifyMobileApkTests(unittest.TestCase):
-    def check(self, files, bundled=None, extra=None, libraries=LIBRARIES):
+    def check(self, files, bundled=None, extra=None, libraries=LIBRARIES, papers=(), metadata=None):
         """`files` are generated locally; `bundled` overrides what the APK holds."""
         local = encode(files)
         archive = {**local, 'manifest.json': manifest(local), **(bundled or {})}
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / 'manifest.json').write_bytes(manifest(local))
+            content = Path(folder) / 'mobile/content'
+            content.mkdir(parents=True)
+            raw = json.dumps(papers).encode()
+            (content / 'hann-papers.json').write_bytes(raw)
             target = Path(folder) / 'app.apk'
             with zipfile.ZipFile(target, 'w') as z:
+                if metadata != b'':
+                    z.writestr(apk.HANN_PAPERS, raw if metadata is None else metadata)
                 for path, value in archive.items():
                     if value is not None:
                         z.writestr(apk.PREFIX + path, value)
@@ -55,7 +62,27 @@ class VerifyMobileApkTests(unittest.TestCase):
                     z.writestr(path, b'so')
                 for path, value in (extra or {}).items():
                     z.writestr(path, value)
-            return apk.verify(target, Path(folder))
+            with patch.object(apk, 'ROOT', Path(folder)):
+                return apk.verify(target, Path(folder))
+
+    def test_hann_dynamic_paths_and_exact_image_set(self):
+        papers = [
+            {'level': '심화', 'round': 77, 'boxes': [[1, 2, 3, 4, 5]],
+             'shared': {'1': [1, 6, 7, 8, 9], '2': [1, 6, 7, 8, 9]}},
+            {'level': '기본', 'round': 55, 'images': [['a', 'b', 300, 400]]},
+        ]
+        files = fixture()
+        for suffix in ['advanced-77-1-2-3-4-5', 'advanced-77-1-6-7-8-9', 'basic-55-1-0-0-300-400']:
+            files[f'images/hann-offline/hann-{suffix}.webp'] = b'RIFF-test'
+        self.assertEqual(self.check(files, papers=papers)['images'], 4)
+        for metadata in (b'', b'[]'):
+            with self.assertRaisesRegex(ValueError, 'metadata'):
+                self.check(files, papers=papers, metadata=metadata)
+        with self.assertRaisesRegex(ValueError, 'unreferenced'):
+            self.check(files, papers=papers[:1])
+        files.pop('images/hann-offline/hann-advanced-77-1-6-7-8-9.webp')
+        with self.assertRaisesRegex(ValueError, 'missing=.+advanced-77'):
+            self.check(files, papers=papers)
 
     def test_complete_bank_is_reported(self):
         report = self.check(fixture())

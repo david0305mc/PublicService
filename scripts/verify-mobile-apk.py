@@ -13,6 +13,24 @@ ABIS = {'arm64-v8a', 'armeabi-v7a'}
 IMAGE = re.compile(r'images/[a-z0-9_/-]+\.webp')
 
 
+HANN_PAPERS = 'assets/flutter_assets/content/hann-papers.json'
+
+
+def hann_references(papers):
+    # Match HannPaper.assetPath, including shared passages and image-only rounds.
+    paths = set()
+    for paper in papers:
+        level = {'기본': 'basic', '심화': 'advanced'}[paper['level']]
+        stem = f"images/hann-offline/hann-{level}-{paper['round']}-"
+        if 'images' in paper:
+            regions = ([i, 0, 0, w, h] for i, (_, _, w, h) in enumerate(paper['images'], 1))
+        else:
+            regions = [*paper['boxes'], *paper['shared'].values()]
+        for region in regions:
+            paths.add(stem + '-'.join(map(str, region)) + '.webp')
+    return paths
+
+
 def verify(apk, local):
     """Compare the bank bundled in `apk` with the generated files in `local`."""
     manifest_bytes = (local / 'manifest.json').read_bytes()
@@ -39,6 +57,12 @@ def verify(apk, local):
 
         if bundled('manifest.json') != manifest_bytes:
             raise ValueError('APK content manifest mismatch')
+        if HANN_PAPERS not in names:
+            raise ValueError('Missing APK HanNeungGeom paper metadata')
+        papers = archive.read(HANN_PAPERS)
+        if papers != (ROOT / 'mobile/content/hann-papers.json').read_bytes():
+            raise ValueError('APK HanNeungGeom paper metadata mismatch')
+        referenced = hann_references(json.loads(papers))
         entries = expected['files'] + expected['imageFiles']
         contents = {}
         for entry in entries:
@@ -63,7 +87,6 @@ def verify(apk, local):
         wanted.setdefault(path, set()).add(q['id'])
     if wanted.keys() != contents.keys():
         raise ValueError('APK question packs do not match the index')
-    referenced = set()
     for path, text in contents.items():
         pack = json.loads(text)
         if pack['contentVersion'] != version or pack['schemaVersion'] != index['schemaVersion'] or pack['questions'].keys() != wanted[path]:
@@ -71,7 +94,9 @@ def verify(apk, local):
         referenced.update(IMAGE.findall(text))
     images = {e['path'] for e in expected['imageFiles']}
     if referenced != images or len(images) != expected['images']:
-        raise ValueError('Missing or unreferenced APK image')
+        raise ValueError(f'Missing or unreferenced APK image: missing={sorted(referenced - images)[:3]}, '
+                         f'unreferenced={sorted(images - referenced)[:3]}, '
+                         f'expected={expected["images"]}, actual={len(images)}')
     return dict(bytes=apk.stat().st_size, sha256=hashlib.sha256(apk.read_bytes()).hexdigest(),
                 contentVersion=version, questions=len(questions),
                 official=sum(q['kind'] == 'official' for q in questions),

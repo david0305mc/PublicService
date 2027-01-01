@@ -1,5 +1,6 @@
 """Render verified HanNeungGeom originals as offline Flutter WebP assets."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import hashlib
 from io import BytesIO
 import json
@@ -7,7 +8,7 @@ import runpy
 from pathlib import Path
 
 import fitz
-from PIL import Image
+from PIL import Image, ImageChops
 
 verify = runpy.run_path(str(Path(__file__).with_name('verify-mobile-hann.py')))
 content = verify['CONTENT']
@@ -25,7 +26,14 @@ def export(row, source):
     def save(box, image):
         name = key + '-' + '-'.join(map(str, box)) + '.webp'
         buffer = BytesIO()
-        image.save(buffer, format='WEBP', quality=91, method=4)
+        # Keep the original dimensions for Flutter's crop and reading coordinates.
+        # Only quantize strictly monochrome clips. Preserve even subtle map colors.
+        r, g, b = image.split()
+        if not ImageChops.difference(r, g).getbbox() and not ImageChops.difference(g, b).getbbox():
+            gray = image.point([round(v / 17) * 17 for v in range(256)] * 3)
+            gray.save(buffer, format='WEBP', lossless=True, method=6)
+        else:
+            image.save(buffer, format='WEBP', quality=75, method=6)
         data = buffer.getvalue()
         frames[name] = data
         entries[name] = [len(data), hashlib.sha256(data).hexdigest()]
@@ -56,13 +64,19 @@ def export(row, source):
     return entries
 
 
+def verified_export(row, source):
+    verify['verify_source'](row, source, True)
+    return export(row, source)
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--source', type=Path, default=verify['SOURCES'] / 'exam-sheets')
     args = cli.parse_args()
     folder.mkdir(parents=True, exist_ok=True)
     ledger = {}
-    for row in verify['read'](content / 'hann-papers.json'):
-        verify['verify_source'](row, args.source, True)
-        ledger.update(export(row, args.source))
+    rows = verify['read'](content / 'hann-papers.json')
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        for entries in pool.map(verified_export, rows, [args.source] * len(rows)):
+            ledger.update(entries)
     (content / 'hann-offline.json').write_text(json.dumps(ledger, sort_keys=True, indent=2) + '\n')
