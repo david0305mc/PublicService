@@ -107,6 +107,9 @@ void main() {
       '자동제어': '43314122113424143422',
       '기계설계': '44113132313423241221',
       '기계공작법': '41242233121414332134',
+      '경영학': '32334142143423241123',
+      '경제학원론': '21134232441434124431',
+      '회계학': '11232224144433243121',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -246,6 +249,9 @@ void main() {
     '자동제어',
     '기계설계',
     '기계공작법',
+    '경영학',
+    '경제학원론',
+    '회계학',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
