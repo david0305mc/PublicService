@@ -1194,13 +1194,13 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
       final index = current['index'] as int;
       final q = c.bank.byId[current['ids'][index]]!;
       final saved = current['answers'][q.id];
-      final graded = saved != null;
+      final graded = saved != null || q.autoCredit;
       if (clockQuestionId != q.id) {
         clockQuestionId = q.id;
         questionClock.reset();
         if (!graded && q.key.isNotEmpty && foreground) questionClock.start();
       }
-      final answer = graded ? saved['answer'] as int : selected;
+      final answer = saved != null ? saved['answer'] as int : selected;
       final prompt = <Widget>[
         LinearProgressIndicator(
           value: (index + 1) / current['ids'].length,
@@ -1300,7 +1300,9 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    q.key.isEmpty
+                    q.autoCredit
+                        ? '전원 정답 · ${q.data["points"]}점'
+                        : q.key.isEmpty
                         ? '정답 없음 · 채점 제외'
                         : saved['correct'] == true
                         ? '정답이에요!'
@@ -1311,7 +1313,7 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                       color: pine,
                     ),
                   ),
-                  if (graded && saved['correct'] == true) ...[
+                  if (!q.autoCredit && graded && saved['correct'] == true) ...[
                     const SizedBox(height: 4),
                     Text(
                       c.earnedPoint(saved as Map)
@@ -1325,7 +1327,9 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
                   ],
                   const SizedBox(height: 8),
                   Text(
-                    '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
+                    q.autoCredit
+                        ? '응답하지 않아도 정답으로 인정됩니다.'
+                        : '공식 최종정답: ${q.key.isEmpty ? '채점 제외' : q.key.map((i) => '${i + 1}번').join(' 또는 ')}',
                   ),
                   const Divider(height: 30),
                   _Explanation(q),

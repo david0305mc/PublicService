@@ -824,6 +824,7 @@ class _MixRowState extends State<_MixRow> {
   MixFocus focus = MixFocus.even;
 
   Set<int>? sources;
+  bool matchEras = false;
 
   @override
   void didUpdateWidget(_MixRow oldWidget) {
@@ -841,6 +842,7 @@ class _MixRowState extends State<_MixRow> {
     final mode = widget.pool.history ? '회차 직접 선택' : '연도 직접 선택';
     Set<int>? picked = sources?.toSet();
     var priority = focus;
+    var byEra = matchEras;
     final apply = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -957,6 +959,20 @@ class _MixRowState extends State<_MixRow> {
                     MixFocus.unseen => '풀이 기록이 없는 문제를 먼저 뽑아요. 과목별 문항 수와 배점을 맞추기 위해 부족한 만큼 다른 문제로 채워요.',
                     MixFocus.wrong => '마지막에 틀렸거나 미응답으로 제출한 문제를 먼저 뽑아요. 과목별 문항 수와 배점을 맞추기 위해 부족한 만큼 다른 문제로 채워요.',
                   }),
+                  if (widget.pool.history) ...[
+                    const SizedBox(height: 12),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('기출 시대 구성 맞추기'),
+                      subtitle: Text(
+                        incomplete || pool.papers.length < 2
+                            ? '회차를 두 개 이상 골라 주세요.'
+                            : '제${pool.origin(pool.latest)}회와 같은 순서로 각 번호의 시대와 배점을 맞춰요. 같은 조건 안에서 출제 방식을 적용해요.',
+                      ),
+                      value: byEra,
+                      onChanged: (v) => update(() => byEra = v),
+                    ),
+                  ],
                   const SizedBox(height: 20),
                   FilledButton(
                     onPressed: incomplete || pool.papers.length < 2
@@ -975,6 +991,7 @@ class _MixRowState extends State<_MixRow> {
       setState(() {
         window = period;
         sources = picked;
+        matchEras = byEra;
         focus = priority;
       });
     }
@@ -1008,7 +1025,7 @@ class _MixRowState extends State<_MixRow> {
                 onPressed: locked ? null : configure,
                 icon: const Icon(Icons.tune, size: 18),
                 label: Text(
-                  '${sources == null ? window.label : pool.selectedLabel} · ${focus.label}',
+                  '${sources == null ? window.label : pool.selectedLabel} · ${focus.label}${matchEras ? " · 시대 구성" : ""}',
                 ),
               ),
               FilledButton(
@@ -1019,6 +1036,7 @@ class _MixRowState extends State<_MixRow> {
                           widget.pool,
                           window: window,
                           sources: sources,
+                          matchEras: matchEras,
                           focus: focus,
                         ),
                       ),

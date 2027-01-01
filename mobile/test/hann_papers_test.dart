@@ -708,6 +708,100 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  void providePageImage() {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      HannFiles.channel,
+      (call) async => base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAE0lEQVR4nGP8//8/AxgwQSgUFgBUJAMDB977AAAAAABJRU5ErkJggg==',
+      ),
+    );
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+    );
+  }
+
+  testWidgets(
+    'paper practice uses official weight, differentiates percentage and grade, skips automatic credit',
+    (tester) async {
+      providePageImage();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(350, 750);
+      addTearDown(tester.view.reset);
+      for (final exam in [
+        'hann-advanced-63',
+        'hann-basic-79',
+        'hann-advanced-81',
+      ]) {
+        final c = await StudyController.load(MemoryStorage(), bank);
+        final paper = bank.papers.singleWhere(
+          (p) => p.first.data['examId'] == exam,
+        );
+        final questions = paper.questions;
+        final three = questions.firstWhere((q) => q.data['points'] == 3);
+        await c.start(questions);
+        for (final q in questions) {
+          if (q.autoCredit) {
+            await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+            await tester.pumpAndSettle();
+            expect(find.textContaining('전원 정답 · 2점'), findsOneWidget);
+            expect(find.text('채점하기'), findsNothing);
+            expect(find.textContaining('포인트'), findsNothing);
+            await tester.tap(find.text('다음 문제'));
+            await tester.pumpAndSettle();
+            expect(c.progress[q.id], isNull);
+            expect(c.session!['index'], 42);
+            await tester.pumpWidget(const SizedBox());
+            continue;
+          }
+          final choice = q == three
+              ? (q.key.first + 1) % q.options.length
+              : q.key.first;
+          await c.answer(q, choice, 'sure');
+          if (q != questions.last) await c.next();
+        }
+        await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('학습 마치기'));
+        await tester.pumpAndSettle();
+        expect(find.text('97점'), findsOneWidget);
+        expect(find.textContaining('정답률 98%'), findsOneWidget);
+        expect(
+          find.textContaining(
+            exam.contains('basic') ? '4급 (연습 기준)' : '1급 (연습 기준)',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('시대별 정답률'), findsOneWidget);
+        expect(c.paperStatus(paper), '완료');
+        expect(c.paperDone(paper), exam.endsWith('-63') ? 49 : 50);
+        expect(c.paperMistakes(paper), [three]);
+        await tester.pumpWidget(const SizedBox());
+      }
+    },
+  );
+  testWidgets(
+    'partial history drills show earned points with denominator and no grade',
+    (tester) async {
+      providePageImage();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(350, 750);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final q = bank.byId['hann-79-basic-1']!;
+      await c.start([q]);
+      await c.answer(q, q.key.first, 'sure');
+      await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('학습 마치기'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 / 1점'), findsOneWidget);
+      expect(find.textContaining('연습 기준'), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
   test('backup identifies missing papers across levels and recovers the paused mock', () async {
     for (final basic in [true, false]) {
       final store = MemoryStorage();
@@ -1018,9 +1112,88 @@ void main() {
     }
   });
 
+  test('all 405 pairs can reproduce every era and point slot without automatic credits', () async {
+    final rng = Random(20270101);
+    var pairs = 0;
+    for (final profile in ['hann-basic', 'hann-advanced']) {
+      final store = MemoryStorage();
+      final c = await StudyController.load(store, bank);
+      await c.configureExam(profile, ['hann']);
+      final pool = c.mixedExams.singleWhere((p) => p.latest.profile == profile);
+      final options = pool.origins.toList();
+      (String, int) slot(Question q) =>
+          (q.data['unit'] as String, q.data['points'] as int);
+      for (final (i, first) in options.indexed) {
+        for (final second in options.skip(i + 1)) {
+          pairs++;
+          final selected = pool.restrict({first, second});
+          final model = selected.latest.questions;
+          final expected = model.map(slot).toList();
+          final older = selected.papers.last;
+          final progress = {
+            for (final q in older.questions) q.id: {'correct': false},
+          };
+          for (final mode in MixFocus.values) {
+            final draw = selected.draw(
+              progress: progress,
+              random: rng,
+              focus: mode,
+              matchEras: true,
+            );
+            expect(
+              draw.map(slot),
+              expected,
+              reason: '$profile $first $second $mode',
+            );
+            expect(draw.map((q) => q.id).toSet(), hasLength(50));
+            expect(draw.any((q) => q.autoCredit), isFalse);
+            expect(
+              draw.map((q) => q.data['examId']).toSet().difference({
+                model.first.data['examId'],
+                older.questions.first.data['examId'],
+              }),
+              isEmpty,
+            );
+            if (mode == MixFocus.even) {
+              expect(draw.map((q) => q.data['examId']).toSet(), hasLength(2));
+            } else {
+              final wanted = mode == MixFocus.wrong ? older.questions : model;
+              final firstTier = draw.where(wanted.contains).toSet();
+              final remaining = wanted
+                  .where((q) => !firstTier.contains(q) && !q.autoCredit)
+                  .map(slot)
+                  .toSet();
+              expect(
+                draw.where(
+                  (q) => !firstTier.contains(q) && remaining.contains(slot(q)),
+                ),
+                isEmpty,
+              );
+            }
+          }
+        }
+      }
+      await c.startMixedMock(pool, matchEras: true, sources: pool.origins);
+      final active = c.activeMock!;
+      expect(active['paperId'], endsWith('::eras'));
+      expect(active['title'], contains('${options.first}회 시대 구성'));
+      await c.pauseMock();
+      final restored = await StudyController.load(store, bank);
+      expect(restored.activeMock!['ids'], active['ids']);
+      await c.finishMock();
+      final r = c.mockHistory.last;
+      expect(validSyncValue('mock:${r['id']}', mockSummary(r)), isTrue);
+      await c.startMixedMock(pool, sources: pool.origins);
+      await c.finishMock();
+      expect(c.previousMock(c.mockHistory.last), isNull);
+      expect(parseState(c.export())['mobileMockHistory'], hasLength(2));
+    }
+    expect(pairs, 405);
+  });
   testWidgets(
     'manual period picker refuses one round and excludes unpicked papers',
     (tester) async {
+      providePageImage();
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(340, 710);
       addTearDown(tester.view.reset);
@@ -1049,6 +1222,16 @@ void main() {
       expect(find.text('안 푼 문제 100개 · 최근 오답 0개'), findsOneWidget);
       await press('설정 적용');
       expect(find.text('79·69회 · 고르게'), findsOneWidget);
+      await press('79·69회 · 고르게');
+      await press('기출 시대 구성 맞추기');
+      expect(find.textContaining('제79회와 같은 순서'), findsOneWidget);
+      await press('설정 적용');
+      expect(find.text('79·69회 · 고르게 · 시대 구성'), findsOneWidget);
+      await press('랜덤 시작');
+      expect(c.activeMock!['title'], contains('79회 시대 구성'));
+      expect(c.activeMock!['paperId'], endsWith('::eras'));
+      final ids = (c.activeMock!['ids'] as List).cast<String>();
+      expect(ids.map((id) => id.split('-')[1]).toSet(), {'79', '69'});
       await tester.pumpWidget(const SizedBox());
       expect(tester.takeException(), isNull);
     },

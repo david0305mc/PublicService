@@ -271,7 +271,53 @@ class _PracticeResult {
   final String label;
   final List<Question> questions;
   final Map<String, int?> answers;
-  bool correct(Question q) => q.key.contains(answers[q.id]);
+  bool correct(Question q) => q.autoCredit || q.key.contains(answers[q.id]);
+  late final history =
+      questions.isNotEmpty &&
+      questions.every(
+        (q) => isHannProfile(q.data['profileId']) && q.data['points'] is int,
+      );
+  // Partial exercises and cross-round collections have no certification grade.
+  late final fullPaper =
+      history &&
+      graded.length == 50 &&
+      questions.length == 50 &&
+      questions.map((q) => q.data['examId']).toSet().length == 1 &&
+      questions
+          .map((q) => q.data['number'])
+          .toSet()
+          .containsAll(List.generate(50, (i) => i + 1)) &&
+      possible == 100;
+  late final possible = graded.fold<int>(
+    0,
+    (sum, q) => sum + (q.data['points'] as int),
+  );
+  late final earned = graded
+      .where(correct)
+      .fold<int>(0, (sum, q) => sum + (q.data['points'] as int));
+  String get headline {
+    if (!history || graded.isEmpty) return graded.isEmpty ? score : '$score점';
+    return fullPaper ? '$earned점' : '$earned / $possible점';
+  }
+
+  Widget eraReport() {
+    final groups = <String, List<bool>>{};
+    var credits = 0;
+    for (final q in graded) {
+      if (q.autoCredit) {
+        credits++;
+        continue;
+      }
+      final unit = q.data['unit'];
+      if (unit is String) (groups[unit] ??= []).add(correct(q));
+    }
+    return HannEraReport(
+      groups: groups,
+      credits: credits,
+      total: graded.length,
+    );
+  }
+
   late final graded = questions.where((q) => q.key.isNotEmpty).toList();
   late final wrong = graded
       .where((q) => answers[q.id] != null && !correct(q))
@@ -284,7 +330,9 @@ class _PracticeResult {
     return percent.toStringAsFixed(percent == percent.round() ? 0 : 1);
   }
 
-  String status(Question q) => q.key.isEmpty
+  String status(Question q) => q.autoCredit
+      ? '전원 정답'
+      : q.key.isEmpty
       ? '채점 제외'
       : answers[q.id] == null
       ? '미응답'
@@ -335,7 +383,9 @@ class _PracticeSummary extends StatelessWidget {
                         ),
                         Text(q.label),
                         const SizedBox(height: 8),
-                        if (q.key.isNotEmpty)
+                        if (q.autoCredit)
+                          Text('공식 정정 · 응답 여부와 관계없이 ${q.data['points']}점')
+                        else if (q.key.isNotEmpty)
                           Text(
                             '내 답 ${answer == null ? "미응답" : "${answer + 1}번"} · 정답 ${q.key.map((k) => "${k + 1}번").join(" 또는 ")}',
                           ),
@@ -395,14 +445,16 @@ class _PracticeSummary extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          result.graded.isEmpty
-                              ? result.score
-                              : '${result.score}점',
+                          result.headline,
                           style: const TextStyle(
                             fontSize: 38,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
+                        if (result.fullPaper)
+                          Text(
+                            '배점 반영 · ${hannGrade(result.earned, basic: result.questions.first.data["profileId"] == "hann-basic")} (연습 기준)',
+                          ),
                         if (result.graded.isNotEmpty)
                           Text(
                             '정답 ${result.count}개 · 오답 ${result.wrong.length}개 · 정답률 ${result.score}%',
@@ -414,6 +466,8 @@ class _PracticeSummary extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (result.history && result.graded.length > 1)
+                  result.eraReport(),
                 const SizedBox(height: 20),
                 const Text(
                   '문항별 결과',
@@ -480,7 +534,7 @@ class _ResultNumber extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, color, background) = switch (status) {
-      '정답' => (Icons.check, pine, const Color(0xFFE1F6EC)),
+      '정답' || '전원 정답' => (Icons.check, pine, const Color(0xFFE1F6EC)),
       '채점 제외' => (Icons.remove, Colors.black54, const Color(0xFFEEEEEE)),
       _ => (Icons.close, _wrongInk, const Color(0xFFFFEEEE)),
     };

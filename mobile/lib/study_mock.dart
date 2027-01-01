@@ -250,14 +250,69 @@ class MixedExam {
     );
   }
 
+  /// Match each numbered slot of the latest selected sitting. A year with
+  /// many papers should not dominate the draw merely because it is larger.
+  List<Question> _historySlots(
+    Random random,
+    bool Function(Question) preferred,
+  ) {
+    if (!history) throw StateError('시대 구성은 한능검에서만 사용할 수 있습니다.');
+    (String, int) slot(Question q) =>
+        (q.data['unit'] as String, q.data['points'] as int);
+    final available = <(String, int), List<Question>>{};
+    for (final paper in papers) {
+      for (final q in paper.questions) {
+        if (!q.autoCredit) (available[slot(q)] ??= []).add(q);
+      }
+    }
+    final yearCounts = <int, int>{};
+    final paperCounts = <String, int>{};
+    final result = <Question>[];
+    for (final model in latest.questions) {
+      final rows = available[slot(model)];
+      if (rows == null || rows.isEmpty) {
+        throw StateError('시대와 배점에 맞는 문항이 부족해요. 회차를 추가해 주세요.');
+      }
+      final priority = rows.where(preferred).toList();
+      final candidates = priority.isNotEmpty ? priority : rows;
+      final years = <int, Map<String, List<Question>>>{};
+      for (final q in candidates) {
+        final key = q.data['examId'] as String;
+        ((years[q.year] ??= {})[key] ??= []).add(q);
+      }
+      final year = _leastUsed(years.keys, yearCounts, random);
+      final paper = _leastUsed(years[year]!.keys, paperCounts, random);
+      final choices = years[year]![paper]!;
+      final chosen = choices[random.nextInt(choices.length)];
+      result.add(chosen);
+      rows.remove(chosen);
+    }
+    return result;
+  }
+
+  T _leastUsed<T>(Iterable<T> keys, Map<T, int> counts, Random random) {
+    final lowest = keys.map((k) => counts[k] ?? 0).reduce(min);
+    final tied = keys.where((k) => (counts[k] ?? 0) == lowest).toList();
+    final key = tied[random.nextInt(tied.length)];
+    counts[key] = lowest + 1;
+    return key;
+  }
+
   /// Fill each subject and point quota with priority questions first.
   /// Within either tier rotate years (or papers in a single year).
   List<Question> draw({
     required Map<String, dynamic> progress,
     MixFocus focus = MixFocus.even,
     required Random random,
+    bool matchEras = false,
   }) {
     if (papers.length < 2) throw StateError('선택한 기간에 회차가 부족합니다.');
+    bool preferred(Question q) => switch (focus) {
+      MixFocus.even => false,
+      MixFocus.unseen => progress[q.id] == null,
+      MixFocus.wrong => progress[q.id]?['correct'] == false,
+    };
+    if (matchEras) return _historySlots(random, preferred);
     final multipleYears =
         latest.questions.first.year != papers.last.questions.first.year;
     final result = <Question>[];
@@ -272,13 +327,8 @@ class MixedExam {
               : 1;
           if (p == latest) quotas[points] = (quotas[points] ?? 0) + 1;
           if (q.autoCredit) continue;
-          final preferred = switch (focus) {
-            MixFocus.even => false,
-            MixFocus.unseen => progress[q.id] == null,
-            MixFocus.wrong => progress[q.id]?['correct'] == false,
-          };
           final group = multipleYears ? q.year : p.id;
-          ((buckets[(points, preferred)] ??= {})[group] ??= []).add(q);
+          ((buckets[(points, preferred(q))] ??= {})[group] ??= []).add(q);
         }
       }
       for (final entry in quotas.entries) {
@@ -438,6 +488,7 @@ extension TimedStudy on StudyController {
     MixWindow window = MixWindow.all,
     MixFocus focus = MixFocus.even,
     Set<int>? sources,
+    bool matchEras = false,
   }) async {
     final pool = mixedExams.where((e) => e.id == exam.id).firstOrNull;
     if (pool == null) throw StateError('시험 설정을 다시 확인해 주세요.');
@@ -446,7 +497,13 @@ extension TimedStudy on StudyController {
         : pool.restrict(sources);
     await _startTimed(
       selected.latest,
-      selected.draw(progress: progress, focus: focus, random: Random()),
+      selected.draw(
+        progress: progress,
+        focus: focus,
+        random: Random(),
+        matchEras: matchEras,
+      ),
+      matchEras: matchEras,
       mixed: selected,
       manual: sources != null,
       window: window,
@@ -471,6 +528,7 @@ extension TimedStudy on StudyController {
     DateTime? now,
     MixedExam? mixed,
     bool manual = false,
+    bool matchEras = false,
     MixWindow window = MixWindow.all,
     MixFocus focus = MixFocus.even,
   }) => change((s) {
@@ -479,20 +537,22 @@ extension TimedStudy on StudyController {
     final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
     final custom =
         mixed != null && (window != MixWindow.all || focus != MixFocus.even);
+    final source = manual && mixed != null
+        ? '${mixed.id}::pick::${mixed.origins.join("-")}::${focus.name}'
+        : custom
+        ? '${mixed.id}::${window.name}::${focus.name}'
+        : mixed?.id ?? actual.id;
+    final title = mixed == null
+        ? actual.title
+        : manual || custom
+        ? '랜덤 · ${mixed.name} · ${manual ? mixed.selectedLabel : window.label} · ${focus.label}'
+        : '랜덤 · ${mixed.name}';
     s['mobileMock'] = {
       'id': 'timed-$at-${Random.secure().nextInt(1 << 32)}',
-      'paperId': manual && mixed != null
-          ? '${mixed.id}::pick::${mixed.origins.join("-")}::${focus.name}'
-          : custom
-          ? '${mixed.id}::${window.name}::${focus.name}'
-          : mixed?.id ?? actual.id,
-      'title': mixed == null
-          ? actual.title
-          : manual
-          ? '랜덤 · ${mixed.name} · ${mixed.selectedLabel} · ${focus.label}'
-          : custom
-          ? '랜덤 · ${mixed.name} · ${window.label} · ${focus.label}'
-          : '랜덤 · ${mixed.name}',
+      'paperId': matchEras ? '$source::eras' : source,
+      'title': matchEras
+          ? '$title · ${mixed!.origin(mixed.latest)}회 시대 구성'
+          : title,
       'profile': actual.profile,
       'ids': questions.map((q) => q.id).toList(),
       'revisions': {for (final q in questions) q.id: q.revision},

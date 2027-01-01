@@ -249,15 +249,18 @@ extension LibraryStudy on StudyController {
       state['mobileLibrary'][paper.id]?['saved'] == true;
   Map _paperGrades(StudyPaper paper) =>
       paperCheckpoint(paper)?['answers'] as Map? ?? progress;
+  // Shelf progress counts questions the learner actually needs to answer.
   int paperDone(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
-        .where((q) => q.key.isNotEmpty && grades.containsKey(q.id))
+        .where(
+          (q) => !q.autoCredit && q.key.isNotEmpty && grades.containsKey(q.id),
+        )
         .length;
   }
 
   int paperTotal(StudyPaper paper) =>
-      paper.questions.where((q) => q.key.isNotEmpty).length;
+      paper.questions.where((q) => !q.autoCredit && q.key.isNotEmpty).length;
   List<Question> paperMistakes(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
@@ -275,7 +278,7 @@ extension LibraryStudy on StudyController {
   int paperCorrect(StudyPaper paper) {
     final grades = _paperGrades(paper);
     return paper.questions
-        .where((q) => grades[q.id]?['correct'] == true)
+        .where((q) => !q.autoCredit && grades[q.id]?['correct'] == true)
         .length;
   }
 

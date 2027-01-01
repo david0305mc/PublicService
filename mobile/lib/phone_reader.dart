@@ -216,7 +216,7 @@ class _PhonePaper extends StatelessWidget {
   final ScrollController scroll;
   @override
   Widget build(BuildContext context) {
-    final done = saved != null || q.key.isEmpty;
+    final done = saved != null || q.key.isEmpty || q.autoCredit;
     final answer = choices.selected;
     final correct = saved?['correct'] == true;
     final compact = q.presentation.choices.isEmpty;
@@ -251,7 +251,9 @@ class _PhonePaper extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   if (done) ...[
-                    if (saved == null)
+                    if (q.autoCredit)
+                      Text('전원 정답 · ${q.data["points"]}점\n응답하지 않아도 정답으로 인정됩니다.')
+                    else if (saved == null)
                       const Text('정답 없음 · 채점 제외')
                     else
                       Container(
