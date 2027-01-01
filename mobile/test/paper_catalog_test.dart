@@ -128,6 +128,9 @@ void main() {
       '전달현상': '22423123114141143342',
       '전기기기': '43124421341213222314',
       '정보보호론': '21413432212341441323',
+      '조경학': '12323121312443343342',
+      '조림학': '41142113332344322442',
+      '임업경영학': '44313314142121323214',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -292,6 +295,9 @@ void main() {
     '전달현상',
     '전기기기',
     '정보보호론',
+    '조경학',
+    '조림학',
+    '임업경영학',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
