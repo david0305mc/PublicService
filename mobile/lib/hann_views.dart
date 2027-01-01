@@ -76,7 +76,7 @@ class _HannRegionState extends State<_HannRegion> {
               ),
               TextButton(
                 onPressed: () => _openHannSource(context, widget.paper),
-                child: const Text('공식 자료실'),
+                child: Text(widget.paper.imagesOnly ? '공식 기출문제 풀기' : '공식 자료실'),
               ),
             ],
           );
@@ -152,14 +152,17 @@ class _HannEntry extends StatelessWidget {
 }
 
 class HannLibrary extends StatefulWidget {
-  const HannLibrary({super.key, required this.controller});
+  const HannLibrary({super.key, required this.controller, this.papers});
+  final List<HannPaper>? papers;
   final StudyController controller;
   @override
   State<HannLibrary> createState() => _HannLibraryState();
 }
 
 class _HannLibraryState extends State<HannLibrary> {
-  final catalog = HannPaper.catalog();
+  late final catalog = widget.papers == null
+      ? HannPaper.catalog()
+      : Future.value(widget.papers!);
   StudyController get c => widget.controller;
   late String level = c.examTrack?['id'] == 'hann-basic' ? '기본' : '심화';
   String? pending;
@@ -188,6 +191,8 @@ class _HannLibraryState extends State<HannLibrary> {
       failed = paper.examId;
       failure = e is HannFileError
           ? e.message
+          : paper.imagesOnly
+          ? '제55회 기본의 공식 원본 JPG 50장을 한꺼번에 선택해 주세요.'
           : pick
           ? '파일을 읽지 못했습니다. 회차와 등급이 맞는 공식 문제지 PDF를 선택해 주세요.'
           : '다운로드하지 못했어요. 연결과 저장 공간을 확인하거나 공식 자료실에서 직접 받아 PDF를 선택해 주세요.';
@@ -202,7 +207,7 @@ class _HannLibraryState extends State<HannLibrary> {
       builder: (ctx) => AlertDialog(
         title: Text('${paper.name} 문제지를 삭제할까요?'),
         content: const Text(
-          '이 기기에 저장한 PDF만 삭제합니다. 풀이 기록은 남으며, 다시 받으면 같은 문항을 복습할 수 있어요.',
+          '이 기기에 저장한 문제지만 삭제합니다. 풀이 기록은 남으며, 다시 받으면 같은 문항을 복습할 수 있어요.',
         ),
         actions: [
           TextButton(
@@ -318,7 +323,7 @@ class _HannLibraryState extends State<HannLibrary> {
                           return const Padding(
                             padding: EdgeInsets.only(bottom: 16),
                             child: Text(
-                              '국사편찬위원회에서 회차별 문제지 PDF를 한 번 받으면 오프라인으로 풀 수 있어요. 저장한 회차는 랜덤 모의고사에도 포함됩니다.\n사진 등은 원저작자에게 권리가 있습니다. PDF는 이 기기에서만 사용하며 학습 백업에 포함되지 않습니다.',
+                              '국사편찬위원회 문제지를 한 번 저장하면 오프라인으로 풀 수 있어요. 기본 55회는 원본 JPG 50장이 필요합니다. 저장한 회차는 랜덤 모의고사에도 포함됩니다.\n사진 등은 원저작자에게 권리가 있습니다. 원문은 이 기기에서만 사용하며 학습 백업에 포함되지 않습니다.',
                               style: TextStyle(height: 1.55, fontSize: 14),
                             ),
                           );
@@ -389,11 +394,23 @@ class _HannLibraryState extends State<HannLibrary> {
               if (c.activeMock != null)
                 const Text('진행 중인 모의고사를 마치면 새 시험을 볼 수 있어요.'),
             ] else ...[
+              if (paper.imagesOnly)
+                const Text(
+                  '공식 풀이에 공개된 원본 JPG 50장을 선택하세요. 파일명이나 선택 순서에 상관없이 문항 번호를 확인합니다.',
+                ),
               FilledButton.icon(
-                onPressed: locked ? null : () => install(paper, pick: false),
-                icon: const Icon(Icons.download),
+                onPressed: locked
+                    ? null
+                    : () => install(paper, pick: paper.imagesOnly),
+                icon: Icon(
+                  paper.imagesOnly
+                      ? Icons.photo_library_outlined
+                      : Icons.download,
+                ),
                 label: Text(
-                  '문제지 받기 · ${(paper.size / 1000000).toStringAsFixed(1)} MB',
+                  paper.imagesOnly
+                      ? '내 JPG 50장 선택'
+                      : '문제지 받기 · ${(paper.size / 1000000).toStringAsFixed(1)} MB',
                 ),
               ),
               if (failed == paper.examId)
@@ -407,9 +424,9 @@ class _HannLibraryState extends State<HannLibrary> {
               children: [
                 TextButton(
                   onPressed: () => _openHannSource(context, paper),
-                  child: const Text('공식 자료실'),
+                  child: Text(paper.imagesOnly ? '공식 기출문제 풀기' : '공식 자료실'),
                 ),
-                if (!saved)
+                if (!saved && !paper.imagesOnly)
                   TextButton(
                     onPressed: locked ? null : () => install(paper, pick: true),
                     child: const Text('내 PDF 선택'),
@@ -417,7 +434,7 @@ class _HannLibraryState extends State<HannLibrary> {
                 if (saved)
                   TextButton(
                     onPressed: locked ? null : () => remove(paper),
-                    child: const Text('PDF 삭제'),
+                    child: Text(paper.imagesOnly ? '이미지 삭제' : 'PDF 삭제'),
                   ),
               ],
             ),

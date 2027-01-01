@@ -27,6 +27,55 @@ void main() {
     bank = await bundled.restoreHann(storage: _Files());
   });
 
+  const archive = String.fromEnvironment('HANN_ARCHIVE');
+  if (archive.isNotEmpty) {
+    test('restore archived originals and read all 50 practice images', () async {
+      final dir = await Directory.systemTemp.createTemp('hann-real');
+      addTearDown(() => dir.delete(recursive: true));
+      final storage = HannFiles(dir);
+      final imagePaper = catalog.singleWhere((p) => p.imagesOnly);
+      for (final p in catalog.where((p) => !p.imagesOnly)) {
+        final path = p.round >= 77
+            ? '../data/originals/hann/${p.basic ? 'basic-' : ''}${p.round}/questions.pdf'
+            : '$archive/ps5-${p.source.split('/').last}-0.pdf';
+        await Link(storage.file(p).path).create(File(path).absolute.path);
+      }
+      final jpgs = [
+        for (var i = 1; i <= 50; i++)
+          await File('$archive/ps5-q55-3/${i.toString().padLeft(2, '0')}.jpg')
+              .readAsBytes(),
+      ];
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+        if (call.method == 'directory') return dir.path;
+        expect(call.method, 'pickImages');
+        return jpgs.reversed.toList();
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+      );
+      expect(
+        await storage.install(imagePaper, pick: true, progress: (_) {}),
+        true,
+      );
+      final timer = Stopwatch()..start();
+      final restored = await bundled.restoreHann(storage: storage);
+      timer.stop();
+      // ignore: avoid_print
+      print(
+        'Restored ${catalog.length} papers in ${timer.elapsedMilliseconds} ms',
+      );
+      expect(restored.questions.length, bank.questions.length);
+      for (final (i, jpg) in jpgs.indexed) {
+        final data = await HannFiles.render(
+          imagePaper,
+          imagePaper.regions(i + 1).single,
+        );
+        expect(sha256.convert(data), sha256.convert(jpg));
+      }
+    }, timeout: const Timeout(Duration(minutes: 3)));
+  }
   test(
     'official PDFs are optional and never collide with bundled packs',
     () async {
@@ -34,10 +83,23 @@ void main() {
         catalog.where((p) => !p.basic).map((p) => p.round),
         List.generate(23, (i) => 79 - i),
       );
-      expect(
-        catalog.where((p) => p.basic).map((p) => p.round),
-        [79, 77, 75, 73, 71, 69, 67, 66, 64, 63, 61, 60, 58, 57],
-      );
+      expect(catalog.where((p) => p.basic).map((p) => p.round), [
+        79,
+        77,
+        75,
+        73,
+        71,
+        69,
+        67,
+        66,
+        64,
+        63,
+        61,
+        60,
+        58,
+        57,
+        55,
+      ]);
       expect(
         bank.questions.length,
         bundled.questions.length + catalog.length * 50,
@@ -71,7 +133,7 @@ void main() {
           expect(q.data['sourceUrl'], paper.source);
           expect(q.preview, isNot(contains(q.explanation)));
           for (final r in paper.regions(i + 1)) {
-            expect(r[0], inInclusiveRange(1, 12));
+            expect(r[0], inInclusiveRange(1, paper.imagesOnly ? 50 : 12));
             expect(r[1], inInclusiveRange(0, r[3] - 1));
             expect(r[2], inInclusiveRange(0, r[4] - 1));
             expect(r[3], lessThanOrEqualTo(1456));
@@ -128,6 +190,35 @@ void main() {
       }
     },
   );
+
+  test('practice images are reordered and verified before decoding', () async {
+    final folder = await Directory.systemTemp.createTemp('hann-images');
+    addTearDown(() => folder.delete(recursive: true));
+    final files = HannFiles(folder);
+    final data = List.generate(50, (n) => Uint8List.fromList([n, 5, 2]));
+    final paper = HannPaper({
+      ...catalog.singleWhere((p) => p.round == 55).meta,
+      'images': [
+        for (final bytes in data)
+          [sha256.convert(bytes).toString(), bytes.length, 10, 20],
+      ],
+      'bytes': 150,
+      'bundleHash': sha256.convert(data.expand((v) => v).toList()).toString(),
+    });
+    final part = File('${folder.path}/picked');
+    await expectLater(
+      files.collectImages(paper, [...data.take(49), data.first], part),
+      throwsA(isA<HannFileError>()),
+    );
+    expect(await part.exists(), false);
+    await files.collectImages(paper, data.reversed.toList(), part);
+    await files.accept(paper, part);
+    for (final i in [1, 26, 50]) {
+      expect(await files.imageAt(paper, i), data[i - 1]);
+    }
+    await files.file(paper).writeAsBytes(List.filled(150, 0));
+    await expectLater(files.imageAt(paper, 1), throwsA(isA<HannFileError>()));
+  });
 
   test('new and old rounds mix without changing the score or level', () async {
     for (final basic in [false, true]) {
@@ -207,6 +298,91 @@ void main() {
     },
   );
 
+  test(
+    'device restore isolates failed paper checks and skips missing files',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('hann-native');
+      addTearDown(() => dir.delete(recursive: true));
+      final files = HannFiles(dir, native: true);
+      for (final p in catalog.take(3)) {
+        final file = await files.file(p).open(mode: FileMode.write);
+        await file.truncate(p.size);
+        await file.close();
+      }
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final checked = <String>[];
+      messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+        expect(call.method, 'verify');
+        final hash = call.arguments['sha'] as String;
+        checked.add(hash);
+        if (hash == catalog[0].sha) throw PlatformException(code: 'missing');
+        return hash == catalog[2].sha;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+      );
+      final restored = await bundled.restoreHann(storage: files);
+      expect(checked, catalog.take(3).map((p) => p.sha));
+      expect(restored.questions.length, bundled.questions.length + 50);
+      expect(restored.hasHannPaper(catalog[2]), true);
+    },
+  );
+  testWidgets('library fits narrow screens and preserves cancellation', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 760);
+    addTearDown(tester.view.reset);
+    final c = await StudyController.load(MemoryStorage(), bundled);
+    final calls = <String>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final dir = await tester.runAsync(
+      () => Directory.systemTemp.createTemp('hann-cancel'),
+    );
+    addTearDown(() => dir!.delete(recursive: true));
+    messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+      calls.add(call.method);
+      if (call.method == 'directory') return dir!.path;
+      return false;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(1.35)),
+          child: HannLibrary(controller: c, papers: catalog),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('제79회 심화'), findsOneWidget);
+    await tester.tap(find.text('기본'));
+    await tester.pumpAndSettle();
+    expect(find.text('저장 0 / 15회분'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('내 JPG 50장 선택'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('내 JPG 50장 선택'));
+    await tester.pump();
+    for (var i = 0; i < 20 && c.busy; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    expect(c.busy, false);
+    expect(calls, ['directory', 'pickImages']);
+    expect(c.bank, bundled);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
   testWidgets(
     'phone reader shows the right PDF regions including shared material',
     (tester) async {

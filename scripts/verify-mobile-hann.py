@@ -28,6 +28,22 @@ def audit(row, sheets):
     token = 'basic' if level == '기본' else 'advanced'
     key = f'hann-{token}-{n}'
     post = row['paperUrl'].rsplit('/', 1)[1]
+    if n == 55:
+        sheet = sheets[row['paperUrl']]
+        check(row['level']=='기본' and row['paperUrl']=='https://www.historyexam.go.kr/practice/exams/basic/55', key)
+        check(row['examDate']==sheet['examDate'] and row['notice']==sheet['keyUrl'] and
+              row['booklet'] is None and row['answerPublished'] is None, key)
+        check(row['answers']==sheet['subjects']['기본'] and row['points']==sheet['points'], key)
+        check(row['answerSha256']==sheet['answerSha256'] and row['sha256']==sheet['paperSha256'], key)
+        check(row['commentary']=='paper-notes/55.json', key)
+        images = row['images']
+        check(len(images)==len(set(i[0] for i in images))==50 and sum(i[1] for i in images)==row['bytes'], key)
+        check(hashlib.sha256(''.join(i[0]+'\n' for i in images).encode()).hexdigest()==row['sha256'], key)
+        check(sum(map(int,row['points']))==100, key)
+        notes = read(CONTENT / row['commentary'])['items']
+        check(len(notes)==50 and all(item['number']==j and len(item['notes'])==4 and item['summary']
+                                    for j,item in enumerate(notes,1)), key)
+        return key
     check(re.fullmatch(r'https://www.historyexam.go.kr/web/qbank/res/\d+', row['paperUrl']), key)
     check(re.fullmatch(r'https://www.historyexam.go.kr/api/site/files/[a-zA-Z0-9_-]+\?download=1',
                        row['download']), key)
@@ -71,6 +87,20 @@ def audit(row, sheets):
 
 def verify_source(row, source, pixels):
     key = row['round'], row['level']
+    if row['round'] == 55:
+        folder = source/'ps5-q55-3'
+        check(hashlib.sha256((source/'ps5-a55-3').read_bytes()).hexdigest()==row['answerSha256'], key)
+        bundle = hashlib.sha256()
+        for j,entry in enumerate(row['images'],1):
+            path = folder/f'{j:02}.jpg'
+            data = path.read_bytes()
+            with Image.open(path) as image:
+                check([hashlib.sha256(data).hexdigest(),len(data),*image.size]==entry,key,j)
+                if pixels:
+                    image.load()
+            bundle.update(data)
+        check(bundle.hexdigest()==row['bundleHash'], key)
+        return
     if row['round'] >= 77:
         name = ('basic-' if row['level'] == '기본' else '') + str(row['round'])
         folder = SOURCES / 'hann' / name
@@ -122,4 +152,4 @@ if __name__ == '__main__':
     for row in read(CONTENT / 'hann-papers.json'):
         label = audit(row, past)
         verify_source(row, args.source, args.pixels)
-        print(label, '50 keys, 100 points, 12 pages', flush=True)
+        print(label, '50 keys, 100 points,', '50 images' if 'images' in row else '12 pages', flush=True)

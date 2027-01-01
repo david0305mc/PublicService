@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data' show BytesBuilder;
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
@@ -20,6 +21,9 @@ class HannPaper {
   HannPaper(this.meta);
   final Map<String, dynamic> meta;
   int get round => meta['round'] as int;
+  bool get imagesOnly => meta['images'] != null;
+  List<List> get images => (meta['images'] as List).cast<List>();
+  String get fileDigest => imagesOnly ? meta['bundleHash'] as String : sha;
   String get level => meta['level'] as String;
   bool get basic => level == '기본';
   String get profile => basic ? 'hann-basic' : 'hann-advanced';
@@ -39,10 +43,21 @@ class HannPaper {
         .toList();
   }
 
-  List<List<int>> regions(int number) => [
-    if (meta['shared']['$number'] case final List shared) shared.cast<int>(),
-    (meta['boxes'][number - 1] as List).cast<int>(),
-  ];
+  List<List<int>> regions(int number) => imagesOnly
+      ? [
+          [
+            number,
+            0,
+            0,
+            images[number - 1][2] as int,
+            images[number - 1][3] as int,
+          ],
+        ]
+      : [
+          if (meta['shared']['$number'] case final List shared)
+            shared.cast<int>(),
+          (meta['boxes'][number - 1] as List).cast<int>(),
+        ];
 
   Future<List<Map<String, dynamic>>> records({AssetBundle? bundle}) async {
     final raw = await (bundle ?? rootBundle).loadString(
@@ -89,7 +104,9 @@ class HannPaper {
         'unit': eras[meta['eras'][i]]!,
         'topic': item['topic'],
         'prompt': '$name $n번',
-        'preview': '$name $n번 · 문제지 ${meta['boxes'][i][0]}쪽',
+        'preview': imagesOnly
+            ? '$name $n번'
+            : '$name $n번 · 문제지 ${meta['boxes'][i][0]}쪽',
         'text':
             '${item['topic']}\n$summary\n${(item['notes'] as List).join("\n")}',
         'answerLabelsOnly': true,
@@ -110,7 +127,8 @@ class HannFileError implements Exception {
 /// Native PDF decoders receive only hash-checked files, never an arbitrary
 /// picker URI. The directory is private and excluded from cloud backups.
 class HannFiles {
-  HannFiles(this.folder);
+  HannFiles(this.folder, {this.native = false});
+  final bool native;
   final Directory folder;
   static const channel = MethodChannel('kr.smartgichul.app/hann');
   static Future<HannFiles> open() async {
@@ -118,17 +136,35 @@ class HannFiles {
     if (path == null || path.isEmpty) {
       throw const HannFileError('저장 공간을 열 수 없습니다.');
     }
-    return HannFiles(Directory(path));
+    return HannFiles(Directory(path), native: true);
   }
 
-  File file(HannPaper paper) => File('${folder.path}/${paper.sha}.pdf');
-  Future<bool> matches(File input, HannPaper paper) async =>
-      await input.exists() &&
-      await input.length() == paper.size &&
-      (await sha256.bind(input.openRead()).first).toString() == paper.sha;
+  File file(HannPaper paper) => File(
+    '${folder.path}/${paper.sha}.${paper.imagesOnly ? 'images' : 'pdf'}',
+  );
+  Future<bool> matches(File input, HannPaper paper) async {
+    if (!await input.exists() || await input.length() != paper.size) {
+      return false;
+    }
+    // Recheck on the platform worker at startup. Temp files and the JPG
+    // bundle always go through the independent Dart byte check.
+    if (native && !paper.imagesOnly && input.path == file(paper).path) {
+      try {
+        return await channel.invokeMethod<bool>('verify', {'sha': paper.sha}) ==
+            true;
+      } on PlatformException {
+        return false;
+      }
+    }
+    return (await sha256.bind(input.openRead()).first).toString() ==
+        paper.fileDigest;
+  }
 
   Future<void> accept(HannPaper paper, File temp) async {
     if (!await matches(temp, paper)) {
+      if (paper.imagesOnly) {
+        throw const HannFileError('원본 JPG 50장을 다시 확인해 주세요.');
+      }
       throw HannFileError(
         '${paper.name} 공식 문제지와 다른 파일입니다. 회차·등급과 문제지 PDF인지 확인해 주세요.',
       );
@@ -143,7 +179,14 @@ class HannFiles {
   }) async {
     final temp = File('${folder.path}/${paper.sha}.part');
     try {
-      if (pick) {
+      if (paper.imagesOnly) {
+        final parts = await channel.invokeMethod<Object>('pickImages', {
+          'sha': paper.sha,
+          'bytes': paper.size,
+        });
+        if (parts == false || parts == null) return false;
+        await collectImages(paper, (parts as List).cast<Uint8List>(), temp);
+      } else if (pick) {
         final got = await channel.invokeMethod<bool>('pick', {
           'sha': paper.sha,
           'bytes': paper.size,
@@ -156,6 +199,47 @@ class HannFiles {
       return true;
     } finally {
       if (await temp.exists()) await temp.delete();
+    }
+  }
+
+  // Compare original bytes, never rely on names or picker order.
+  Future<void> collectImages(
+    HannPaper paper,
+    List<Uint8List> images,
+    File temp,
+  ) async {
+    final byHash = {
+      for (final image in images) sha256.convert(image).toString(): image,
+    };
+    if (images.length != 50 ||
+        byHash.length != 50 ||
+        paper.images.any((entry) => byHash[entry.first]?.length != entry[1])) {
+      throw const HannFileError(
+        '제55회 기본 원본 JPG 50장을 모두 선택해 주세요. 중복되거나 편집한 이미지는 사용할 수 없습니다.',
+      );
+    }
+    final data = BytesBuilder(copy: false);
+    for (final item in paper.images) {
+      data.add(byHash[item.first]!);
+    }
+    await temp.writeAsBytes(data.takeBytes(), flush: true);
+  }
+
+  Future<Uint8List> imageAt(HannPaper paper, int number) async {
+    final entry = paper.images[number - 1];
+    final offset = paper.images
+        .take(number - 1)
+        .fold<int>(0, (sum, row) => sum + (row[1] as int));
+    final source = await file(paper).open();
+    try {
+      await source.setPosition(offset);
+      final bytes = await source.read(entry[1] as int);
+      if (sha256.convert(bytes).toString() != entry.first) {
+        throw const HannFileError('문제지 이미지를 다시 확인해 주세요.');
+      }
+      return bytes;
+    } finally {
+      await source.close();
     }
   }
 
@@ -204,6 +288,7 @@ class HannFiles {
   }
 
   static Future<Uint8List> render(HannPaper paper, List<int> region) async {
+    if (paper.imagesOnly) return (await open()).imageAt(paper, region.first);
     final bytes = await channel.invokeMethod<Uint8List>('render', {
       'sha': paper.sha,
       'region': region,

@@ -2162,3 +2162,9 @@ npm run mobile:validate
 ## 2022~2025년 공식 문제지 답안지
 
 `past-sheets.json`은 외부 공식 시험지와 함께 사용하는 채점 전용 자료다. 원본 문제를 포함하지 않는다. 출처와 원본 해시, 대조 명령은 [인수인계](../../HANDOFF.md)를 참고한다. 과목별 문자열의 첫 칸이 1번이다. 별표는 전원 정답, 하이픈은 제외 문항으로 번호를 당기지 않는다. 한능검은 배점 문자열을 같은 순서로 적용한다. 2026년은 기존 guidebooks 자료를 재사용한다.
+
+## 한능검 추가 자료 검증
+
+`hann-papers.json`은 회차별 출처, 해시, 문항 위치, 정답, 배점, 시대, 자체 해설 경로를 관리한다. PDF 위치는 1456×2064 기준이며 공통 자료는 두 문항 모두에 연결한다. `*`는 심화 63회 42번 전원 정답이다. 기본 55회는 문항별 JPG 해시·길이·크기와 번호순 결합 해시를 사용한다. 앱은 학습자가 선택한 파일을 확인한 후 표시한다. PDF·JPG·렌더링 결과를 커밋하지 않는다.
+
+원본이 있을 때 저장소 루트에서 `.venv/bin/python scripts/verify-mobile-hann.py --source /절대경로/exam-sheets --pixels`를 실행한다. 심화 77~79회, 기본 77·79회는 `data/originals/hann`도 필요하다. 모바일 디렉터리에서 `flutter test test/hann_papers_test.dart --dart-define=HANN_ARCHIVE=/절대경로/exam-sheets`로 보관 자료 전체를 복원해 확인한다.

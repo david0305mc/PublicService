@@ -22,11 +22,15 @@ class HistoryPapers(unittest.TestCase):
             self.assertRegex(row['eras'], '^[ABCDEFX]{50}$')
         self.assertEqual(len({p['sha256'] for p in self.rows}), len(seen))
         self.assertEqual({p['round'] for p in self.rows if p['level'] == '심화'}, set(range(57, 80)))
-        self.assertEqual({p['round'] for p in self.rows if p['level'] == '기본'}, {57, 58, 60, 61, 63, 64, 66, 67, 69, 71, 73, 75, 77, 79})
+        self.assertEqual({p['round'] for p in self.rows if p['level'] == '기본'}, {55, 57, 58, 60, 61, 63, 64, 66, 67, 69, 71, 73, 75, 77, 79})
 
     def test_standalone_questions_keep_their_shared_passage(self):
         starts = {72: 47, 69: 47, 67: 47, 66: 30, 63: 47, 62: 49, 61: 29, 57: 35}
         for row in self.rows:
+            if row['round'] == 55:
+                self.assertEqual(len(row['images']), 50)
+                self.assertNotIn('boxes', row)
+                continue
             n = starts.get(row['round']) if row['level'] == '심화' else None
             if n is None:
                 self.assertEqual(row['shared'], {})

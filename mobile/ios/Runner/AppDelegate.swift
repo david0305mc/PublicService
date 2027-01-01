@@ -1,3 +1,4 @@
+import CryptoKit
 import Flutter
 import UIKit
 import UniformTypeIdentifiers
@@ -23,7 +24,7 @@ import UniformTypeIdentifiers
 
 private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
   private let worker = DispatchQueue(label: "kr.smartgichul.app.hann.pdf", qos: .userInitiated)
-  private var pending: (URL, Int, FlutterResult)?
+  private var pending: (URL, Int, FlutterResult, Bool)?
 
   private func directory() throws -> URL {
     let files = FileManager.default
@@ -45,6 +46,15 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
         throw CocoaError(.fileReadInvalidFileName)
       }
       switch call.method {
+      case "verify":
+        let file = dir.appendingPathComponent(sha + ".pdf")
+        worker.async {
+          let matches = autoreleasepool { () -> Bool in
+            guard let data = try? Data(contentsOf: file, options: .mappedIfSafe) else { return false }
+            return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() == sha
+          }
+          DispatchQueue.main.async { result(matches) }
+        }
       case "render":
         guard let region = args["region"] as? [Int] else { throw CocoaError(.fileReadCorruptFile) }
         let file = dir.appendingPathComponent(sha + ".pdf")
@@ -55,7 +65,8 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
             else { result(FlutterError(code: "pdf", message: "Cannot read paper", details: nil)) }
           }
         }
-      case "pick":
+      case "pick", "pickImages":
+        let images = call.method == "pickImages"
         guard pending == nil, let size = args["bytes"] as? Int, (1...64000000).contains(size),
               let scene = UIApplication.shared.connectedScenes.first(where: {
                 $0.activationState == .foregroundActive
@@ -63,10 +74,10 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
               var presenter = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
         else { throw CocoaError(.fileReadUnknown) }
         while let next = presenter.presentedViewController { presenter = next }
-        pending = (dir.appendingPathComponent(sha + ".part"), size, result)
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf], asCopy: false)
+        pending = (dir.appendingPathComponent(sha + ".part"), size, result, images)
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: images ? [.jpeg] : [.pdf], asCopy: false)
         picker.delegate = self
-        picker.allowsMultipleSelection = false
+        picker.allowsMultipleSelection = images
         presenter.present(picker, animated: true)
       default:
         result(FlutterMethodNotImplemented)
@@ -82,10 +93,35 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
   }
 
   func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-    guard let (dest, size, reply) = pending else { return }
+    guard let (dest, size, reply, images) = pending else { return }
     pending = nil
     guard let source = urls.first else { reply(false); return }
     worker.async {
+      if images {
+        do {
+          guard urls.count == 50, size <= 5_000_000 else { throw CocoaError(.fileReadCorruptFile) }
+          var remaining = size
+          let chunks = try urls.map { url -> FlutterStandardTypedData in
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            let input = try FileHandle(forReadingFrom: url)
+            defer { try? input.close() }
+            var data = Data()
+            while let part = try input.read(upToCount: 65536), !part.isEmpty {
+              remaining -= part.count
+              guard remaining >= 0 else { throw CocoaError(.fileReadTooLarge) }
+              data.append(part)
+            }
+            return FlutterStandardTypedData(bytes: data)
+          }
+          DispatchQueue.main.async { reply(chunks) }
+        } catch {
+          DispatchQueue.main.async {
+            reply(FlutterError(code: "picker", message: "Cannot read images", details: nil))
+          }
+        }
+        return
+      }
       let scoped = source.startAccessingSecurityScopedResource()
       defer { if scoped { source.stopAccessingSecurityScopedResource() } }
       do {
