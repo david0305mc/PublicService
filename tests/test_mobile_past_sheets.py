@@ -103,7 +103,8 @@ class PastSheets(unittest.TestCase):
                 '전기자기학': [10, 18, 20], '자동제어': [6, 10, 15, 20],
                 '기계설계': [7, 13, 20], '기계공작법': [9, 16, 20],
                 '경영학': [6, 11, 16, 20], '경제학원론': [8, 14, 20],
-                '회계학': [6, 10, 14, 20]}
+                '회계학': [6, 10, 14, 20], '건축계획학': [7, 13, 20],
+                '건축구조학': [6, 12, 18, 20], '건축시공학': [7, 14, 20]}
         files = list((CONTENT / 'paper-notes').glob('seoul-4028-*.json'))
         original = json.loads((CONTENT/'reviews/guide-localfinance.json').read_text())
         archive = sheets.ROOT / original['originals'][0]['archive']['path']

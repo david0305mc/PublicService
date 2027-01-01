@@ -110,6 +110,9 @@ void main() {
       '경영학': '32334142143423241123',
       '경제학원론': '21134232441434124431',
       '회계학': '11232224144433243121',
+      '건축계획학': '21224234424132144313',
+      '건축구조학': '31224243132423311424',
+      '건축시공학': '21241132333414423243',
     };
     for (final entry in keys.entries) {
       final guide = seoul.singleWhere((g) => g['subject'] == entry.key);
@@ -252,6 +255,9 @@ void main() {
     '경영학',
     '경제학원론',
     '회계학',
+    '건축계획학',
+    '건축구조학',
+    '건축시공학',
   ]) {
     testWidgets('$subject choice notes open after grading on a narrow phone', (
       tester,
