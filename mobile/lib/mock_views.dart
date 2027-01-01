@@ -67,8 +67,12 @@ class MockLobby extends StatelessWidget {
                       Text(
                         c.validMock
                             ? '저장된 답안 ${current['answers'].length}개'
+                            : c.missingHannRounds(current).isNotEmpty
+                            ? '문제지를 다시 추가하면 저장된 답안으로 이어 풀 수 있어요.'
                             : '문항 버전이 변경되었습니다. 원래 기록은 이 기기에 남습니다.',
                       ),
+                      if (!c.validMock)
+                        _RestoreHann(controller: c, run: current),
                       FilledButton(
                         onPressed: c.busy || !c.validMock
                             ? null
@@ -161,18 +165,11 @@ class MockLobby extends StatelessWidget {
                       ),
                     ),
                     for (final pool in mixed)
-                      ListTile(
-                        title: Text(pool.name),
-                        subtitle: Text(
-                          '${pool.range}\n${pool.latest.expected}문항 · ${pool.latest.minutes}분',
-                        ),
-                        isThreeLine: true,
-                        trailing: FilledButton(
-                          onPressed: current != null || c.busy
-                              ? null
-                              : () => launch(() => c.startMixedMock(pool)),
-                          child: const Text('랜덤 시작'),
-                        ),
+                      _MixRow(
+                        key: ValueKey(pool.id),
+                        pool: pool,
+                        controller: c,
+                        launch: launch,
                       ),
                   ],
                 ),
@@ -637,13 +634,17 @@ class MockResultScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => _QuestionTextGate(
-    bank: controller.bank,
-    questions: [
-      for (final id in result['ids'] as List) ?controller.bank.byId[id],
-    ],
-    title: '모의고사 결과',
-    builder: results,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller,
+    builder: (context, _) => _QuestionTextGate(
+      key: ObjectKey(controller.bank),
+      bank: controller.bank,
+      questions: [
+        for (final id in result['ids'] as List) ?controller.bank.byId[id],
+      ],
+      title: '모의고사 결과',
+      builder: results,
+    ),
   );
 
   Widget results(BuildContext context) {
@@ -673,6 +674,8 @@ class MockResultScreen extends StatelessWidget {
                 : '${result['thresholdMet'] == true ? '평균 60점·과목별 40점 기준 충족' : '평균 60점·과목별 40점 기준 미달'}${result['profile'] == 'realtor-stage2' ? '\n해당 교시의 연습 결과입니다. 2차 전체 합격 판정이 아닙니다.' : '\n공식 합격 판정이 아닌 연습 결과입니다.'}',
           ),
           Text(result['expired'] == true ? '시간 종료로 자동 제출했습니다.' : '답안을 제출했습니다.'),
+          if (hann) _RestoreHann(controller: c, run: result),
+          _MockInsights(controller: c, result: result),
           const SizedBox(height: 16),
           for (final entry in (result['subjects'] as Map).entries)
             ListTile(
@@ -758,7 +761,12 @@ class MockResultScreen extends StatelessWidget {
                               context,
                               q.data['answerSourceUrl'] as String?,
                             ),
-                            child: const Text('공식 최종정답'),
+                            child: Text(
+                              q.hannPaper != null &&
+                                      q.data['answerPublished'] == null
+                                  ? '공식 정답 자료'
+                                  : '공식 최종정답',
+                            ),
                           ),
                         ],
                       ),
@@ -767,6 +775,294 @@ class MockResultScreen extends StatelessWidget {
                   ],
                 );
               },
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MixRow extends StatefulWidget {
+  const _MixRow({
+    super.key,
+    required this.pool,
+    required this.controller,
+    required this.launch,
+  });
+  final MixedExam pool;
+  final StudyController controller;
+  final Future<void> Function(Future<void> Function()) launch;
+
+  @override
+  State<_MixRow> createState() => _MixRowState();
+}
+
+class _MixRowState extends State<_MixRow> {
+  MixWindow window = MixWindow.all;
+  MixFocus focus = MixFocus.even;
+
+  Future<void> configure() async {
+    var period = window;
+    var priority = focus;
+    final apply = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: StatefulBuilder(
+            builder: (context, update) {
+              final pool = widget.pool.within(period);
+              final progress = widget.controller.progress;
+              final eligible = pool.papers
+                  .expand((p) => p.questions)
+                  .where((q) => !q.autoCredit);
+              final wrong = eligible
+                  .where((q) => progress[q.id]?['correct'] == false)
+                  .length;
+              final fresh = eligible
+                  .where((q) => progress[q.id] == null)
+                  .length;
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    widget.pool.name,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text('출제 기간 · 최신 수록 ${pool.latest.questions.first.year}년 기준'),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final item in MixWindow.values)
+                        ChoiceChip(
+                          label: Text(item.label),
+                          selected: period == item,
+                          onSelected: (_) => update(() => period = item),
+                        ),
+                    ],
+                  ),
+                  Text(pool.range),
+                  if (pool.papers.length < 2)
+                    const Text('두 회차 이상 필요해요. 기간을 늘리거나 문제지를 추가해 주세요.'),
+                  const SizedBox(height: 20),
+                  const Text('출제 방식'),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final item in MixFocus.values)
+                        ChoiceChip(
+                          label: Text(item.label),
+                          selected: priority == item,
+                          onSelected: (_) => update(() => priority = item),
+                        ),
+                    ],
+                  ),
+                  Text('안 푼 문제 $fresh개 · 최근 오답 $wrong개'),
+                  const SizedBox(height: 8),
+                  Text(switch (priority) {
+                    MixFocus.even => '연도별로 고르게 섞어요. 같은 해의 기출만 있다면 회차별로 섞어요.',
+                    MixFocus.unseen => '풀이 기록이 없는 문제를 먼저 뽑아요. 과목별 문항 수와 배점을 맞추기 위해 부족한 만큼 다른 문제로 채워요.',
+                    MixFocus.wrong => '마지막에 틀렸거나 미응답으로 제출한 문제를 먼저 뽑아요. 과목별 문항 수와 배점을 맞추기 위해 부족한 만큼 다른 문제로 채워요.',
+                  }),
+                  const SizedBox(height: 20),
+                  FilledButton(
+                    onPressed: pool.papers.length < 2
+                        ? null
+                        : () => Navigator.pop(context, true),
+                    child: const Text('설정 적용'),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    if (mounted && apply == true) {
+      setState(() {
+        window = period;
+        focus = priority;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pool = widget.pool.within(window);
+    final c = widget.controller;
+    final locked = c.activeMock != null || c.busy;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            pool.name,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          ),
+          Text(
+            '${pool.range} · ${pool.latest.expected}문항 · ${pool.latest.minutes}분',
+          ),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                onPressed: locked ? null : configure,
+                icon: const Icon(Icons.tune, size: 18),
+                label: Text('${window.label} · ${focus.label}'),
+              ),
+              FilledButton(
+                onPressed: locked || pool.papers.length < 2
+                    ? null
+                    : () => widget.launch(
+                        () => c.startMixedMock(
+                          widget.pool,
+                          window: window,
+                          focus: focus,
+                        ),
+                      ),
+                child: const Text('랜덤 시작'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MockInsights extends StatelessWidget {
+  const _MockInsights({required this.controller, required this.result});
+  final StudyController controller;
+  final Map<String, dynamic> result;
+
+  Future<void> retry(
+    BuildContext context,
+    List<Question> items,
+    String label,
+  ) async {
+    final c = controller;
+    if (c.busy) return;
+    if (c.session != null &&
+        c.session!['paperId'] == null &&
+        c.session!['answers'].length < c.session!['ids'].length) {
+      final proceed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('복습을 시작할까요?'),
+          content: const Text('진행 중인 연습은 종료됩니다. 이미 제출한 답과 학습 기록은 남아요.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('취소'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('복습 시작'),
+            ),
+          ],
+        ),
+      );
+      if (proceed != true || !context.mounted) return;
+    }
+    try {
+      await c.start(items, label: label);
+      if (context.mounted) {
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => Reader(controller: c)));
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('복습을 시작하지 못했어요. 문제지와 저장 공간을 확인해 주세요.')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final before = c.previousMock(result);
+    final diff = (result['score'] as num) - (before?['score'] as num? ?? 0);
+    final misses = c.mockMisses(result);
+    final hann = isHannProfile(result['profile']);
+    final totalMissed = (result['results'] as Map).values
+        .where((v) => v['correct'] == false)
+        .length;
+    final groups = <String, List<bool>>{};
+    for (final id in result['ids'] as List) {
+      final q = c.bank.byId[id];
+      if (q == null || q.revision != result['revisions'][id] || q.autoCredit) {
+        continue;
+      }
+      final key = hann ? q.data['unit'] as String? : q.subject;
+      if (key != null) {
+        (groups[key] ??= []).add(result['results'][id]['correct'] == true);
+      }
+    }
+    int right(String key) => groups[key]!.where((v) => v).length;
+    double rate(String key) => right(key) / groups[key]!.length;
+    final ranked = groups.keys.toList()
+      ..sort((a, b) {
+        final byRate = rate(a).compareTo(rate(b));
+        return byRate != 0
+            ? byRate
+            : groups[b]!.length.compareTo(groups[a]!.length);
+      });
+    final weak = ranked.firstOrNull;
+    final label = weak == null
+        ? ''
+        : hann
+        ? weak
+        : c.bank.subjectName(weak);
+    final subset = weak == null
+        ? <Question>[]
+        : c.mockMisses(
+            result,
+            unit: hann ? weak : null,
+            subject: hann ? null : weak,
+          );
+    if (before == null && totalMissed == 0) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (before != null)
+            Text(
+              '직전 ${(before['score'] as num).toStringAsFixed(1)}점 · ${diff.abs() < 0.05 ? "같은 점수" : "${diff.abs().toStringAsFixed(1)}점 ${diff > 0 ? "상승" : "하락"}"}',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          if (weak != null && subset.isNotEmpty && groups.length > 1)
+            Text(
+              '정답률이 가장 낮은 ${hann ? "시대" : "과목"} · $label ${right(weak)}/${groups[weak]!.length}문항',
+            ),
+          if (misses.length < totalMissed)
+            const Text('미저장 문제지나 정답이 변경된 문항은 다시 풀기에서 제외됩니다.'),
+          if (misses.isNotEmpty)
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton(
+                  onPressed: () => retry(context, misses, '모의고사 오답 복습'),
+                  child: Text('오답·미응답 ${misses.length}문항 다시 풀기'),
+                ),
+                if (subset.isNotEmpty && subset.length < misses.length)
+                  TextButton(
+                    onPressed: () => retry(context, subset, '$label 오답 복습'),
+                    child: Text('$label ${subset.length}문항 복습'),
+                  ),
+              ],
             ),
         ],
       ),

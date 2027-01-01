@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
@@ -328,6 +329,81 @@ void main() {
       expect(restored.hasHannPaper(catalog[2]), true);
     },
   );
+  test(
+    'prioritised draws keep exact scores across both levels and all windows',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      for (final pool in c.mixedExams.where(
+        (p) => isHannProfile(p.latest.profile),
+      )) {
+        final papers = pool.papers;
+        expect(papers.first.questions.first.year, 2026);
+        for (final window in MixWindow.values) {
+          final scoped = pool.within(window);
+          if (window != MixWindow.all) {
+            expect(
+              scoped.papers.last.questions.first.year,
+              2027 - window.years,
+            );
+          }
+          final chosen = scoped.papers.last.questions
+              .where((q) => !q.autoCredit)
+              .take(8)
+              .toList();
+          final progress = <String, dynamic>{
+            for (final q in chosen) q.id: {'correct': false},
+          };
+          for (final focus in MixFocus.values) {
+            for (var seed = 0; seed < 8; seed++) {
+              final draw = scoped.draw(
+                progress: progress,
+                focus: focus,
+                random: Random(seed),
+              );
+              expect(draw.map((q) => q.id).toSet(), hasLength(50));
+              expect(draw.any((q) => q.autoCredit), false);
+              expect(
+                draw.map((q) => q.data['points']),
+                unorderedEquals(
+                  pool.latest.questions.map((q) => q.data['points']),
+                ),
+              );
+              if (focus == MixFocus.wrong) expect(draw, containsAll(chosen));
+              if (focus == MixFocus.unseen) {
+                expect(draw.where(chosen.contains), isEmpty);
+              }
+            }
+          }
+        }
+      }
+    },
+  );
+
+  test('backup identifies missing papers across levels and recovers the paused mock', () async {
+    for (final basic in [true, false]) {
+      final store = MemoryStorage();
+      final c = await StudyController.load(store, bank);
+      final mix = c.mixedExams.singleWhere(
+        (p) => p.latest.profile == (basic ? 'hann-basic' : 'hann-advanced'),
+      );
+      await c.startMixedMock(mix);
+      await c.pauseMock();
+      final other = await StudyController.load(store, bundled);
+      final ids = (other.activeMock!['ids'] as List).cast<String>();
+      final missing = ids
+          .map((id) => bank.byId[id]!.hannPaper?.round)
+          .whereType<int>()
+          .toSet();
+      expect(missing, isNotEmpty);
+      expect(other.validMock, false);
+      expect(other.missingHannRounds(other.activeMock).toSet(), missing);
+      final restored = await StudyController.load(store, bank);
+      expect(restored.missingHannRounds(restored.activeMock), isEmpty);
+      expect(restored.validMock, true);
+      expect(restored.activeMock!['ids'], ids);
+    }
+  });
+
   testWidgets('library fits narrow screens and preserves cancellation', (
     tester,
   ) async {

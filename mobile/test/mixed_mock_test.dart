@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
@@ -72,4 +74,113 @@ void main() {
     expect(rows.map((q) => q.year).toSet().length, greaterThan(1));
     await tester.pumpWidget(const SizedBox());
   });
+  test('year windows and priority tiers preserve subject counts', () async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    await c.configureExam('general-admin-9', ['national']);
+    final pool = c.mixedExams.first;
+    final first = pool.latest.questions.first.year;
+    for (final window in MixWindow.values) {
+      final selected = pool.within(window);
+      final years = selected.papers.map((p) => p.questions.first.year).toSet();
+      expect(years, contains(first));
+      if (window != MixWindow.all) {
+        expect(years.every((y) => y > first - window.years), true);
+      }
+      final rows = selected.papers.expand((p) => p.questions).toList();
+      final preferred = pool.latest.questions
+          .where((q) => q.data['number'] <= 3)
+          .toSet();
+      expect(preferred, isNotEmpty);
+      for (final focus in [MixFocus.wrong, MixFocus.unseen]) {
+        final progress = <String, dynamic>{
+          for (final q in rows)
+            if (focus != MixFocus.unseen || !preferred.contains(q))
+              q.id: {'correct': !preferred.contains(q)},
+        };
+        final draw = selected.draw(
+          progress: progress,
+          focus: focus,
+          random: Random(16),
+        );
+        expect(draw.toSet(), hasLength(pool.latest.expected));
+        expect(draw, containsAll(preferred));
+        expect(
+          draw.map((q) => q.subject),
+          pool.latest.questions.map((q) => q.subject),
+        );
+        expect(draw.every((q) => years.contains(q.year)), true);
+        expect(draw.every((q) => q.data['examType'] == 'national'), true);
+      }
+    }
+  });
+  test('custom mixed sessions keep settings through export and compare only earlier matches', () async {
+    final c = await StudyController.load(MemoryStorage(), bank);
+    final pool = c.mixedExams.firstWhere(
+      (p) => p.latest.profile == 'hann-advanced',
+    );
+    for (final mode in [MixFocus.unseen, MixFocus.even, MixFocus.unseen]) {
+      await c.startMixedMock(pool, focus: mode, window: MixWindow.recent3);
+      final run = c.activeMock!;
+      expect(run['title'], contains('최근 3개년'));
+      expect(run['title'], contains(mode.label));
+      expect(parseState(c.export())['mobileMock']['paperId'], run['paperId']);
+      final q = bank.byId[run['ids'].first]!;
+      await c.chooseMockAnswer(q.key.first);
+      await c.finishMock(now: DateTime(2028, 1, c.mockHistory.length + 1));
+    }
+    final first = c.mockHistory.first;
+    expect(c.previousMock(first), isNull);
+    expect(c.previousMock(c.mockHistory[1]), isNull);
+    expect(c.previousMock(c.mockHistory.last)?['id'], first['id']);
+    expect(c.mockMisses(first), hasLength(49));
+    expect(
+      c.mockMisses(first).map((q) => q.id),
+      isNot(contains(first['ids'].first)),
+    );
+  });
+  testWidgets(
+    'random settings apply before starting and the weakest area opens review',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 780);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.configureExam('hann-advanced', ['hann']);
+      await tester.pumpWidget(MaterialApp(home: MockLobby(controller: c)));
+      await tester.tap(find.text('랜덤 모의고사'));
+      await tester.pumpAndSettle();
+      Future<void> press(String text) async {
+        final finder = find.text(text).first;
+        await tester.ensureVisible(finder);
+        await tester.pumpAndSettle();
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      await press('전체 · 고르게');
+      await press('최근 5개년');
+      await press('오답 우선');
+      await press('설정 적용');
+      expect(find.text('최근 5개년 · 오답 우선'), findsOneWidget);
+      expect(c.activeMock, isNull);
+      await press('랜덤 시작');
+      expect(c.activeMock!['title'], contains('오답 우선'));
+      await tester.pumpWidget(const SizedBox());
+      await c.finishMock();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MockResultScreen(
+            controller: c,
+            result: Map<String, dynamic>.from(c.mockHistory.last),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('정답률이 가장 낮은 시대'), findsOneWidget);
+      await press('오답·미응답 50문항 다시 풀기');
+      expect(c.session!['ids'], c.mockHistory.last['ids']);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }

@@ -102,6 +102,23 @@ extension HannBank on QuestionBank {
 }
 
 extension HannStudy on StudyController {
+  /// Backup files keep IDs and answers, never the original question papers.
+  List<int> missingHannRounds(Map? run) {
+    if (run == null || !isHannProfile(run['profile'])) return const [];
+    final level = run['profile'] == 'hann-basic' ? 'basic' : 'advanced';
+    final rounds = <int>{};
+    for (final id in run['ids'] as List) {
+      if (bank.byId.containsKey(id) || id is! String) continue;
+      final parts = id.split('-');
+      if (parts.length != 4 || parts.first != 'hann' || parts[2] != level) {
+        continue;
+      }
+      final n = int.tryParse(parts[1]);
+      if (n != null && n >= 55 && n <= 79) rounds.add(n);
+    }
+    return rounds.toList()..sort((a, b) => b.compareTo(a));
+  }
+
   bool usingHannPaper(HannPaper paper) {
     bool uses(Map? run) =>
         run != null &&

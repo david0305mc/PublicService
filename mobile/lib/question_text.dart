@@ -7,6 +7,7 @@ String _failure(Object error, String fallback) =>
 /// memory for as long as this screen exists.
 class _QuestionTextGate extends StatefulWidget {
   const _QuestionTextGate({
+    super.key,
     required this.bank,
     required this.questions,
     required this.title,

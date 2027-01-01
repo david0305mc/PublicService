@@ -184,6 +184,25 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
   return List.unmodifiable([...result, ..._civilExams(bank)]);
 }
 
+enum MixWindow {
+  all(0, '전체'),
+  recent3(3, '최근 3개년'),
+  recent5(5, '최근 5개년');
+
+  const MixWindow(this.years, this.label);
+  final int years;
+  final String label;
+}
+
+enum MixFocus {
+  even('고르게'),
+  unseen('안 푼 문제 우선'),
+  wrong('오답 우선');
+
+  const MixFocus(this.label);
+  final String label;
+}
+
 /// Complete sittings with the same subjects, track and exam authority.
 class MixedExam {
   MixedExam._(this.papers);
@@ -203,46 +222,65 @@ class MixedExam {
     return '${start == end ? end : "$start~$end"}년 · ${papers.length}회분';
   }
 
-  // Match the latest sitting's subject and point distribution. Draw in
-  // rounds so that a year with more sittings does not dominate the sample.
-  List<Question> _draw(Random random) {
+  // A winter update may precede the first sitting of the new year.
+  // Anchor to the latest complete sitting for this track and authority.
+  MixedExam within(MixWindow window) {
+    if (window == MixWindow.all) return this;
+    final cutoff = latest.questions.first.year - window.years;
+    return MixedExam._(
+      List.unmodifiable(papers.where((p) => p.questions.first.year > cutoff)),
+    );
+  }
+
+  /// Fill each subject and point quota with priority questions first.
+  /// Within either tier rotate years (or papers in a single year).
+  List<Question> draw({
+    required Map<String, dynamic> progress,
+    MixFocus focus = MixFocus.even,
+    required Random random,
+  }) {
+    if (papers.length < 2) throw StateError('선택한 기간에 회차가 부족합니다.');
     final multipleYears =
         latest.questions.first.year != papers.last.questions.first.year;
     final result = <Question>[];
     for (final subject in latest.subjects) {
       final rows = <Question>[];
       final quotas = <int, int>{};
-      final buckets = <int, Map<Object, List<Question>>>{};
+      final buckets = <(int, bool), Map<Object, List<Question>>>{};
       for (final p in papers) {
         for (final q in p.questions.where((q) => q.subject == subject)) {
           final points = isHannProfile(latest.profile)
               ? q.data['points'] as int
               : 1;
           if (p == latest) quotas[points] = (quotas[points] ?? 0) + 1;
-          // A corrected question that awards points even when left blank
-          // belongs on its historical paper only.
-          if (q.autoCredit == true) continue;
+          if (q.autoCredit) continue;
+          final preferred = switch (focus) {
+            MixFocus.even => false,
+            MixFocus.unseen => progress[q.id] == null,
+            MixFocus.wrong => progress[q.id]?['correct'] == false,
+          };
           final group = multipleYears ? q.year : p.id;
-          ((buckets[points] ??= {})[group] ??= []).add(q);
+          ((buckets[(points, preferred)] ??= {})[group] ??= []).add(q);
         }
       }
       for (final entry in quotas.entries) {
-        final groups = buckets[entry.key]?.values.toList() ?? [];
-        if (groups.fold<int>(0, (n, g) => n + g.length) < entry.value) {
-          throw StateError('배점에 맞는 문항이 부족합니다.');
-        }
-        groups.shuffle(random);
-        for (final group in groups) {
-          group.shuffle(random);
-        }
         var left = entry.value;
-        while (left > 0) {
+        for (final tier in [true, false]) {
+          if (left == 0) break;
+          final groups = buckets[(entry.key, tier)]?.values.toList() ?? [];
+          groups.shuffle(random);
           for (final group in groups) {
-            if (group.isEmpty) continue;
-            rows.add(group.removeLast());
-            if (--left == 0) break;
+            group.shuffle(random);
+          }
+          while (left > 0 && groups.isNotEmpty) {
+            for (final group in groups) {
+              rows.add(group.removeLast());
+              if (--left == 0) break;
+            }
+            groups.removeWhere((g) => g.isEmpty);
           }
         }
+        if (left > 0) throw StateError('배점에 맞는 문항이 부족합니다.');
       }
       result.addAll(rows..shuffle(random));
     }
@@ -261,6 +299,44 @@ int mockRemaining(Map mock, DateTime now) {
 }
 
 extension TimedStudy on StudyController {
+  /// Compare local full results only. Summaries have no subject breakdown.
+  /// Keep levels, authorities, time limits and random settings separate.
+  Map? previousMock(Map result) {
+    final paper = result['paperId'];
+    if (paper is! String || result['finishedAt'] is! int) return null;
+    final profile = result['profile'];
+    final mixed = paper.startsWith('mixed::');
+    final subjects = (result['subjects'] as Map).keys.toSet();
+    Map? best;
+    for (final row in mockHistory.cast<Map>()) {
+      if (row['id'] == result['id'] ||
+          row['finishedAt'] >= result['finishedAt'] ||
+          row['profile'] != profile ||
+          row['durationMs'] != result['durationMs'] ||
+          !setEquals((row['subjects'] as Map).keys.toSet(), subjects)) {
+        continue;
+      }
+      final other = row['paperId'] as String;
+      if (mixed || other.startsWith('mixed::') || !isHannProfile(profile)) {
+        if (paper != other) continue;
+      }
+      if (best == null || row['finishedAt'] > best['finishedAt']) best = row;
+    }
+    return best;
+  }
+
+  List<Question> mockMisses(Map result, {String? unit, String? subject}) => [
+    for (final id in result['ids'] as List)
+      if (result['results'][id]['correct'] == false)
+        if (bank.byId[id] case final q?)
+          if ((unit == null || unit == q.data['unit']) &&
+              (subject == null || subject == q.subject) &&
+              q.revision == result['revisions'][id] &&
+              !q.autoCredit &&
+              q.key.isNotEmpty)
+            q,
+  ];
+
   /// The common subjects belong to every 9급 track, so the track decides.
   bool isMyMock(TimedExam m) =>
       matchesMyExam(m.questions.first) &&
@@ -339,10 +415,21 @@ extension TimedStudy on StudyController {
     ];
   }
 
-  Future<void> startMixedMock(MixedExam exam) async {
+  Future<void> startMixedMock(
+    MixedExam exam, {
+    MixWindow window = MixWindow.all,
+    MixFocus focus = MixFocus.even,
+  }) async {
     final pool = mixedExams.where((e) => e.id == exam.id).firstOrNull;
     if (pool == null) throw StateError('시험 설정을 다시 확인해 주세요.');
-    await _startTimed(pool.latest, pool._draw(Random()), mixed: pool);
+    final selected = pool.within(window);
+    await _startTimed(
+      selected.latest,
+      selected.draw(progress: progress, focus: focus, random: Random()),
+      mixed: selected,
+      window: window,
+      focus: focus,
+    );
   }
 
   Future<void> startMock(TimedExam paper, {DateTime? now}) async {
@@ -361,14 +448,24 @@ extension TimedStudy on StudyController {
     List<Question> questions, {
     DateTime? now,
     MixedExam? mixed,
+    MixWindow window = MixWindow.all,
+    MixFocus focus = MixFocus.even,
   }) => change((s) {
     if (s['mobileMock'] != null) throw StateError('진행 중인 모의고사를 마쳐 주세요.');
     if (mockHistory.length >= 5000) throw StateError('모의고사 이력 용량을 확인해 주세요.');
     final at = (now ?? DateTime.now()).millisecondsSinceEpoch;
+    final custom =
+        mixed != null && (window != MixWindow.all || focus != MixFocus.even);
     s['mobileMock'] = {
       'id': 'timed-$at-${Random.secure().nextInt(1 << 32)}',
-      'paperId': mixed?.id ?? actual.id,
-      'title': mixed == null ? actual.title : '랜덤 · ${mixed.name}',
+      'paperId': custom
+          ? '${mixed.id}::${window.name}::${focus.name}'
+          : mixed?.id ?? actual.id,
+      'title': mixed == null
+          ? actual.title
+          : custom
+          ? '랜덤 · ${mixed.name} · ${window.label} · ${focus.label}'
+          : '랜덤 · ${mixed.name}',
       'profile': actual.profile,
       'ids': questions.map((q) => q.id).toList(),
       'revisions': {for (final q in questions) q.id: q.revision},

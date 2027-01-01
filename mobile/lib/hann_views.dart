@@ -151,8 +151,48 @@ class _HannEntry extends StatelessWidget {
   );
 }
 
+class _RestoreHann extends StatelessWidget {
+  const _RestoreHann({required this.controller, required this.run});
+  final StudyController controller;
+  final Map run;
+  @override
+  Widget build(BuildContext context) {
+    final missing = controller.missingHannRounds(run);
+    if (missing.isEmpty) return const SizedBox.shrink();
+    final level = run['profile'] == 'hann-basic' ? '기본' : '심화';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('이 기기에 없는 문제지 · $level ${missing.join("·")}회'),
+        TextButton.icon(
+          icon: const Icon(Icons.download_for_offline_outlined),
+          label: const Text('빠진 문제지 추가'),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => HannLibrary(
+                controller: controller,
+                initialLevel: level,
+                priority: missing,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class HannLibrary extends StatefulWidget {
-  const HannLibrary({super.key, required this.controller, this.papers});
+  const HannLibrary({
+    super.key,
+    required this.controller,
+    this.papers,
+    this.initialLevel,
+    this.priority = const [],
+  });
+  final String? initialLevel;
+  final List<int> priority;
   final List<HannPaper>? papers;
   final StudyController controller;
   @override
@@ -164,7 +204,8 @@ class _HannLibraryState extends State<HannLibrary> {
       ? HannPaper.catalog()
       : Future.value(widget.papers!);
   StudyController get c => widget.controller;
-  late String level = c.examTrack?['id'] == 'hann-basic' ? '기본' : '심화';
+  late String level =
+      widget.initialLevel ?? (c.examTrack?['id'] == 'hann-basic' ? '기본' : '심화');
   String? pending;
   double? progress;
   String? failed;
@@ -288,6 +329,14 @@ class _HannLibraryState extends State<HannLibrary> {
           final papers = snap.requireData
               .where((p) => p.level == level)
               .toList();
+          if (widget.initialLevel == level && widget.priority.isNotEmpty) {
+            papers.sort((a, b) {
+              final first = widget.priority.contains(a.round);
+              final second = widget.priority.contains(b.round);
+              if (first == second) return b.round.compareTo(a.round);
+              return first ? -1 : 1;
+            });
+          }
           return ListenableBuilder(
             listenable: c,
             builder: (context, _) {
