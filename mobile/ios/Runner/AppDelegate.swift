@@ -24,7 +24,7 @@ import UniformTypeIdentifiers
 
 private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
   private let worker = DispatchQueue(label: "kr.smartgichul.app.hann.pdf", qos: .userInitiated)
-  private var pending: (URL, Int, FlutterResult, Bool)?
+  private var pending: (URL, Int, FlutterResult, Bool, [String: Int]?)?
 
   private func directory() throws -> URL {
     let files = FileManager.default
@@ -66,7 +66,7 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
             else { result(FlutterError(code: "pdf", message: "Cannot read paper", details: nil)) }
           }
         }
-      case "pick", "pickImages":
+      case "pick", "pickImages", "pickPdfs":
         let images = call.method == "pickImages"
         guard pending == nil, let size = args["bytes"] as? Int, (1...64000000).contains(size),
               let scene = UIApplication.shared.connectedScenes.first(where: {
@@ -75,10 +75,16 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
               var presenter = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController
         else { throw CocoaError(.fileReadUnknown) }
         while let next = presenter.presentedViewController { presenter = next }
-        pending = (dir.appendingPathComponent(sha + ".part"), size, result, images)
+        var batch: [String: Int]?
+        if call.method == "pickPdfs" {
+          guard let papers = args["papers"] as? [String: Int], (1...37).contains(papers.count),
+                papers.values.max() == size else { throw CocoaError(.fileReadCorruptFile) }
+          batch = papers
+        }
+        pending = (dir.appendingPathComponent(sha + ".part"), size, result, images, batch)
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: images ? [.jpeg] : [.pdf], asCopy: false)
         picker.delegate = self
-        picker.allowsMultipleSelection = images
+        picker.allowsMultipleSelection = images || batch != nil
         presenter.present(picker, animated: true)
       default:
         result(FlutterMethodNotImplemented)
@@ -94,14 +100,30 @@ private final class HannDocuments: NSObject, UIDocumentPickerDelegate {
   }
 
   func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-    guard let (dest, size, reply, images) = pending else { return }
+    guard let (dest, size, reply, images, batch) = pending else { return }
     pending = nil
     guard let source = urls.first else { reply(false); return }
     worker.async {
+      if let expected = batch {
+        guard urls.count <= 37 else {
+          DispatchQueue.main.async {
+            reply(FlutterError(code: "picker", message: "Too many documents", details: nil))
+          }
+          return
+        }
+        var accepted = Set<String>()
+        let results = urls.map { url in
+          autoreleasepool {
+            (try? stagePdf(url, dest.deletingLastPathComponent(), expected, &accepted)) ?? ""
+          }
+        }
+        DispatchQueue.main.async { reply(results) }
+        return
+      }
       if images {
         do {
-          guard urls.count == 50, size <= 5_000_000 else { throw CocoaError(.fileReadCorruptFile) }
-          var remaining = size
+          guard (1...50).contains(urls.count), size <= 5_000_000 else { throw CocoaError(.fileReadCorruptFile) }
+          var remaining = 5_000_000
           let chunks = try urls.map { url -> FlutterStandardTypedData in
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
@@ -235,4 +257,37 @@ private enum HistoryImageReader {
     }
     return true
   }
+}
+
+// Hash and bound each user-selected file independently before staging it.
+private func stagePdf(_ url: URL, _ directory: URL, _ expected: [String: Int],
+                      _ accepted: inout Set<String>) throws -> String {
+  guard let limit = expected.values.max() else { return "" }
+  let scoped = url.startAccessingSecurityScopedResource()
+  defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+  let input = try FileHandle(forReadingFrom: url)
+  defer { try? input.close() }
+  let temp = directory.appendingPathComponent("selecting.part")
+  let fm = FileManager.default
+  defer { try? fm.removeItem(at: temp) }
+  try Data().write(to: temp)
+  var digest = SHA256()
+  var size = 0
+  do {
+    let output = try FileHandle(forWritingTo: temp)
+    defer { try? output.close() }
+    while let chunk = try input.read(upToCount: 65536), !chunk.isEmpty {
+      size += chunk.count
+      guard size <= limit else { return "" }
+      digest.update(data: chunk)
+      try output.write(contentsOf: chunk)
+    }
+  }
+  let sha = digest.finalize().map { String(format: "%02x", $0) }.joined()
+  guard expected[sha] == size, !accepted.contains(sha) else { return "" }
+  let destination = directory.appendingPathComponent(sha + ".batch")
+  if fm.fileExists(atPath: destination.path) { try fm.removeItem(at: destination) }
+  try fm.moveItem(at: temp, to: destination)
+  accepted.insert(sha)
+  return sha
 }

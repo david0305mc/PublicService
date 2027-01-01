@@ -261,6 +261,15 @@ class ExamFiles {
     await temp.rename(file(paper).path);
   }
 
+  // While the library stays open, keep only verified originals in memory.
+  // Copy each slice so a single selection never retains the platform buffer.
+  final _picked = <String, Uint8List>{};
+  List<int> missingImages(ExamDocument paper) => [
+    for (var i = 0; i < paper.images.length; i++)
+      if (!_picked.containsKey(paper.images[i].first)) i + 1,
+  ];
+  void clearPickedImages() => _picked.clear();
+
   Future<bool> install(
     ExamDocument paper, {
     required bool pick,
@@ -274,7 +283,27 @@ class ExamFiles {
           'bytes': paper.size,
         });
         if (parts == false || parts == null) return false;
-        await collectImages(paper, (parts as List).cast<Uint8List>(), temp);
+        final previous = _picked.length;
+        final originals = {
+          for (final entry in paper.images) entry[0] as String: entry[1] as int,
+        };
+        for (final bytes in (parts as List).cast<Uint8List>()) {
+          final hash = sha256.convert(bytes).toString();
+          if (originals[hash] == bytes.length) {
+            _picked.putIfAbsent(hash, () => Uint8List.fromList(bytes));
+          }
+        }
+        final missing = missingImages(paper);
+        if (missing.isNotEmpty) {
+          if (_picked.length == previous) {
+            throw const HannFileError('새로 추가할 원본이 없어요. 중복·축소·편집한 이미지는 제외합니다.');
+          }
+          progress(1 - missing.length / paper.images.length);
+          return false;
+        }
+        await collectImages(paper, [
+          for (final hash in originals.keys) _picked[hash]!,
+        ], temp);
       } else if (pick) {
         final got = await channel.invokeMethod<bool>('pick', {
           'sha': paper.sha,
@@ -285,9 +314,78 @@ class ExamFiles {
         await _download(paper, temp, progress);
       }
       await accept(paper, temp);
+      if (paper.imagesOnly) clearPickedImages();
       return true;
     } finally {
       if (await temp.exists()) await temp.delete();
+    }
+  }
+
+  // Run only at cold start, before a picker can be opened.
+  Future<void> clearInterruptedPicks(Iterable<HannPaper> papers) async {
+    final paths = {
+      '${folder.path}/selecting.part',
+      for (final p in papers) '${folder.path}/${p.sha}.batch',
+      for (final p in papers) '${folder.path}/${p.sha}.part',
+    };
+    try {
+      await for (final entry in folder.list(followLinks: false)) {
+        if (entry is File && paths.contains(entry.path)) {
+          await entry.delete();
+        }
+      }
+    } on FileSystemException {
+      // Cleanup failure must not stop restoration of installed papers.
+    }
+  }
+
+  Future<({List<HannPaper> added, int skipped})?> importPdfs(
+    List<HannPaper> candidates,
+    void Function(int, int) checked,
+  ) async {
+    final allowed = {
+      for (final p in candidates)
+        if (!p.imagesOnly) p.sha: p,
+    };
+    if (allowed.isEmpty) return null;
+    final sizes = allowed.map((key, p) => MapEntry(key, p.size));
+    File staged(String sha) => File('${folder.path}/$sha.batch');
+    try {
+      final result = await channel.invokeMethod<Object>('pickPdfs', {
+        'sha': allowed.keys.first,
+        'papers': sizes,
+        'bytes': sizes.values.reduce((a, b) => a > b ? a : b),
+      });
+      if (result == null || result == false) return null;
+      final hashes = (result as List).cast<String>();
+      final added = <HannPaper>[];
+      final seen = <String>{};
+      var processed = 0;
+      for (final hash in hashes) {
+        final p = allowed[hash];
+        if (p != null && seen.add(hash)) {
+          try {
+            // Do not trust the filename or even the hash returned by the picker.
+            await accept(p, staged(hash));
+            added.add(p);
+          } on HannFileError {
+            // Keep other valid papers when a file was truncated or changed.
+          } on FileSystemException {
+            // Report missing files or insufficient disk space as skipped.
+          }
+        }
+        checked(++processed, hashes.length);
+      }
+      return (added: added, skipped: hashes.length - added.length);
+    } finally {
+      for (final hash in allowed.keys) {
+        final part = staged(hash);
+        try {
+          if (await part.exists()) await part.delete();
+        } on FileSystemException {
+          // A stale staging file cannot be loaded as an installed paper.
+        }
+      }
     }
   }
 

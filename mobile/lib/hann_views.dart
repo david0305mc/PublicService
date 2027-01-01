@@ -536,9 +536,59 @@ class _HannLibraryState extends State<HannLibrary> {
   String? failed;
   String? failure;
 
+  HannFiles? imageFiles;
+  @override
+  void dispose() {
+    imageFiles?.clearPickedImages();
+    super.dispose();
+  }
+
   List<HannPaper> remaining = const [];
   int total = 0;
   bool stopping = false;
+
+  Future<void> importPdfs(List<HannPaper> papers) async {
+    if (pending != null || c.busy) return;
+    setState(() {
+      pending = 'local';
+      progress = null;
+    });
+    String? message;
+    try {
+      final result = await c.importHannPdfs(
+        papers,
+        widget.files ?? await HannFiles.open(),
+        checked: (done, all) {
+          if (mounted) setState(() => progress = done / all);
+        },
+      );
+      if (result != null) {
+        message = '$level ${result.added.length}회분 저장';
+        if (result.skipped > 0) {
+          message +=
+              ' · ${result.skipped}개 건너뜀\n이미 저장했거나 읽지 못한 파일이에요. 등급과 공식 문제지 원본인지 확인해 주세요.';
+        }
+      }
+    } catch (_) {
+      message = '공식 문제지 PDF를 한 번에 37개까지 선택해 주세요. 파일과 저장 공간도 확인해 주세요.';
+    } finally {
+      if (mounted) {
+        setState(() {
+          pending = null;
+          progress = null;
+          remaining = remaining.where((p) => !c.bank.hasHannPaper(p)).toList();
+          if (papers.any((p) => p.examId == failed && c.bank.hasHannPaper(p))) {
+            failed = null;
+            failure = null;
+          }
+        });
+        if (message != null) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(message)));
+        }
+      }
+    }
+  }
 
   Future<void> chooseGroup(List<HannPaper> papers) async {
     final selected = await Navigator.push<List<HannPaper>>(
@@ -668,7 +718,11 @@ class _HannLibraryState extends State<HannLibrary> {
       failed = null;
     });
     try {
-      final files = widget.files ?? await HannFiles.open();
+      final files =
+          (paper.imagesOnly ? imageFiles : null) ??
+          widget.files ??
+          await HannFiles.open();
+      if (paper.imagesOnly) imageFiles = files;
       await c.addHannPaper(
         paper,
         files,
@@ -682,7 +736,7 @@ class _HannLibraryState extends State<HannLibrary> {
       failure = e is HannFileError
           ? e.message
           : paper.imagesOnly
-          ? '제55회 기본의 공식 원본 JPG 50장을 한꺼번에 선택해 주세요.'
+          ? '제55회 기본의 원본 JPG를 50장 이내에서 나눠 선택해 주세요.'
           : pick
           ? '파일을 읽지 못했습니다. 회차와 등급이 맞는 공식 문제지 PDF를 선택해 주세요.'
           : '다운로드하지 못했어요. 연결과 저장 공간을 확인하거나 공식 자료실에서 직접 받아 PDF를 선택해 주세요.';
@@ -829,6 +883,11 @@ class _HannLibraryState extends State<HannLibrary> {
                       ],
                     ),
                   ),
+                  if (pending == 'local')
+                    LinearProgressIndicator(
+                      value: progress,
+                      semanticsLabel: '문제지 확인 중',
+                    ),
                   if (remaining.isNotEmpty) groupStatus(),
                   Expanded(
                     child: ListView.builder(
@@ -837,12 +896,29 @@ class _HannLibraryState extends State<HannLibrary> {
                       itemCount: papers.length + 1,
                       itemBuilder: (context, index) {
                         if (index == 0) {
-                          return const Padding(
-                            padding: EdgeInsets.only(bottom: 16),
-                            child: Text(
-                              '저장한 문제지는 오프라인 풀이와 랜덤 모의고사에 쓸 수 있어요. 기본 55회는 원본 JPG 50장을 선택하세요.\n사진 등은 원저작자에게 권리가 있습니다. 원문은 이 기기에서만 사용하며 학습 백업에 포함되지 않습니다.',
-                              style: TextStyle(height: 1.55, fontSize: 14),
-                            ),
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (available.isNotEmpty)
+                                OutlinedButton.icon(
+                                  onPressed: c.busy || pending != null
+                                      ? null
+                                      : () => importPdfs(available),
+                                  icon: const Icon(Icons.folder_open),
+                                  label: Text(
+                                    pending == 'local'
+                                        ? '문제지 확인 중…'
+                                        : '기기에서 $level PDF 여러 개 선택',
+                                  ),
+                                ),
+                              const Padding(
+                                padding: EdgeInsets.only(bottom: 16),
+                                child: Text(
+                                  '저장한 문제지는 오프라인 풀이와 랜덤 모의고사에 쓸 수 있어요. 기본 55회는 원본 JPG 50장을 선택하세요.\n사진 등은 원저작자에게 권리가 있습니다. 원문은 이 기기에서만 사용하며 학습 백업에 포함되지 않습니다.',
+                                  style: TextStyle(height: 1.55, fontSize: 14),
+                                ),
+                              ),
+                            ],
                           );
                         }
                         return card(papers[index - 1]);
@@ -860,6 +936,8 @@ class _HannLibraryState extends State<HannLibrary> {
 
   Widget card(HannPaper paper) {
     final saved = c.bank.hasHannPaper(paper);
+    final missing = paper.imagesOnly ? imageFiles?.missingImages(paper) : null;
+    final partial = missing != null && missing.length < 50;
     final loading = pending == paper.examId;
     final locked = c.busy || pending != null;
     return Card(
@@ -918,10 +996,27 @@ class _HannLibraryState extends State<HannLibrary> {
               if (c.activeMock != null)
                 const Text('진행 중인 모의고사를 마치면 새 시험을 볼 수 있어요.'),
             ] else ...[
-              if (paper.imagesOnly)
+              if (paper.imagesOnly) ...[
                 const Text(
-                  '공식 풀이에 공개된 원본 JPG 50장을 선택하세요. 파일명이나 선택 순서에 상관없이 문항 번호를 확인합니다.',
+                  '공식 원본 JPG 50장을 한 번에 또는 나눠 선택하세요. 순서는 상관없어요. 50장이 모이기 전에 이 화면을 닫으면 선택이 사라집니다.',
                 ),
+                if (partial) ...[
+                  const SizedBox(height: 8),
+                  LinearProgressIndicator(value: (50 - missing.length) / 50),
+                  Text('원본 ${50 - missing.length}/50장 확인'),
+                  if (missing.isNotEmpty)
+                    SelectableText('남은 번호 · ${missing.join(", ")}'),
+                  TextButton(
+                    onPressed: locked
+                        ? null
+                        : () => setState(() {
+                            imageFiles?.clearPickedImages();
+                            failed = null;
+                          }),
+                    child: const Text('JPG 선택 초기화'),
+                  ),
+                ],
+              ],
               FilledButton.icon(
                 onPressed: locked
                     ? null
@@ -933,7 +1028,7 @@ class _HannLibraryState extends State<HannLibrary> {
                 ),
                 label: Text(
                   paper.imagesOnly
-                      ? '내 JPG 50장 선택'
+                      ? (partial ? '원본 JPG 추가 선택' : '내 JPG 선택')
                       : '문제지 받기 · ${(paper.size / 1000000).toStringAsFixed(1)} MB',
                 ),
               ),

@@ -720,6 +720,33 @@ class StudyController extends ChangeNotifier {
     await finishExpiredMock();
   }
 
+  Future<({List<HannPaper> added, int skipped})?> importHannPdfs(
+    List<HannPaper> papers,
+    HannFiles files, {
+    required void Function(int, int) checked,
+  }) async {
+    if (busy) return null;
+    busy = true;
+    notifyListeners();
+    try {
+      final result = await files.importPdfs([
+        for (final p in papers)
+          if (!p.imagesOnly && !bank.hasHannPaper(p)) p,
+      ], checked);
+      if (result == null || result.added.isEmpty) return result;
+      final questions = <Question>[];
+      for (final p in result.added) {
+        questions.addAll((await p.records()).map(Question.hann));
+      }
+      _bank = _bank._withHann(questions);
+      return result;
+    } finally {
+      busy = false;
+      notifyListeners();
+      await finishExpiredMock();
+    }
+  }
+
   Future<void> removeHannPaper(HannPaper paper, HannFiles files) async {
     if (busy || usingHannPaper(paper)) {
       throw const HannFileError('진행 중인 풀이를 마치고 삭제해 주세요.');

@@ -49,7 +49,130 @@ void main() {
   });
 
   const archive = String.fromEnvironment('HANN_ARCHIVE');
+  test('cancelled local PDF picker leaves the bank intact and rejects unknown files', () async {
+    final dir = await Directory.systemTemp.createTemp('hann-picker');
+    addTearDown(() => dir.delete(recursive: true));
+    final files = HannFiles(dir);
+    final c = await StudyController.load(MemoryStorage(), bundled);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    var cancel = true;
+    messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+      expect(call.method, 'pickPdfs');
+      final papers = call.arguments['papers'] as Map;
+      expect(papers, hasLength(37));
+      expect(papers.containsKey(catalog.last.sha), isFalse);
+      if (cancel) return false;
+      await File('${dir.path}/${catalog.first.sha}.batch')
+          .writeAsString('truncated');
+      return [catalog.first.sha, '../invalid', '', catalog.last.sha];
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+    );
+    expect(
+      await c.importHannPdfs(
+        catalog,
+        files,
+        checked: (_, _) => fail('cancelled'),
+      ),
+      isNull,
+    );
+    expect(c.busy, isFalse);
+    cancel = false;
+    var checked = 0;
+    final result = await c.importHannPdfs(
+      catalog,
+      files,
+      checked: (n, count) {
+        expect(count, 4);
+        checked = n;
+      },
+    );
+    expect(result!.skipped, 4);
+    expect(result.added, isEmpty);
+    expect(c.busy, isFalse);
+    expect(checked, 4);
+    expect(dir.listSync(), isEmpty);
+    expect(c.bank.hasHannPaper(catalog.first), isFalse);
+  });
+  test('cold start clears only stale picker staging files', () async {
+    final dir = await Directory.systemTemp.createTemp('hann-interrupted');
+    addTearDown(() => dir.delete(recursive: true));
+    final files = HannFiles(dir);
+    final sha = catalog.first.sha;
+    for (final name in [
+      'selecting.part',
+      '$sha.part',
+      '$sha.batch',
+      '$sha.pdf',
+      'other.part',
+    ]) {
+      await File('${dir.path}/$name').writeAsString(name);
+    }
+    await files.clearInterruptedPicks(catalog);
+    expect(
+      dir.listSync().map((item) => item.uri.pathSegments.last),
+      unorderedEquals(['$sha.pdf', 'other.part']),
+    );
+  });
   if (archive.isNotEmpty) {
+    test('offline picker imports original PDFs in any order and salvages a mixed selection', () async {
+      final dir = await Directory.systemTemp.createTemp('hann-batch');
+      addTearDown(() => dir.delete(recursive: true));
+      final files = HannFiles(dir);
+      final c = await StudyController.load(MemoryStorage(), bundled);
+      final selection = catalog.where((p) => p.basic && !p.imagesOnly).toList();
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(HannFiles.channel, (call) async {
+        expect(call.method, 'pickPdfs');
+        final expected = call.arguments['papers'] as Map;
+        expect(expected, hasLength(14));
+        for (final p in selection) {
+          final path = p.round >= 77
+              ? '../data/originals/hann/basic-${p.round}/questions.pdf'
+              : '$archive/ps5-${p.source.split('/').last}-0.pdf';
+          await File(path).copy('${dir.path}/${p.sha}.batch');
+        }
+        return [
+          for (final p in selection.reversed) p.sha,
+          selection.first.sha,
+          catalog.firstWhere((p) => !p.basic).sha,
+          '',
+        ];
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+      );
+      var done = 0;
+      final result = await c.importHannPdfs(
+        selection,
+        files,
+        checked: (n, total) {
+          expect(total, 17);
+          done = n;
+        },
+      );
+      expect(done, 17);
+      expect(result!.skipped, 3);
+      expect(result.added, hasLength(14));
+      expect(selection.every(c.bank.hasHannPaper), isTrue);
+      expect(dir.listSync(), hasLength(14));
+      expect(
+        c.bank.questions.where((q) => q.data['profileId'] == 'hann-basic'),
+        hasLength(700),
+      );
+      expect(c.busy, isFalse);
+      expect(
+        await c.importHannPdfs(
+          selection,
+          files,
+          checked: (_, _) => fail('already installed'),
+        ),
+        isNull,
+      );
+    }, timeout: const Timeout(Duration(minutes: 2)));
     testWidgets(
       'practice JPG crops only the inline material, zoom keeps the source',
       (tester) async {
@@ -667,6 +790,46 @@ void main() {
     expect(calls[2].containsKey('appleRendering'), isFalse);
   });
 
+  test('JPG batches keep verified originals, report missing numbers and survive picker cancellation', () async {
+    final folder = await Directory.systemTemp.createTemp('hann-chunks');
+    addTearDown(() => folder.delete(recursive: true));
+    final files = HannFiles(folder);
+    final data = List.generate(50, (n) => Uint8List.fromList([n, 5, 2]));
+    final paper = HannPaper({
+      ...catalog.last.meta,
+      'images': [
+        for (final bytes in data)
+          [sha256.convert(bytes).toString(), bytes.length, 10, 20],
+      ],
+      'bytes': 150,
+      'bundleHash': sha256.convert(data.expand((v) => v).toList()).toString(),
+    });
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    Object selection = [data.first, data.first, Uint8List(1)];
+    messenger.setMockMethodCallHandler(
+      HannFiles.channel,
+      (call) async => selection,
+    );
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(HannFiles.channel, null),
+    );
+    Future<bool> pick() => files.install(paper, pick: true, progress: (_) {});
+    expect(await pick(), isFalse);
+    expect(files.missingImages(paper), hasLength(49));
+    await expectLater(pick(), throwsA(isA<HannFileError>()));
+    selection = false;
+    expect(await pick(), isFalse);
+    expect(files.missingImages(paper).first, 2);
+    selection = data.skip(2).toList();
+    expect(await pick(), isFalse);
+    expect(files.missingImages(paper), [2]);
+    expect(folder.listSync(), isEmpty);
+    selection = [data[1]];
+    expect(await pick(), isTrue);
+    expect(await files.imageAt(paper, 2), data[1]);
+    expect(files.missingImages(paper), hasLength(50));
+  });
   test('practice images are reordered and verified before decoding', () async {
     final folder = await Directory.systemTemp.createTemp('hann-images');
     addTearDown(() => folder.delete(recursive: true));
@@ -1617,13 +1780,26 @@ void main() {
     await tester.tap(find.text('기본'));
     await tester.pumpAndSettle();
     expect(find.text('저장 0 / 15회분'), findsOneWidget);
+    await tester.tap(find.text('기기에서 기본 PDF 여러 개 선택'));
+    await tester.pump();
+    for (var i = 0; i < 60 && c.busy; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(calls, ['directory', 'pickPdfs']);
+    expect(c.busy, isFalse);
+    expect(c.bank, bundled);
+    calls.clear();
     await tester.scrollUntilVisible(
-      find.text('내 JPG 50장 선택'),
+      find.text('내 JPG 선택'),
       400,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('내 JPG 50장 선택'));
+    await tester.tap(find.text('내 JPG 선택'));
     await tester.pump();
     for (var i = 0; i < 20 && c.busy; i++) {
       await tester.runAsync(

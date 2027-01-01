@@ -82,7 +82,9 @@ extension HannBank on QuestionBank {
   }) async {
     final files = storage ?? await HannFiles.open();
     final added = <Question>[];
-    for (final paper in await HannPaper.catalog(bundle: bundle)) {
+    final papers = await HannPaper.catalog(bundle: bundle);
+    if (storage == null) await files.clearInterruptedPicks(papers);
+    for (final paper in papers) {
       if (hasHannPaper(paper)) continue;
       try {
         if (await files.matches(files.file(paper), paper)) {
