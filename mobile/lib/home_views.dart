@@ -462,6 +462,14 @@ extension _HomeLibraryViews on _HomeState {
                 Expanded(child: secondary('문제 고르기', library)),
               ],
             ),
+            if (isHannProfile(c.examTrack?['id']))
+              secondary(
+                '한능검 해설 검색',
+                () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(builder: (_) => HannNotes(bank: c.bank)),
+                ),
+              ),
           ],
         ),
       ),

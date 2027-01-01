@@ -823,7 +823,16 @@ class _HannLibraryState extends State<HannLibrary> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('한능검 기출 추가')),
+    appBar: AppBar(
+      title: const Text('한능검 기출 추가'),
+      actions: [
+        IconButton(
+          tooltip: '한능검 해설 검색',
+          icon: const Icon(Icons.manage_search),
+          onPressed: () => showNotes(),
+        ),
+      ],
+    ),
     body: SafeArea(
       child: FutureBuilder<List<HannPaper>>(
         future: catalog,
@@ -933,6 +942,15 @@ class _HannLibraryState extends State<HannLibrary> {
       ),
     ),
   );
+
+  void showNotes([HannPaper? paper]) {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => HannNotes(bank: c.bank, paper: paper),
+      ),
+    );
+  }
 
   Widget card(HannPaper paper) {
     final saved = c.bank.hasHannPaper(paper);
@@ -1044,6 +1062,10 @@ class _HannLibraryState extends State<HannLibrary> {
                 TextButton(
                   onPressed: () => _openExamSource(context, paper),
                   child: Text(paper.imagesOnly ? '공식 기출문제 풀기' : '공식 자료실'),
+                ),
+                TextButton(
+                  onPressed: locked ? null : () => showNotes(paper),
+                  child: const Text('정답·해설 보기'),
                 ),
                 if (!saved && !paper.imagesOnly)
                   TextButton(

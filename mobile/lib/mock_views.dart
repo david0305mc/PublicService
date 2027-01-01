@@ -637,7 +637,18 @@ class _TimedExamViewState extends State<_TimedExamView>
   );
 }
 
-class MockResultScreen extends StatelessWidget {
+enum _HistoryReview {
+  all('전체'),
+  wrong('오답'),
+  blank('미응답'),
+  flagged('시험 중 표시'),
+  saved('즐겨찾기');
+
+  const _HistoryReview(this.label);
+  final String label;
+}
+
+class MockResultScreen extends StatefulWidget {
   const MockResultScreen({
     super.key,
     required this.controller,
@@ -645,6 +656,26 @@ class MockResultScreen extends StatelessWidget {
   });
   final StudyController controller;
   final Map<String, dynamic> result;
+  @override
+  State<MockResultScreen> createState() => _MockResultState();
+}
+
+class _MockResultState extends State<MockResultScreen> {
+  StudyController get controller => widget.controller;
+  Map<String, dynamic> get result => widget.result;
+  var filter = _HistoryReview.all;
+  Future<void> bookmark(String id) async {
+    try {
+      await controller.star(id);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('즐겨찾기를 저장하지 못했어요. 저장 공간을 확인해 주세요.')),
+        );
+      }
+    }
+  }
+
   Future<void> source(BuildContext context, String? url) async {
     try {
       await openSource(url);
@@ -677,6 +708,25 @@ class MockResultScreen extends StatelessWidget {
     final mixed = (result['paperId'] as String?)?.startsWith('mixed::') == true;
     final score = result['score'] as num;
     final grade = hannGrade(score, basic: result['profile'] == 'hann-basic');
+    final ids = (result['ids'] as List).cast<String>();
+    final marked = (result['flags'] as List? ?? const []).toSet();
+    final stars = hann ? c.bookmarks.toSet() : const <String>{};
+    final groups = {for (final kind in _HistoryReview.values) kind: <int>[]};
+    for (var i = 0; i < ids.length; i++) {
+      groups[_HistoryReview.all]!.add(i);
+      if (!hann) continue;
+      final id = ids[i];
+      final row = result['results'][id];
+      if (row['correct'] == false) {
+        groups[row['answer'] == null
+                ? _HistoryReview.blank
+                : _HistoryReview.wrong]!
+            .add(i);
+      }
+      if (marked.contains(id)) groups[_HistoryReview.flagged]!.add(i);
+      if (stars.contains(id)) groups[_HistoryReview.saved]!.add(i);
+    }
+    final visible = groups[hann ? filter : _HistoryReview.all]!;
     return Scaffold(
       appBar: AppBar(title: const Text('모의고사 결과')),
       body: ListView(
@@ -725,8 +775,28 @@ class MockResultScreen extends StatelessWidget {
             '문항별 해설',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
           ),
-          for (var i = 0; i < result['ids'].length; i++)
+          if (hann) ...[
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final kind in _HistoryReview.values)
+                  ChoiceChip(
+                    label: Text('${kind.label} ${groups[kind]!.length}'),
+                    selected: filter == kind,
+                    onSelected: groups[kind]!.isEmpty && filter != kind
+                        ? null
+                        : (v) => setState(
+                            () => filter = v ? kind : _HistoryReview.all,
+                          ),
+                  ),
+              ],
+            ),
+            if (visible.isEmpty)
+              const Text('해당하는 문항이 없어요. 전체를 눌러 다른 문항을 살펴보세요.'),
+          ],
+          for (final i in visible)
             Builder(
+              key: ValueKey(ids[i]),
               builder: (context) {
                 final id = result['ids'][i] as String;
                 final q = c.bank.byId[id];
@@ -739,6 +809,16 @@ class MockResultScreen extends StatelessWidget {
                         ? '미응답'
                         : '오답'}',
                   ),
+                  subtitle: hann && q != null
+                      ? Text(
+                          [
+                            if (marked.contains(id)) '시험 중 표시',
+                            if (stars.contains(id)) '즐겨찾기',
+                            if (q.autoCredit) '전원 정답',
+                            if (q.topic != null) q.topic!,
+                          ].join(' · '),
+                        )
+                      : null,
                   childrenPadding: const EdgeInsets.all(12),
                   children: [
                     if (q?.autoCredit == true)
@@ -758,21 +838,48 @@ class MockResultScreen extends StatelessWidget {
                         correct: (row['key'] as List).cast<int>(),
                       ),
                       const Divider(),
-                      if (q.topic != null)
-                        Text(
-                          "${q.data['unit']} · ${q.topic}",
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                      Text(q.explanation),
-                      if (q.solutionHtml.isNotEmpty) PaperHtml(q.solutionHtml),
-                      for (final entry in q.choiceNotes.asMap().entries)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Text('${entry.key + 1}번 · ${entry.value}'),
-                        ),
+                      if (hann)
+                        _Explanation(
+                          q,
+                          focus:
+                              q.autoCredit ||
+                                  result['revisions'][id] != q.revision
+                              ? null
+                              : <int>{
+                                  ?(row['answer'] as int?),
+                                  ...q.key,
+                                }.toList(),
+                        )
+                      else ...[
+                        if (q.topic != null)
+                          Text(
+                            "${q.data['unit']} · ${q.topic}",
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        Text(q.explanation),
+                        if (q.solutionHtml.isNotEmpty)
+                          PaperHtml(q.solutionHtml),
+                        for (final entry in q.choiceNotes.asMap().entries)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text('${entry.key + 1}번 · ${entry.value}'),
+                          ),
+                      ],
                       Wrap(
                         spacing: 8,
                         children: [
+                          if (hann)
+                            TextButton.icon(
+                              onPressed: c.busy ? null : () => bookmark(id),
+                              icon: Icon(
+                                stars.contains(id)
+                                    ? Icons.star
+                                    : Icons.star_border,
+                              ),
+                              label: Text(
+                                stars.contains(id) ? '즐겨찾기 해제' : '즐겨찾기 추가',
+                              ),
+                            ),
                           TextButton(
                             onPressed: () =>
                                 source(context, q.data['sourceUrl'] as String?),

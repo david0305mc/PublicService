@@ -7,6 +7,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/hann_papers.dart';
+import 'package:gongbu_mobile/hann_notes.dart';
 import 'package:gongbu_mobile/main.dart';
 import 'package:gongbu_mobile/study.dart';
 import 'package:material_ui/material_ui.dart';
@@ -274,6 +275,80 @@ void main() {
       }
     }, timeout: const Timeout(Duration(minutes: 3)));
   }
+  test('history search reads all 2000 explanations with or without any original paper', () async {
+    for (final current in [bundled, bank]) {
+      final notes = await HannNote.load(current);
+      expect(notes, hasLength(2000));
+      expect(notes.map((r) => r.title).toSet(), hasLength(2000));
+      expect(notes.where((r) => r.level == '기본'), hasLength(750));
+      expect(
+        notes.where((r) => r.answer == '전원 정답').single.title,
+        '제63회 심화 · 42번',
+      );
+      expect(
+        notes.every((r) => r.notes.length == (r.level == '심화' ? 5 : 4)),
+        isTrue,
+      );
+      expect(notes.fold<int>(0, (sum, r) => sum + r.points), 4000);
+      expect(notes.first.title, '제81회 심화 · 1번');
+      expect(notes.last.title, '제55회 기본 · 50번');
+    }
+  });
+  testWidgets(
+    'offline history notes search by number, option text and round without affecting study',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 640);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bundled);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: HannLibrary(controller: c, papers: catalog),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('한능검 해설 검색'));
+      await tester.pump();
+      Future<void> waitForNotes(String title) async {
+        for (var i = 0; i < 150 && find.text(title).evaluate().isEmpty; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 15)),
+          );
+          await tester.pump(const Duration(milliseconds: 40));
+        }
+        expect(find.text(title), findsOneWidget);
+        await tester.pumpAndSettle();
+      }
+
+      await waitForNotes('해설 2000문항');
+      final input = find.byType(TextField);
+      await tester.enterText(input, '3번');
+      await tester.pumpAndSettle();
+      expect(find.text('해설 40문항'), findsOneWidget);
+      await tester.enterText(input, '63회 심화 42번');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('제63회 심화 · 42번'));
+      await tester.pumpAndSettle();
+      expect(find.text('정답 · 전원 정답'), findsOneWidget);
+      await tester.enterText(input, '영 락 대 왕');
+      await tester.pumpAndSettle();
+      expect(find.text('제77회 기본 · 3번'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      final guide = find.text('정답·해설 보기').first;
+      await tester.ensureVisible(guide);
+      await tester.pumpAndSettle();
+      await tester.tap(guide);
+      await tester.pump();
+      await waitForNotes('해설 50문항');
+      expect(find.text('제79회 심화 · 1번'), findsOneWidget);
+      expect(c.progress, isEmpty);
+      expect(c.bank, bundled);
+      expect(c.session, isNull);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
   test(
     'history era drill balances papers and uses only the requested progress',
     () async {
@@ -1128,6 +1203,65 @@ void main() {
     );
     expect(bank.byId['hann-58-advanced-33']!.hannReferences, hasLength(3));
   });
+  testWidgets(
+    'history mock review keeps printed positions, flags, saved questions and sources',
+    (tester) async {
+      providePageImage();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 740);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      final mock = bank.timedExams.singleWhere(
+        (e) => e.questions.first.data['examId'] == 'hann-advanced-63',
+      );
+      await c.startMock(mock);
+      await c.moveMock(42);
+      await c.flagMock();
+      await c.chooseMockAnswer(1);
+      await c.finishMock();
+      final record = Map<String, dynamic>.from(c.mockHistory.last);
+      final original = jsonEncode(record);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MockResultScreen(controller: c, result: record),
+        ),
+      );
+      await tester.pumpAndSettle();
+      Future<void> show(String label, {double delta = 200}) async {
+        final f = find.text(label);
+        if (f.evaluate().isEmpty) {
+          await tester.scrollUntilVisible(
+            f,
+            delta,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await tester.ensureVisible(f);
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> tap(String label, {double delta = 200}) async {
+        await show(label, delta: delta);
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+      }
+
+      await tap('오답 1');
+      expect(find.text('미응답 48'), findsOneWidget);
+      expect(find.text('1번 · 미응답'), findsNothing);
+      await tap('시험 중 표시 1');
+      await tap('43번 · 오답');
+      await show('2번 · 내가 고른 오답');
+      await show('국가기록원 · 진보당 사건');
+      await tap('즐겨찾기 추가');
+      expect(c.bookmarks, contains('hann-63-advanced-43'));
+      await tap('즐겨찾기 1', delta: -250);
+      await show('43번 · 오답');
+      expect(jsonEncode(record), original);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
   testWidgets(
     'history explanation links stay hidden until grading and are tied to the right choice',
     (tester) async {

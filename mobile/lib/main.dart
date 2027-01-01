@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'exam_guides.dart';
 import 'driving_mock.dart';
 import 'hann_papers.dart';
+import 'hann_notes.dart';
 import 'study.dart';
 import 'study_brand.dart';
 import 'login_screen.dart';
