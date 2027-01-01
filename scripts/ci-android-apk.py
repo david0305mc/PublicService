@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a signed CI APK; keep signing material out of logs and artifacts."""
+"""Build a signed CI APK or Play bundle; keep signing material out of logs and artifacts."""
 import base64
 import hashlib
 import json
@@ -10,6 +10,8 @@ import shutil
 import signal
 import subprocess
 import tempfile
+import sys
+import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 CERTIFICATE = '158bbaf1887fc67011a027a2eca0d97f4d8e7ec6d7e5c975cb6120b9647c7e60'
@@ -78,7 +80,30 @@ def publish_report():
     return report
 
 
+def verify_bundle():
+    bundle = ROOT / 'mobile/build/app/outputs/bundle/release/app-release.aab'
+    subprocess.run(['jarsigner', '-verify', str(bundle)], check=True)
+    cert = subprocess.check_output(['keytool', '-printcert', '-jarfile', str(bundle), '-rfc'])
+    pem = cert.split(b'-----BEGIN CERTIFICATE-----')[1].split(b'-----END CERTIFICATE-----')[0]
+    if hashlib.sha256(base64.b64decode(pem)).hexdigest() != CERTIFICATE:
+        raise RuntimeError('Unexpected bundle signer.')
+    with zipfile.ZipFile(bundle) as archive:
+        manifest = archive.read('base/manifest/AndroidManifest.xml')
+        if b'kr.smartgichul.app' not in manifest:
+            raise RuntimeError('Unexpected package.')
+        for name in archive.namelist():
+            if name.endswith(('/AndroidManifest.xml', '.dex')):
+                data = archive.read(name)
+                if any(marker in data for marker in (b'com.android.vending.BILLING',
+                                                     b'com/android/billingclient', b'inapppurchase/')):
+                    raise RuntimeError(f'Billing found in {name}')
+    print('Verified billing-free AAB', hashlib.sha256(bundle.read_bytes()).hexdigest())
+
+
 def main():
+    appbundle = sys.argv[1:] == ['--appbundle']
+    if sys.argv[1:] and not appbundle:
+        raise ValueError('Unexpected build arguments')
     environment = dict(os.environ)
     value = signing_bytes(environment)
     environment.pop('SMART_GICHUL_UPLOAD_KEYSTORE_BASE64', None)
@@ -91,9 +116,16 @@ def main():
             stream.write(value)
         environment.update(SMART_GICHUL_UPLOAD_STORE=str(keystore), SMART_GICHUL_UPLOAD_ALIAS='upload')
         verify_identity(environment)
-        subprocess.run(['node', 'scripts/mobile-apk.mjs'], cwd=ROOT, env=environment, check=True)
+        if appbundle:
+            subprocess.run(['flutter', 'build', 'appbundle', '--release', '--no-pub'],
+                           cwd=ROOT / 'mobile', env=environment, check=True)
+        else:
+            subprocess.run(['node', 'scripts/mobile-apk.mjs'], cwd=ROOT, env=environment, check=True)
     # The keystore is already removed before preparing downloadable files.
-    publish_report()
+    if appbundle:
+        verify_bundle()
+    else:
+        publish_report()
 
 
 def interrupted(_signum, _frame):

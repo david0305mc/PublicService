@@ -18,8 +18,6 @@ import 'study_brand.dart';
 import 'login_screen.dart';
 import 'google_account.dart';
 import 'google_account_card.dart';
-import 'support_purchase.dart';
-import 'support_page.dart';
 import 'sync_service.dart';
 import 'sync_views.dart';
 import 'privacy_links.dart';
@@ -49,13 +47,11 @@ class GongbuApp extends StatefulWidget {
     super.key,
     this.controller,
     this.googleGateway,
-    this.supportStore,
     this.sync,
     this.updateController,
   });
   final StudyController? controller;
   final GoogleAccountGateway? googleGateway;
-  final SupportStore? supportStore;
   final SyncService? sync;
   final AppUpdateController? updateController;
   @override
@@ -64,9 +60,6 @@ class GongbuApp extends StatefulWidget {
 
 class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   late final updates = widget.updateController ?? AppUpdateController();
-  late final supportPurchase = SupportPurchase(
-    widget.supportStore ?? GooglePlaySupportStore(),
-  );
   late final SyncService sync = widget.sync ?? SyncService.fromBuild();
   late final GoogleAccountSession googleSession = GoogleAccountSession(
     widget.googleGateway ?? NativeGoogleAccountGateway(),
@@ -83,9 +76,6 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) unawaited(updates.check());
-    if (state == AppLifecycleState.resumed && supportPurchase.store.supported) {
-      unawaited(supportPurchase.load());
-    }
     if (state == AppLifecycleState.resumed) sync.onForeground();
     if (state == AppLifecycleState.paused) sync.onBackground();
   }
@@ -95,7 +85,6 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     googleSession.dispose();
     sync.dispose();
-    supportPurchase.dispose();
     if (widget.updateController == null) updates.dispose();
     super.dispose();
   }
@@ -105,79 +94,76 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
     session: googleSession,
     child: SyncScope(
       sync: sync,
-      child: SupportScope(
-        purchase: supportPurchase,
-        child: AppUpdateScope(
-          controller: updates,
-          child: MaterialApp(
-            title: '스마트 기출',
-            debugShowCheckedModeBanner: false,
-            builder: (context, child) => AppUpdateNotice(child: child!),
-            locale: const Locale('ko'),
-            supportedLocales: const [Locale('ko')],
-            localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            theme: ThemeData(
-              useMaterial3: true,
-              scaffoldBackgroundColor: paper,
-              colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
-                  .copyWith(
-                    primary: pine,
-                    onSurface: ink,
-                    secondaryContainer: const Color(0xFFD7F5E7),
-                    onSecondaryContainer: pine,
-                  ),
-              navigationBarTheme: NavigationBarThemeData(
-                backgroundColor: Colors.white,
-                elevation: 0,
-                height: 72,
-                indicatorColor: const Color(0xFFD7F5E7),
-                labelTextStyle: WidgetStateProperty.resolveWith((states) {
-                  final active = states.contains(WidgetState.selected);
-                  return TextStyle(
-                    fontSize: 12,
-                    color: active ? pine : const Color(0xFF536562),
-                    fontWeight: active ? FontWeight.w800 : FontWeight.w500,
-                  );
-                }),
+      child: AppUpdateScope(
+        controller: updates,
+        child: MaterialApp(
+          title: '스마트 기출',
+          debugShowCheckedModeBanner: false,
+          builder: (context, child) => AppUpdateNotice(child: child!),
+          locale: const Locale('ko'),
+          supportedLocales: const [Locale('ko')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          theme: ThemeData(
+            useMaterial3: true,
+            scaffoldBackgroundColor: paper,
+            colorScheme: ColorScheme.fromSeed(seedColor: pine, surface: paper)
+                .copyWith(
+                  primary: pine,
+                  onSurface: ink,
+                  secondaryContainer: const Color(0xFFD7F5E7),
+                  onSecondaryContainer: pine,
+                ),
+            navigationBarTheme: NavigationBarThemeData(
+              backgroundColor: Colors.white,
+              elevation: 0,
+              height: 72,
+              indicatorColor: const Color(0xFFD7F5E7),
+              labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                final active = states.contains(WidgetState.selected);
+                return TextStyle(
+                  fontSize: 12,
+                  color: active ? pine : const Color(0xFF536562),
+                  fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+                );
+              }),
+            ),
+            appBarTheme: const AppBarTheme(
+              centerTitle: false,
+              titleSpacing: 20,
+              backgroundColor: paper,
+              surfaceTintColor: Colors.transparent,
+            ),
+            cardTheme: CardThemeData(
+              color: Colors.white,
+              elevation: 0,
+              margin: const EdgeInsets.only(bottom: 12),
+              shape: RoundedRectangleBorder(
+                side: const BorderSide(color: Color(0xFFE0EAE6)),
+                borderRadius: BorderRadius.circular(20),
               ),
-              appBarTheme: const AppBarTheme(
-                centerTitle: false,
-                titleSpacing: 20,
-                backgroundColor: paper,
-                surfaceTintColor: Colors.transparent,
-              ),
-              cardTheme: CardThemeData(
-                color: Colors.white,
-                elevation: 0,
-                margin: const EdgeInsets.only(bottom: 12),
+            ),
+            filledButtonTheme: FilledButtonThemeData(
+              style: FilledButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+                minimumSize: const Size(48, 52),
                 shape: RoundedRectangleBorder(
-                  side: const BorderSide(color: Color(0xFFE0EAE6)),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-              ),
-              filledButtonTheme: FilledButtonThemeData(
-                style: FilledButton.styleFrom(
-                  textStyle: Theme.of(context).textTheme.labelLarge
-                      ?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
-                  minimumSize: const Size(48, 52),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-              ),
-              inputDecorationTheme: InputDecorationTheme(
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
                 ),
               ),
             ),
-            home: widget.controller == null
-                ? const Bootstrap()
-                : LoginGate(controller: widget.controller!),
+            inputDecorationTheme: InputDecorationTheme(
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide.none,
+              ),
+            ),
           ),
+          home: widget.controller == null
+              ? const Bootstrap()
+              : LoginGate(controller: widget.controller!),
         ),
       ),
     ),
@@ -594,30 +580,6 @@ class _HomeState extends State<Home> {
                       ),
                     ),
                   ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 10, right: 12),
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFECEF),
-                      foregroundColor: const Color(0xFFA02B49),
-                      side: const BorderSide(color: Color(0xFFF0ABB9)),
-                      minimumSize: const Size(0, 38),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      textStyle: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            SupportPage(purchase: SupportScope.of(context)),
-                      ),
-                    ),
-                    icon: const Icon(Icons.favorite_rounded, size: 17),
-                    label: Text(compact ? '후원' : '후원하기'),
-                  ),
-                ),
               ],
       ),
       body: SafeArea(

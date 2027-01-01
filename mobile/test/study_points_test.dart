@@ -108,7 +108,7 @@ void main() {
       await tester.pumpWidget(MaterialApp(home: Home(controller: c)));
       await tester.pumpAndSettle();
       expect(find.text('2일'), findsOneWidget);
-      expect(find.text('후원하기'), findsOneWidget);
+      expect(find.text('후원하기'), findsNothing);
       await solve(c, false, now);
       await tester.pumpAndSettle();
       expect(find.text('3일'), findsOneWidget);
