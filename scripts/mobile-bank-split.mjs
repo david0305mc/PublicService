@@ -16,7 +16,7 @@ export const PAPER_FIELDS = ['examId', 'subjectId', 'booklet', 'examType', 'exam
 export const ROW_FIELDS = ['id', 'number', 'subjectNumber', 'unit', 'gradingRevision',
   'contentRevision', 'answer', 'acceptedAnswers', 'voided', 'statusFlags', 'points', 'answerLabelsOnly'];
 export const BODY_FIELDS = ['bodyHtml', 'optionsHtml', 'solutionHtml', 'explanation',
-  'choiceNotes', 'review', 'prompt', 'text'];
+  'choiceNotes', 'review', 'prompt', 'text', 'circuit'];
 const DEFAULTS = {gradingRevision: 1, contentRevision: 1, answerLabelsOnly: false};
 // Flags that most papers set on every question; readers spread paper over row.
 const HOISTED_FIELDS = ['answerLabelsOnly', 'structured', 'partialReview'];

@@ -84,6 +84,7 @@ class Question {
     'optionsHtml',
     'solutionHtml',
     'explanation',
+    'circuit',
     'choiceNotes',
     'review',
     'prompt',
@@ -149,6 +150,7 @@ class Question {
   bool get official => data['kind'] == 'official';
   bool get technicalPractice =>
       data['kind'] == 'sample' && isTechnicalProgram(data['programId']);
+  bool get forecast => technicalPractice && id.startsWith('forecast-');
   bool get hasPaper => official || technicalPractice;
   // The transcript has its own table, formula and image blocks.
   bool get structured => data['structured'] == true;
@@ -159,7 +161,7 @@ class Question {
       ? 'device/${data['examId']}'
       : 'packs/${data['examType'] ?? 'sample'}/$subject.json';
   String get label => technicalPractice
-      ? "${data['examName']} · ${data['unit']} ${data['number']}번"
+      ? "$year년 기준 ${data['examName']} · ${data['unit']} ${data['number']}번"
       : official
       ? '${data['examName']} · $year년 · ${data['number']}번'
       : '스마트 기출 자체 예제';

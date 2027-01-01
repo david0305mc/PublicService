@@ -16,6 +16,15 @@ const _figureDescriptions = {
 
 Widget _questionStem(Question q) {
   final paper = q.hannPaper;
+  if (q.forecast && q.data['circuit'] is List) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PaperHtml(q.presentation.stem),
+        _CircuitView(q.data['circuit'] as List),
+      ],
+    );
+  }
   if (paper == null) return PaperHtml(q.presentation.stem);
   final regions = paper.regions(q.data['number'] as int);
   return Column(

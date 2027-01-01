@@ -29,7 +29,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(NavigationDestination).at(1));
       await tester.pumpAndSettle();
-      final tile = find.text(c.myPapers.first.subjectName).last;
+      final tile = find.textContaining('실전 예상').first;
       await tester.ensureVisible(tile);
       await tester.pumpAndSettle();
       await tester.tap(tile);
@@ -69,11 +69,33 @@ void main() {
       final c = await StudyController.load(storage, bank);
       await c.configureExam('$id-written', [id]);
       expect(c.examCategory, ExamCategory.certificate);
-      expect(c.myPapers, hasLength(count ~/ 20));
-      expect(c.quickPool, hasLength(count));
+      expect(c.myPapers, hasLength(4 * count ~/ 20));
+      expect(c.quickPool, hasLength(4 * count));
+      final mine = c.offeredMocks
+          .where((exam) => exam.profile == '$id-written')
+          .toList();
+      expect(mine, hasLength(4));
+      expect(mine.map((e) => e.id).toSet(), hasLength(4));
+      final forecast = mine.where((e) => e.questions.first.forecast);
+      expect(forecast.map((e) => e.questions.first.year), [2026, 2025, 2024]);
+      for (final exam in forecast) {
+        expect(exam.questions, hasLength(count));
+        expect(exam.title, contains('실전 예상'));
+        expect(exam.minutes, minutes);
+        expect(exam.questions.every((q) => q.forecast), isTrue);
+      }
+      final mixed = c.mixedExams.singleWhere(
+        (pool) => pool.latest.profile == '$id-written',
+      );
+      expect(mixed.origins, {2024, 2025, 2026});
+      expect(mixed.papers, hasLength(3));
+      expect(
+        mixed.papers.expand((e) => e.questions).every((q) => q.forecast),
+        isTrue,
+      );
       for (final p in c.myPapers) {
         expect(p.questions, hasLength(20));
-        expect(p.title, contains('자체 연습'));
+        expect(p.title, contains(p.first.forecast ? '실전 예상' : '자체 연습'));
         for (final q in p.questions) {
           expect(q.official, isFalse);
           expect(q.data['answerSourceUrl'], isNull);
@@ -99,11 +121,38 @@ void main() {
     });
   }
 
+  testWidgets('all six circuit layouts render on a phone', (tester) async {
+    tester.view.physicalSize = const Size(360, 820);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final drawings = bank.questions
+        .where((q) => q.data['circuit'] != null)
+        .toList();
+    expect(drawings, hasLength(18));
+    for (final q in drawings) {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.configureExam("${q.data['programId']}-written", [
+        q.data['programId'] as String,
+      ]);
+      await c.start([q]);
+      await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('practice-circuit')),
+        findsOneWidget,
+        reason: q.id,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   test('engineering subject minimum and craftsman overall cutoff', () async {
     Future<void> grade(String profile, List<int> correct, bool passes) async {
       final c = await StudyController.load(MemoryStorage(), bank);
       final exam = bank.timedExams.singleWhere(
-        (e) => e.profile == '$profile-written',
+        (e) =>
+            e.profile == '$profile-written' && e.questions.first.year == 2025,
       );
       await c.startMock(exam);
       await c.change((s) {

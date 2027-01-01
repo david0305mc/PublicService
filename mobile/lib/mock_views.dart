@@ -198,12 +198,12 @@ class MockLobby extends StatelessWidget {
                 child: ExpansionTile(
                   leading: const Icon(Icons.shuffle),
                   title: const Text('랜덤 모의고사'),
-                  subtitle: const Text('여러 연도·회차의 기출을 과목별로 섞어요.'),
+                  subtitle: const Text('여러 연도·회차의 문제를 과목별로 섞어요.'),
                   children: [
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        '시간은 선택 범위에서 가장 최근 회차 기준이며, 정답은 각 문항의 출제 당시 기준입니다.',
+                        '가장 최근 회차의 시간을 적용해요. 기사·기능사는 자체 제작한 실전 예상문제만 섞어요.',
                       ),
                     ),
                     for (final pool in mixed)
@@ -231,6 +231,10 @@ class MockLobby extends StatelessWidget {
                       Text(
                         '${paper.minutes}분 · ${paper.questions.length}/${paper.expected}문항',
                       ),
+                      if (paper.questions.first.forecast)
+                        const Text(
+                          '복원자료의 주제를 참고한 예상문제입니다. 실제 기출이나 복원 원문이 아닙니다.',
+                        ),
                       if (paper.questions.first.technicalPractice)
                         Text(
                           paper.profile == 'electrical-craftsman-written'
@@ -1094,7 +1098,7 @@ class _MixRowState extends State<_MixRow> {
                   if (!incomplete) Text('안 푼 문제 $fresh개 · 최근 오답 $wrong개'),
                   const SizedBox(height: 8),
                   Text(switch (priority) {
-                    MixFocus.even => '연도별로 고르게 섞어요. 같은 해의 기출만 있다면 회차별로 섞어요.',
+                    MixFocus.even => '연도별로 고르게 섞어요. 같은 해의 문제만 있다면 회차별로 섞어요.',
                     MixFocus.unseen => '풀이 기록이 없는 문제를 먼저 뽑아요. 과목별 문항 수와 배점을 맞추기 위해 부족한 만큼 다른 문제로 채워요.',
                     MixFocus.wrong => '마지막에 틀렸거나 미응답으로 제출한 문제를 먼저 뽑아요. 과목별 문항 수와 배점을 맞추기 위해 부족한 만큼 다른 문제로 채워요.',
                   }),

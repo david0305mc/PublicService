@@ -18,7 +18,11 @@ extension _CatalogViews on _HomeState {
     final (title, active, controller) = switch (tab) {
       2 => ('내 책장', shelf.searching, shelf.search),
       3 => ('복습', revisions.searching, revisions.search),
-      _ => ('기출문제', searching, librarySearch),
+      _ => (
+        isTechnicalProgram(c.examTrack?['programId']) ? '필기 연습' : '기출문제',
+        searching,
+        librarySearch,
+      ),
     };
     return AnimatedSwitcher(
       key: ValueKey(tab),

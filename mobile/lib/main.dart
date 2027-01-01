@@ -22,6 +22,7 @@ import 'sync_service.dart';
 import 'sync_views.dart';
 import 'privacy_links.dart';
 import 'app_update.dart';
+part 'technical_circuit.dart';
 part 'exam_picker.dart';
 part 'home_views.dart';
 part 'my_page.dart';
@@ -490,6 +491,9 @@ class _HomeState extends State<Home> {
       if (tab == 2 && value != 2) shelf.endEdit();
       tab = value;
     });
+    final libraryLabel = isTechnicalProgram(c.examTrack?['programId'])
+        ? '필기 연습'
+        : '기출문제';
     final destinations = <NavigationDestination>[
       NavigationDestination(
         icon: Icon(Icons.home_outlined),
@@ -499,7 +503,7 @@ class _HomeState extends State<Home> {
       NavigationDestination(
         icon: Icon(Icons.manage_search_outlined),
         selectedIcon: Icon(Icons.manage_search_rounded),
-        label: '기출문제',
+        label: libraryLabel,
       ),
       NavigationDestination(
         icon: countedIcon(Icons.collections_bookmark_outlined, unfinished),
@@ -536,7 +540,7 @@ class _HomeState extends State<Home> {
             : FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  ['스마트 기출', '기출문제', '내 책장', '복습', '마이페이지'][tab],
+                  ['스마트 기출', libraryLabel, '내 책장', '복습', '마이페이지'][tab],
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -1167,7 +1171,11 @@ class _ReaderViewState extends State<_ReaderView> with WidgetsBindingObserver {
         ),
         const SizedBox(height: 20),
         Text(
-          q.official ? '공식 기출 · ${q.label}' : '스마트 기출 자체 예제 · 실제 기출이 아닙니다',
+          q.official
+              ? '공식 기출 · ${q.label}'
+              : q.forecast
+              ? '자체 제작 실전 예상 · 실제 기출이 아닙니다'
+              : '스마트 기출 자체 예제 · 실제 기출이 아닙니다',
           style: const TextStyle(color: pine, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 6),

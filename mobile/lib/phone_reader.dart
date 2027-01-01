@@ -373,7 +373,7 @@ class _PhonePaper extends StatelessWidget {
                     children: [
                       Text(
                         q.technicalPractice
-                            ? '2026년 필기 기준 · 스마트 기출 자체 제작'
+                            ? '${q.year}년 필기 기준 · 스마트 기출 자체 제작'
                             : '책형 ${q.data['booklet'] ?? "—"} · ${q.hannPaper != null ? controller.bank.subjectName(q.subject) : q.data['unit'] ?? ""}${q.data['points'] != null ? " · ${q.data['points']}점" : ""}',
                       ),
                       ...sources,

@@ -180,6 +180,10 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
   result.sort((a, b) {
     final year = b.questions.first.year.compareTo(a.questions.first.year);
     if (year != 0) return year;
+    if (a.questions.first.technicalPractice &&
+        b.questions.first.technicalPractice) {
+      return a.id.compareTo(b.id);
+    }
     return (b.questions.first.data['examDate'] as String? ?? '').compareTo(
       a.questions.first.data['examDate'] as String? ?? '',
     );
@@ -217,6 +221,8 @@ class MixedExam {
     'hann-basic' => '한능검 기본',
     'realtor-stage1' => '공인중개사 1차',
     'realtor-stage2' => '공인중개사 2차 ${latest.expected == 80 ? 1 : 2}교시',
+    _ when latest.questions.first.forecast =>
+      latest.questions.first.data['examName'] as String,
     _ => latest.title.replaceFirst(RegExp(r'^\d+년 '), ''),
   };
   String get range {
@@ -473,6 +479,10 @@ extension TimedStudy on StudyController {
     for (final original in offeredMocks) {
       final p = skipsHistory ? original.withoutHistory ?? original : original;
       if (!p.complete) continue;
+      // Keep foundation exercises out of the annual forecast pool.
+      if (p.questions.first.technicalPractice && !p.questions.first.forecast) {
+        continue;
+      }
       final key =
           '${p.profile}:${p.trackId}:${p.questions.first.data['examType']}:${p.subjects.join(",")}';
       (groups[key] ??= []).add(p);

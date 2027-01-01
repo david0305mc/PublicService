@@ -21,6 +21,7 @@ void main() {
     expect(
       pools.map((e) => e.latest.profile),
       unorderedEquals([
+        for (final id in technicalPrograms) '$id-written',
         'hann-advanced',
         'realtor-stage1',
         'realtor-stage2',

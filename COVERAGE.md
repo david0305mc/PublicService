@@ -4,7 +4,7 @@
 
 |구분|문항 수|처리|
 |---|---:|---|
-|정규 은행|19,384|기존 19,092개와 [복원 12개](mobile/content/keyed-only.json), [기술자격 자체 연습 280개](mobile/content/technical/README.md)|
+|정규 은행|20,224|기존 19,092개와 [복원 12개](mobile/content/keyed-only.json), [기술자격 기초 280개·실전 예상 840개](mobile/content/technical/README.md)|
 |복수 정답|15|인정된 선택지 중 하나를 고르면 정답|
 |모든 선택지 인정|12|공인중개사에서 선택한 답을 인정하며 미응답과 구별|
 |정답 없음|5|원본 열람 가능, 채점 제외. 정답 변경 1개 포함|
