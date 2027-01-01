@@ -1114,6 +1114,20 @@ void main() {
     );
   }
 
+  test('history reference links follow each original item across both note formats', () {
+    final gaya = bank.byId['hann-79-basic-4']!;
+    expect(gaya.key.single, 3);
+    expect(gaya.choiceNotes[0], contains('대가야'));
+    expect(gaya.hannReferences.single['url'], endsWith('/E0013970'));
+    final timeline = bank.byId['hann-68-advanced-26']!;
+    expect(timeline.choiceNotes[2], contains('1623년'));
+    expect(timeline.choiceNotes[4], contains('1659년'));
+    expect(
+      timeline.hannReferences.map((r) => r['label']),
+      containsAll(['한국민족문화대백과사전 · 기해예송', '한국민족문화대백과사전 · 인조반정']),
+    );
+    expect(bank.byId['hann-58-advanced-33']!.hannReferences, hasLength(3));
+  });
   testWidgets(
     'history explanation links stay hidden until grading and are tied to the right choice',
     (tester) async {
