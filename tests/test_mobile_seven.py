@@ -106,11 +106,16 @@ class Seven(unittest.TestCase):
             with self.subTest(subject=subject, local=local):
                 rows, assets = seven.build(subject, local)
                 numbers = [i for i in range(1, len(answers) + 1)
-                           if local or (subject, i) not in {('hydraulics', 21), ('silviculture', 24)}]
+                           if local or (subject, i) != ('hydraulics', 21)]
                 self.assertEqual([q['number'] for q in rows], numbers)
                 if subject == 'silviculture':
-                    self.assertNotIn('official-2026-national7-silviculture-24', stored)
-                    self.assertTrue(all(q['verification']['pendingOriginalNumbers'] == [24] for q in rows))
+                    self.assertTrue(all(not q['verification']['pendingOriginalNumbers'] for q in rows))
+                    restored = stored['official-2026-national7-silviculture-24']
+                    self.assertEqual(restored['answer'], 0)
+                    self.assertIn('2026년 7월 9일', restored['explanation'])
+                    self.assertIn('서어나무', restored['explanation'])
+                    self.assertIn('2023년', restored['explanation'])
+                    self.assertEqual(len(restored['references']), 2)
                 if subject == 'hydraulics':
                     self.assertNotIn('official-2026-national7-hydraulics-21', stored)
                     self.assertTrue(all(q['verification']['pendingOriginalNumbers'] == [21] for q in rows))

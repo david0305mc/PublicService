@@ -522,6 +522,44 @@
       "evidence": []
     },
     {
+      "number": 24,
+      "unit": "조림 권장수종",
+      "summary": "공식 정답은 ①이다. 다만 시험일에 시행 중이던 2026년 7월 9일 개정 별표 2에서는 서어나무에 기후적응 표시만 있고 용재 표시는 없다. 네 보기 중 세 종 모두에 용재 표시가 있는 조합은 없다. 2023년 별표 2의 조림 가능수종 78종 중 용재수종 27종을 기준으로 보면 ①만 성립한다.",
+      "choiceNotes": [
+        "노각나무·서어나무·피나무는 개정 전 모두 용재수종이다. 개정표에서도 노각나무와 피나무에는 용재 표시가 있다.",
+        "거제수나무와 황철나무는 개정 전 용재수종이지만 마가목은 경관수종이다.",
+        "개정 전 오동나무는 용재수종, 산딸나무는 경관수종, 고로쇠나무는 유실·특용수종이다.",
+        "개정 전 음나무와 백합나무는 용재수종에 들어가지만 화살나무는 경관수종이다."
+      ],
+      "indexSha256": "e21aeed4434f74b07c1a7feafe4718cf12be596519d3cde24fd46e2fa8928bd2",
+      "prompt": "조림 설계·감리 및 사업시행 지침의 용재수종 구분",
+      "options": [
+        "Stewartia koreana, Carpinus laxiflora, Tilia amurensis",
+        "Betula costata, Populus suaveolens, Sorbus commixta",
+        "Paulownia coreana, Cornus kousa, Acer pictum var. mono",
+        "Kalopanax septemlobus, Liriodendron tulipifera, Euonymus alatus"
+      ],
+      "evidence": [
+        {
+          "label": "개정 전 조림 권장수종 별표 2 (2023. 3. 1.)",
+          "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=130285837&bylClsCd=200201",
+          "rawFile": "data/staging/law-review/d1a1b4f2a05a2d6c97da2874f1107c0b98d6f932fe509ba61d840ea6574dcc6d.pdf",
+          "sha256": "d1a1b4f2a05a2d6c97da2874f1107c0b98d6f932fe509ba61d840ea6574dcc6d",
+          "date": "2023-03-01",
+          "asOf": "2026-09-19"
+        },
+        {
+          "label": "시험일 적용 조림 권장수종 별표 2 (2026. 7. 9.)",
+          "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=166979755&bylClsCd=200201",
+          "rawFile": "data/staging/law-review/8e4298c17214d0d1ac24920d81fc6e3e67fe147159942bb25a4e77b96b0815b8.pdf",
+          "sha256": "8e4298c17214d0d1ac24920d81fc6e3e67fe147159942bb25a4e77b96b0815b8",
+          "date": "2026-07-09",
+          "asOf": "2026-09-19"
+        }
+      ],
+      "checkedAt": "2027-01-01"
+    },
+    {
       "number": 25,
       "unit": "숲가꾸기 표준지",
       "summary": "지속가능한 산림자원 관리지침 Ⅳ-1의 용역 실시설계 비율은 풀베기 1%, 덩굴제거 0.5%, 어린나무가꾸기 0.5%, 솎아베기 1% 이상이다.",
@@ -806,6 +844,17 @@
       "pixelSha256": "f5654f3f7c41e56eb20c1a50c20e667ca5e94c7abb5e09092a292b78c35cf7f2"
     },
     {
+      "number": 24,
+      "page": 3,
+      "pixels": [
+        1101,
+        1570,
+        2160,
+        2036
+      ],
+      "pixelSha256": "52ca8c14c33573deac1182d2bcc5626aff8d4f48d424f5680ff38c320088e761"
+    },
+    {
       "number": 25,
       "page": 3,
       "pixels": [
@@ -817,23 +866,7 @@
       "pixelSha256": "af2783b1fb3a6a2a9a7e079711fc61249637aa6e4f0ee7ffe827f508f0ea74f9"
     }
   ],
-  "pending": [
-    {
-      "number": 24,
-      "officialAnswer": 1,
-      "reason": "공식 ①의 Carpinus laxiflora(서어나무)는 시험일 적용 조림 설계·감리 및 사업시행 지침 별표 2 제2쪽에서 기후적응 열에만 표시되고 용재 열이 비어 있다. 노각나무와 피나무는 용재 표시가 있다. 산림청 2019년 나무심기 계획의 조림권장수종 78개 분류에서는 용재수종에 피나무·노각나무·서어나무가 모두 있어 공식 답과 맞지만, 시험일에 시행된 2026년 7월 9일 개정 별표와는 어긋난다. 개정 전 지침 별표 원문을 확인하지 못해 보류한다.",
-      "evidence": [
-        {
-          "label": "조림 설계·감리 및 사업시행 지침 별표 2 조림 권장수종",
-          "url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=166979755&bylClsCd=200201",
-          "rawFile": "data/staging/law-review/8e4298c17214d0d1ac24920d81fc6e3e67fe147159942bb25a4e77b96b0815b8.pdf",
-          "sha256": "8e4298c17214d0d1ac24920d81fc6e3e67fe147159942bb25a4e77b96b0815b8",
-          "date": "2026-07-09",
-          "asOf": "2026-09-19"
-        }
-      ]
-    }
-  ],
+  "pending": [],
   "decisionFile": "data/originals/notices/d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117.html",
   "decisionSha256": "d78dbfbc1461fb797855ae265fb046c349a977e4c8bd458b9d01e31f1c69d117",
   "attachmentsFile": "data/originals/notices/6a37fc6d7add9beffa706dce9fdc640632a9a88b40abc0157e8fc72c1cd8ea74.json",

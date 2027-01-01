@@ -51,7 +51,20 @@ test('stored copies match their ledger without changing paths or content version
   // Choice notes for the older civil-service papers then came in through patches.json.
   // The pin before those notes was 30d80e48edfdd6049a66.
   const late = 'images/national7/2026/publiclaw/47215c8bc365f125f16bf0219b9881c7ba5832f4b9439f54433845e8e8ccb1e4.webp';
-  const original = hashes.filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
+  // Recreate the prior review metadata without masking changes to the questions or their keys.
+  const silviculture = 'official-2026-national7-silviculture-';
+  added.add(silviculture + '24');
+  const beforeReview = new Map();
+  for (const item of source.records) {
+    if (!item.id.startsWith(silviculture) || added.has(item.id)) continue;
+    const {contentRevision, gradingRevision, questionPdf, answerPdf, ...q} = item;
+    assert.equal(digest(q), current.questions[q.id].contentHash);
+    assert.deepEqual(q.verification.pendingOriginalNumbers, []);
+    beforeReview.set(q.id, digest({...q, verification: {...q.verification,
+      paperReviewStatus: 'partial-review-pending', publishedQuestionCount: 24, pendingOriginalNumbers: [24]}}));
+  }
+  assert.equal(beforeReview.size, 24);
+  const original = hashes.map(([id, hash]) => [id, beforeReview.get(id) ?? hash]).filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};
   assert.equal(version(priorCatalog, examRules, original,
     source.images.filter(i => i.path !== late).slice(0, 3564)),
