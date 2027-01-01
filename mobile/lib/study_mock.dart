@@ -222,6 +222,24 @@ class MixedExam {
     return '${start == end ? end : "$start~$end"}년 · ${papers.length}회분';
   }
 
+  bool get history => isHannProfile(latest.profile);
+  int origin(TimedExam paper) => history
+      ? int.parse(
+          (paper.questions.first.data['examId'] as String).split('-').last,
+        )
+      : paper.questions.first.year;
+  Set<int> get origins => {for (final p in papers) origin(p)};
+  String get selectedLabel => '${origins.join("·")}${history ? "회" : "년"}';
+
+  MixedExam restrict(Set<int> sources) {
+    if (sources.length < 2 || !origins.containsAll(sources)) {
+      throw StateError('출제할 ${history ? "회차" : "연도"}를 두 개 이상 다시 골라 주세요.');
+    }
+    return MixedExam._(
+      List.unmodifiable(papers.where((p) => sources.contains(origin(p)))),
+    );
+  }
+
   // A winter update may precede the first sitting of the new year.
   // Anchor to the latest complete sitting for this track and authority.
   MixedExam within(MixWindow window) {
@@ -419,14 +437,18 @@ extension TimedStudy on StudyController {
     MixedExam exam, {
     MixWindow window = MixWindow.all,
     MixFocus focus = MixFocus.even,
+    Set<int>? sources,
   }) async {
     final pool = mixedExams.where((e) => e.id == exam.id).firstOrNull;
     if (pool == null) throw StateError('시험 설정을 다시 확인해 주세요.');
-    final selected = pool.within(window);
+    final selected = sources == null
+        ? pool.within(window)
+        : pool.restrict(sources);
     await _startTimed(
       selected.latest,
       selected.draw(progress: progress, focus: focus, random: Random()),
       mixed: selected,
+      manual: sources != null,
       window: window,
       focus: focus,
     );
@@ -448,6 +470,7 @@ extension TimedStudy on StudyController {
     List<Question> questions, {
     DateTime? now,
     MixedExam? mixed,
+    bool manual = false,
     MixWindow window = MixWindow.all,
     MixFocus focus = MixFocus.even,
   }) => change((s) {
@@ -458,11 +481,15 @@ extension TimedStudy on StudyController {
         mixed != null && (window != MixWindow.all || focus != MixFocus.even);
     s['mobileMock'] = {
       'id': 'timed-$at-${Random.secure().nextInt(1 << 32)}',
-      'paperId': custom
+      'paperId': manual && mixed != null
+          ? '${mixed.id}::pick::${mixed.origins.join("-")}::${focus.name}'
+          : custom
           ? '${mixed.id}::${window.name}::${focus.name}'
           : mixed?.id ?? actual.id,
       'title': mixed == null
           ? actual.title
+          : manual
+          ? '랜덤 · ${mixed.name} · ${mixed.selectedLabel} · ${focus.label}'
           : custom
           ? '랜덤 · ${mixed.name} · ${window.label} · ${focus.label}'
           : '랜덤 · ${mixed.name}',

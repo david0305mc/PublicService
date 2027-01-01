@@ -182,7 +182,7 @@ class MockLobby extends StatelessWidget {
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        '시간은 가장 최근 수록 회차 기준이며, 정답은 각 문항의 출제 당시 기준입니다.',
+                        '시간은 선택 범위에서 가장 최근 회차 기준이며, 정답은 각 문항의 출제 당시 기준입니다.',
                       ),
                     ),
                     for (final pool in mixed)
@@ -674,6 +674,7 @@ class MockResultScreen extends StatelessWidget {
   Widget results(BuildContext context) {
     final c = controller;
     final hann = isHannProfile(result['profile']);
+    final mixed = (result['paperId'] as String?)?.startsWith('mixed::') == true;
     final score = result['score'] as num;
     final grade = hannGrade(score, basic: result['profile'] == 'hann-basic');
     return Scaffold(
@@ -718,6 +719,7 @@ class MockResultScreen extends StatelessWidget {
               ),
             ),
           if (hann) _HannBreakdown(bank: c.bank, result: result),
+          if (mixed) _MixedSources(bank: c.bank, result: result),
           const Divider(),
           const Text(
             '문항별 해설',
@@ -746,11 +748,7 @@ class MockResultScreen extends StatelessWidget {
                         '제출 답안: ${row['answer'] == null ? '미응답' : row['answer'] + 1} · 채점 당시 정답: ${(row['key'] as List).map((v) => v + 1).join(' 또는 ')}',
                       ),
                     if (q != null) ...[
-                      if ((result['paperId'] as String?)?.startsWith(
-                            'mixed::',
-                          ) ==
-                          true)
-                        Text(q.label),
+                      if (mixed) Text(q.label),
                       if (result['revisions'][id] != q.revision)
                         const Text('이후 정답 버전이 변경되었습니다. 결과 점수는 제출 당시 기준입니다.'),
                       _questionStem(q),
@@ -825,8 +823,23 @@ class _MixRowState extends State<_MixRow> {
   MixWindow window = MixWindow.all;
   MixFocus focus = MixFocus.even;
 
+  Set<int>? sources;
+
+  @override
+  void didUpdateWidget(_MixRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // An optional paper may have been removed while the lobby was hidden.
+    if (sources != null && !widget.pool.origins.containsAll(sources!)) {
+      sources = null;
+    }
+  }
+
   Future<void> configure() async {
     var period = window;
+    final options = widget.pool.origins;
+    final unit = widget.pool.history ? '회' : '년';
+    final mode = widget.pool.history ? '회차 직접 선택' : '연도 직접 선택';
+    Set<int>? picked = sources?.toSet();
     var priority = focus;
     final apply = await showModalBottomSheet<bool>(
       context: context,
@@ -836,7 +849,11 @@ class _MixRowState extends State<_MixRow> {
           padding: const EdgeInsets.all(20),
           child: StatefulBuilder(
             builder: (context, update) {
-              final pool = widget.pool.within(period);
+              final manual = picked;
+              final incomplete = manual != null && manual.length < 2;
+              final pool = manual != null && !incomplete
+                  ? widget.pool.restrict(manual)
+                  : widget.pool.within(period);
               final progress = widget.controller.progress;
               final eligible = pool.papers
                   .expand((p) => p.questions)
@@ -859,20 +876,66 @@ class _MixRowState extends State<_MixRow> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text('출제 기간 · 최신 수록 ${pool.latest.questions.first.year}년 기준'),
+                  Text(
+                    '출제 기간 · 최신 수록 ${widget.pool.latest.questions.first.year}년 기준',
+                  ),
                   Wrap(
                     spacing: 8,
                     children: [
                       for (final item in MixWindow.values)
                         ChoiceChip(
                           label: Text(item.label),
-                          selected: period == item,
-                          onSelected: (_) => update(() => period = item),
+                          selected: manual == null && period == item,
+                          onSelected: (_) => update(() {
+                            period = item;
+                            picked = null;
+                          }),
                         ),
+                      ChoiceChip(
+                        label: Text(mode),
+                        selected: manual != null,
+                        onSelected: (_) => update(() {
+                          picked = manual == null ? <int>{} : null;
+                        }),
+                      ),
                     ],
                   ),
-                  Text(pool.range),
-                  if (pool.papers.length < 2)
+                  if (manual != null) ...[
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final option in options)
+                          FilterChip(
+                            label: Text('$option$unit'),
+                            selected: manual.contains(option),
+                            onSelected: (v) => update(() {
+                              if (v) {
+                                manual.add(option);
+                              } else {
+                                manual.remove(option);
+                              }
+                            }),
+                          ),
+                      ],
+                    ),
+                    Wrap(
+                      spacing: 12,
+                      children: [
+                        TextButton(
+                          onPressed: () => update(() => manual.addAll(options)),
+                          child: const Text('모두 선택'),
+                        ),
+                        TextButton(
+                          onPressed: () => update(manual.clear),
+                          child: const Text('선택 해제'),
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (!incomplete) Text(pool.range),
+                  if (incomplete)
+                    Text('${widget.pool.history ? "회차" : "연도"}를 두 개 이상 선택하세요.')
+                  else if (pool.papers.length < 2)
                     const Text('두 회차 이상 필요해요. 기간을 늘리거나 문제지를 추가해 주세요.'),
                   const SizedBox(height: 20),
                   const Text('출제 방식'),
@@ -887,7 +950,7 @@ class _MixRowState extends State<_MixRow> {
                         ),
                     ],
                   ),
-                  Text('안 푼 문제 $fresh개 · 최근 오답 $wrong개'),
+                  if (!incomplete) Text('안 푼 문제 $fresh개 · 최근 오답 $wrong개'),
                   const SizedBox(height: 8),
                   Text(switch (priority) {
                     MixFocus.even => '연도별로 고르게 섞어요. 같은 해의 기출만 있다면 회차별로 섞어요.',
@@ -896,7 +959,7 @@ class _MixRowState extends State<_MixRow> {
                   }),
                   const SizedBox(height: 20),
                   FilledButton(
-                    onPressed: pool.papers.length < 2
+                    onPressed: incomplete || pool.papers.length < 2
                         ? null
                         : () => Navigator.pop(context, true),
                     child: const Text('설정 적용'),
@@ -911,6 +974,7 @@ class _MixRowState extends State<_MixRow> {
     if (mounted && apply == true) {
       setState(() {
         window = period;
+        sources = picked;
         focus = priority;
       });
     }
@@ -918,7 +982,9 @@ class _MixRowState extends State<_MixRow> {
 
   @override
   Widget build(BuildContext context) {
-    final pool = widget.pool.within(window);
+    final pool = sources == null
+        ? widget.pool.within(window)
+        : widget.pool.restrict(sources!);
     final c = widget.controller;
     final locked = c.activeMock != null || c.busy;
     return Padding(
@@ -941,7 +1007,9 @@ class _MixRowState extends State<_MixRow> {
               TextButton.icon(
                 onPressed: locked ? null : configure,
                 icon: const Icon(Icons.tune, size: 18),
-                label: Text('${window.label} · ${focus.label}'),
+                label: Text(
+                  '${sources == null ? window.label : pool.selectedLabel} · ${focus.label}',
+                ),
               ),
               FilledButton(
                 onPressed: locked || pool.papers.length < 2
@@ -950,6 +1018,7 @@ class _MixRowState extends State<_MixRow> {
                         () => c.startMixedMock(
                           widget.pool,
                           window: window,
+                          sources: sources,
                           focus: focus,
                         ),
                       ),
@@ -1090,6 +1159,48 @@ class _MockInsights extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Use the actual draw, including skipped answers. The list of available
+/// papers may have changed since the exam was taken.
+class _MixedSources extends StatelessWidget {
+  const _MixedSources({required this.bank, required this.result});
+  final QuestionBank bank;
+  final Map<String, dynamic> result;
+  @override
+  Widget build(BuildContext context) {
+    final history = isHannProfile(result['profile']);
+    final picked = <String, List<bool>>{};
+    for (final id in result['ids'] as List) {
+      final q = bank.byId[id];
+      if (q == null || q.revision != result['revisions'][id]) continue;
+      final year = q.year;
+      final origin = history
+          ? '$year년 · 제${(q.data["examId"] as String).split("-").last}회'
+          : '$year년';
+      (picked[origin] ??= []).add(result['results'][id]['correct'] == true);
+    }
+    if (picked.isEmpty) return const SizedBox.shrink();
+    final keys = picked.keys.toList()..sort((a, b) => b.compareTo(a));
+    final available = picked.values.fold<int>(
+      0,
+      (total, items) => total + items.length,
+    );
+    final missing = (result['ids'] as List).length - available;
+    return ExpansionTile(
+      title: Text(history ? '출제 회차별 정답 수' : '출제 연도별 정답 수'),
+      children: [
+        for (final key in keys)
+          ListTile(
+            title: Text(key),
+            trailing: Text(
+              '${picked[key]!.where((x) => x).length}/${picked[key]!.length}문항',
+            ),
+          ),
+        if (missing > 0) Text('현재 문제지와 대조할 수 없는 $missing문항은 집계에서 제외했습니다.'),
+      ],
     );
   }
 }

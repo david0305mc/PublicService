@@ -72,6 +72,7 @@ Future<List<ExamGuideData>> loadPaperCatalog([
       });
     }
   }
+  await _includeHistoryEras(guides);
   return guides;
 }
 

@@ -961,26 +961,10 @@ class _HannBreakdown extends StatelessWidget {
         (groups[unit] ??= []).add(result['results'][id]['correct'] == true);
       }
     }
-    if (groups.isEmpty) return const SizedBox.shrink();
-    return ExpansionTile(
-      title: const Text('시대별 정답률'),
-      children: [
-        for (final unit in HannPaper.eras.values)
-          if (groups[unit] case final answers?)
-            ListTile(
-              title: Text(unit),
-              subtitle: LinearProgressIndicator(
-                value: answers.where((v) => v).length / answers.length,
-              ),
-              trailing: Text(
-                '${answers.where((v) => v).length}/${answers.length}',
-              ),
-            ),
-        if (credits > 0) Text('전원 정답 $credits문항은 점수에 반영하고 시대별 정답률에서는 제외했습니다.'),
-        if (groups.values.fold<int>(credits, (n, g) => n + g.length) !=
-            result['ids'].length)
-          const Text('기기에 있고 채점 기준이 같은 문항만 집계했습니다.'),
-      ],
+    return HannEraReport(
+      groups: groups,
+      credits: credits,
+      total: result['ids'].length as int,
     );
   }
 }

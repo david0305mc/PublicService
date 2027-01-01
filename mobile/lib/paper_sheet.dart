@@ -100,6 +100,32 @@ class _PaperSheetState extends State<PaperSheet> {
   final scroll = ScrollController();
   bool submitted = false;
   bool mistakes = false;
+  // Snapshot the skipped numbers. Answering must not move the following rows.
+  List<int>? blanks;
+  List<int> get skippedNumbers => numbers
+      .where((n) => !answers.containsKey(n) && byNumber[n]!['answer'] != '*')
+      .toList();
+  bool get basic => (guide['subject'] as String).endsWith('기본');
+  Widget report() {
+    final eras = guide['hannEras'] as String?;
+    if (eras == null) return const SizedBox.shrink();
+    final groups = <String, List<bool>>{};
+    var credits = 0;
+    for (final n in numbers) {
+      if (byNumber[n]!['answer'] == '*') {
+        credits++;
+        continue;
+      }
+      final era = HannPaper.eras[eras[n - 1]]!;
+      (groups[era] ??= []).add(correct(n));
+    }
+    return HannEraReport(
+      groups: groups,
+      credits: credits,
+      total: numbers.length,
+    );
+  }
+
   bool get history => guide['agency'] == '국사편찬위원회';
   int weight(int n) => history
       ? byNumber[n]!['points'] as int? ??
@@ -122,9 +148,7 @@ class _PaperSheetState extends State<PaperSheet> {
   }
 
   Future<void> submit() async {
-    final skipped = numbers
-        .where((n) => !answers.containsKey(n) && byNumber[n]!['answer'] != '*')
-        .length;
+    final skipped = skippedNumbers.length;
     if (skipped > 0 &&
         await showDialog<bool>(
               context: context,
@@ -148,21 +172,25 @@ class _PaperSheetState extends State<PaperSheet> {
     }
     if (!mounted) return;
     scroll.jumpTo(0);
-    setState(() => submitted = true);
+    setState(() {
+      blanks = null;
+      submitted = true;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final visible = mistakes
         ? numbers.where((n) => !correct(n)).toList()
-        : numbers;
+        : blanks ?? numbers;
     final right = numbers.where(correct);
     final requiredAnswers = numbers
         .where((n) => byNumber[n]!['answer'] != '*')
         .length;
-    final score = history
-        ? ' · ${right.map(weight).fold<int>(0, (a, b) => a + b)}점'
-        : '';
+    final points = history && submitted
+        ? right.map(weight).fold<int>(0, (a, b) => a + b)
+        : 0;
+    final score = history ? ' · $points점' : '';
     final track = guide['publicNumbers'] == null
         ? ''
         : (widget.public ? '공채 ' : '경채 ');
@@ -173,11 +201,24 @@ class _PaperSheetState extends State<PaperSheet> {
           children: [
             Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(
-                submitted
-                    ? '정답 ${right.length}/${numbers.length}$score'
-                    : '응답 ${answers.length}/$requiredAnswers',
-                style: Theme.of(context).textTheme.titleMedium,
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 12,
+                children: [
+                  Text(
+                    submitted
+                        ? '정답 ${right.length}/${numbers.length}$score'
+                        : '응답 ${answers.length}/$requiredAnswers',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  if (history && submitted)
+                    Text(
+                      points < 60
+                          ? hannGrade(points, basic: basic)
+                          : '예상 ${hannGrade(points, basic: basic)}',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                ],
               ),
             ),
             Expanded(
@@ -191,6 +232,15 @@ class _PaperSheetState extends State<PaperSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(guide['exam']),
+                        if (history && submitted) report(),
+                        if (blanks != null)
+                          Text(
+                            '미응답으로 모은 ${blanks!.length}문항 · 전체 답안 기준으로 채점합니다.',
+                          ),
+                        if (history &&
+                            guide['paperUrl'] == null &&
+                            guide['links'] != null)
+                          _SourceLink('공식 문제지', guide['links'][0]['url']),
                         if (guide['paperUrl'] != null)
                           Wrap(
                             children: [
@@ -302,9 +352,27 @@ class _PaperSheetState extends State<PaperSheet> {
               ),
             ),
             if (!submitted)
-              FilledButton(
-                onPressed: answers.isEmpty ? null : submit,
-                child: const Text('채점하기'),
+              Wrap(
+                spacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  if (history &&
+                      (blanks != null ||
+                          (answers.isNotEmpty && skippedNumbers.isNotEmpty)))
+                    TextButton(
+                      onPressed: () {
+                        scroll.jumpTo(0);
+                        setState(
+                          () => blanks = blanks == null ? skippedNumbers : null,
+                        );
+                      },
+                      child: Text(blanks == null ? '미응답 모아보기' : '전체 답안 보기'),
+                    ),
+                  FilledButton(
+                    onPressed: answers.isEmpty ? null : submit,
+                    child: const Text('채점하기'),
+                  ),
+                ],
               )
             else
               Wrap(
@@ -333,6 +401,42 @@ class _PaperSheetState extends State<PaperSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The separate answer sheet and timed practice share the same rules.
+class HannEraReport extends StatelessWidget {
+  const HannEraReport({
+    super.key,
+    required this.groups,
+    required this.credits,
+    required this.total,
+  });
+  final Map<String, List<bool>> groups;
+  final int credits;
+  final int total;
+  @override
+  Widget build(BuildContext context) {
+    if (groups.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      title: const Text('시대별 정답률'),
+      children: [
+        for (final unit in HannPaper.eras.values)
+          if (groups[unit] case final answers?)
+            ListTile(
+              title: Text(unit),
+              subtitle: LinearProgressIndicator(
+                value: answers.where((v) => v).length / answers.length,
+              ),
+              trailing: Text(
+                '${answers.where((v) => v).length}/${answers.length}',
+              ),
+            ),
+        if (credits > 0) Text('전원 정답 $credits문항은 점수에 반영하고 시대별 정답률에서는 제외했습니다.'),
+        if (groups.values.fold<int>(credits, (n, g) => n + g.length) != total)
+          const Text('기기에 있고 채점 기준이 같은 문항만 집계했습니다.'),
+      ],
     );
   }
 }

@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'hann_papers.dart';
+import 'study.dart' show hannGrade;
+
 part 'driving_practice.dart';
 part 'paper_sheet.dart';
 part 'paper_catalog.dart';
@@ -62,6 +65,7 @@ Future<List<ExamGuideData>> loadExamGuides() async {
     }
     items.sort((a, b) => (a['number'] as int).compareTo(b['number']));
   }
+  await _includeHistoryEras(guides);
   return guides;
 }
 
@@ -274,5 +278,26 @@ class _GuidePage extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+// Match both the level and administration. Some dates have two tests.
+Future<void> _includeHistoryEras(Iterable<ExamGuideData> guides) async {
+  final history = guides.where(
+    (g) => g['agency'] == '국사편찬위원회' && g['hannEras'] == null,
+  );
+  if (history.isEmpty) return;
+  final catalog = await HannPaper.catalog();
+  for (final guide in history) {
+    final round = RegExp(r'제(\d+)회').firstMatch(guide['exam'] as String)?[1];
+    final paper = catalog
+        .where(
+          (p) =>
+              p.round.toString() == round &&
+              p.meta['examDate'] == guide['examDate'] &&
+              (guide['subject'] as String).endsWith(p.level),
+        )
+        .firstOrNull;
+    if (paper != null) guide['hannEras'] = paper.meta['eras'];
   }
 }

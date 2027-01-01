@@ -266,11 +266,102 @@ void main() {
     expect(rounds().length, 15);
     expect(rounds().last, 55);
     // Other agencies keep the year filter.
-    await tester.tap(find.text('경찰'));
+    await tester.tap(find.widgetWithText(ChoiceChip, '경찰'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(ChoiceChip, '2026'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  testWidgets(
+    'history answer sheets keep skipped numbers fixed and grade the whole paper',
+    (tester) async {
+      final history = sheets.where((g) => g['agency'] == '국사편찬위원회').toList();
+      expect(history, hasLength(38));
+      for (final sheet in history) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: PaperSheet(key: ObjectKey(sheet), guide: sheet),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final items = sheet['items'] as List;
+        Finder answer(int n) =>
+            find.byKey(ValueKey('answer-$n-${items[n - 1]["answer"]}'));
+        Future<void> touch(Finder f) async {
+          await tester.ensureVisible(f);
+          await tester.pumpAndSettle();
+          await tester.tap(f);
+          await tester.pumpAndSettle();
+        }
+
+        await touch(answer(1));
+        await touch(find.text('미응답 모아보기'));
+        expect(answer(1), findsNothing);
+        await touch(answer(2));
+        expect(tester.widget<ChoiceChip>(answer(2)).selected, isTrue);
+        await touch(find.text('전체 답안 보기'));
+        expect(tester.widget<ChoiceChip>(answer(1)).selected, isTrue);
+        expect(tester.widget<ChoiceChip>(answer(2)).selected, isTrue);
+        await touch(find.text('채점하기'));
+        final credit = sheet['autoCredit'] == true ? 1 : 0;
+        expect(find.text('미응답 ${48 - credit}문항'), findsOneWidget);
+        await touch(find.text('제출'));
+        expect(find.text('급수 기준 미달'), findsOneWidget);
+        expect(find.textContaining('정답 ${2 + credit}/50'), findsOneWidget);
+        final report = tester.widget<HannEraReport>(find.byType(HannEraReport));
+        expect(report.credits, credit);
+        final groups = report.groups.values.expand((g) => g);
+        expect(groups, hasLength(50 - credit));
+        expect(groups.where((v) => v), hasLength(2));
+        expect(find.text('시대별 정답률'), findsOneWidget);
+        await touch(find.text('다시 풀기'));
+        expect(find.text('미응답 모아보기'), findsNothing);
+        expect(find.byType(HannEraReport), findsNothing);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+
+  testWidgets(
+    'the basic and advanced sheets use different grades at the same score',
+    (tester) async {
+      for (final basic in [true, false]) {
+        final sheet = sheets.singleWhere(
+          (g) => g['guideId'] == (basic ? 'hannbasic79' : 'hann79'),
+        );
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(340, 720);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: PaperSheet(key: ObjectKey(sheet), guide: sheet),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('공식 문제지'), findsOneWidget);
+        for (final item in sheet['items']) {
+          final f = find.byKey(
+            ValueKey('answer-${item["number"]}-${item["answer"]}'),
+          );
+          await tester.scrollUntilVisible(
+            f,
+            160,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(f);
+          await tester.pump();
+        }
+        await tester.pumpAndSettle();
+        expect(find.text('응답 50/50'), findsOneWidget);
+        expect(find.text('미응답 모아보기'), findsNothing);
+        await tester.tap(find.text('채점하기'));
+        await tester.pumpAndSettle();
+        expect(find.text('정답 50/50 · 100점'), findsOneWidget);
+        expect(find.text(basic ? '예상 4급' : '예상 1급'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
   testWidgets('history credit applies even when left blank', (tester) async {
     final sheet = sheets.singleWhere(
       (g) => g['exam'].contains('제63회') && g['subject'] == '심화',
@@ -387,7 +478,7 @@ void main() {
       ('소방', '2026 소방'),
       ('서울시 7급', '2026년 제2회 서울시 7급 A책형'),
     ]) {
-      await tester.tap(find.text('경찰'));
+      await tester.tap(find.widgetWithText(ChoiceChip, '경찰'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('2023'));
       await tester.pumpAndSettle();

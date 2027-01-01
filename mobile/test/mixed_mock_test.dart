@@ -53,6 +53,38 @@ void main() {
       expect(parseState(c.export())['mobileMockHistory'].last['ids'], ids);
     }
   });
+  test(
+    'manual year ranges respect the track, authority and history exemption',
+    () async {
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.configureExam('general-admin-9', ['national']);
+      await c.setSkipsHistory(true);
+      final pool = c.mixedExams.firstWhere(
+        (p) =>
+            p.latest.trackId == 'general-admin-9' &&
+            p.latest.questions.first.data['examType'] == 'national',
+      );
+      final years = pool.origins.toList();
+      expect(years.length, greaterThan(2));
+      final chosen = {years.last, years[1]};
+      await c.startMixedMock(pool, sources: chosen);
+      final actual = c.activeMock!;
+      final questions = (actual['ids'] as List).map((id) => bank.byId[id]!);
+      expect(questions.map((q) => q.year).toSet(), chosen);
+      expect(questions.map((q) => q.subject), isNot(contains('history')));
+      expect(questions.map((q) => q.data['examType']).toSet(), {'national'});
+      expect(
+        actual['durationMs'],
+        pool.restrict(chosen).latest.minutes * 60000,
+      );
+      await c.finishMock();
+      final summary = c.mockHistory.last;
+      expect(
+        validSyncValue('mock:${summary['id']}', mockSummary(summary)),
+        isTrue,
+      );
+    },
+  );
   testWidgets('random start respects track, authority and history switch', (
     tester,
   ) async {
@@ -177,6 +209,15 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.textContaining('정답률이 가장 낮은 시대'), findsOneWidget);
+      await press('출제 회차별 정답 수');
+      expect(find.text('2026년 · 제81회'), findsOneWidget);
+      expect(find.text('2026년 · 제80회'), findsOneWidget);
+      await press('출제 회차별 정답 수');
+      await tester.scrollUntilVisible(
+        find.text('오답·미응답 50문항 다시 풀기'),
+        -240,
+        scrollable: find.byType(Scrollable).first,
+      );
       await press('오답·미응답 50문항 다시 풀기');
       expect(c.session!['ids'], c.mockHistory.last['ids']);
       expect(tester.takeException(), isNull);

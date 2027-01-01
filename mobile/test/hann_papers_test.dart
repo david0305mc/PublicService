@@ -816,6 +816,90 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  test('manual history rounds draw and resume exactly those rounds', () async {
+    for (final profile in ['hann-basic', 'hann-advanced']) {
+      final storage = MemoryStorage();
+      final c = await StudyController.load(storage, bank);
+      await c.configureExam(profile, ['hann']);
+      final pool = c.mixedExams.singleWhere((p) => p.latest.profile == profile);
+      final pick = {57, 63, 77};
+      expect(() => pool.restrict({57}), throwsStateError);
+      expect(() => pool.restrict({56, 57}), throwsStateError);
+      final selected = pool.restrict(pick);
+      expect(selected.origins.toList(), [77, 63, 57]);
+      expect(selected.selectedLabel, '77·63·57회');
+      for (final focus in MixFocus.values) {
+        await c.startMixedMock(pool, sources: pick, focus: focus);
+        final m = c.activeMock!;
+        final ids = (m['ids'] as List).cast<String>();
+        expect(ids.toSet(), hasLength(50));
+        expect(ids.map((s) => int.parse(s.split('-')[1])).toSet(), pick);
+        expect(ids, isNot(contains('hann-63-advanced-42')));
+        expect(
+          ids.fold<int>(
+            0,
+            (tot, id) => tot + (bank.byId[id]!.data['points'] as int),
+          ),
+          100,
+        );
+        expect(m['title'], contains(selected.selectedLabel));
+        await c.pauseMock();
+        final restored = await StudyController.load(storage, bank);
+        expect(restored.activeMock!['ids'], ids);
+        expect(restored.activeMock!['paperId'], m['paperId']);
+        await c.finishMock();
+        expect(c.previousMock(c.mockHistory.last), isNull);
+        final r = c.mockHistory.last;
+        expect(validSyncValue('mock:${r['id']}', mockSummary(r)), isTrue);
+      }
+      await c.startMixedMock(pool, sources: {63, 77, 57});
+      await c.finishMock();
+      expect(
+        c.previousMock(c.mockHistory.last)?['id'],
+        c.mockHistory.first['id'],
+      );
+      await c.startMixedMock(pool, sources: {63, 77});
+      await c.finishMock();
+      expect(c.previousMock(c.mockHistory.last), isNull);
+      expect(parseState(c.export())['mobileMockHistory'], hasLength(5));
+    }
+  });
+
+  testWidgets(
+    'manual period picker refuses one round and excludes unpicked papers',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(340, 710);
+      addTearDown(tester.view.reset);
+      final c = await StudyController.load(MemoryStorage(), bank);
+      await c.configureExam('hann-advanced', ['hann']);
+      await tester.pumpWidget(MaterialApp(home: MockLobby(controller: c)));
+      Future<void> press(String text) async {
+        final finder = find.text(text).first;
+        await tester.ensureVisible(finder);
+        await tester.pumpAndSettle();
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      await press('랜덤 모의고사');
+      await press('전체 · 고르게');
+      await press('회차 직접 선택');
+      await press('79회');
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, '설정 적용'))
+            .onPressed,
+        isNull,
+      );
+      await press('69회');
+      expect(find.text('안 푼 문제 100개 · 최근 오답 0개'), findsOneWidget);
+      await press('설정 적용');
+      expect(find.text('79·69회 · 고르게'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets(
     'multi-paper selection excludes images, stops after current and resumes',
     (tester) async {

@@ -270,6 +270,12 @@ extension _CatalogViews on _HomeState {
                               builder: (_) => PaperCatalog(
                                 papers: loadPaperCatalog(),
                                 agency: '국사편찬위원회',
+                                subject:
+                                    papers.every(
+                                      (p) => p.subject == 'hann-basic-history',
+                                    )
+                                    ? '기본'
+                                    : '심화',
                               ),
                             ),
                           ),
