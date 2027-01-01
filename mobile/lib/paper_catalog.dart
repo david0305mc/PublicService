@@ -22,10 +22,12 @@ Future<List<ExamGuideData>> loadPaperCatalog([
     for (final entry in (sheet['subjects'] as ExamGuideData).entries) {
       final answers = entry.value as String;
       final points = sheet['points'] as String?;
+      // Questions marked '+' accept any of the listed answers.
+      final accepted = sheet['multiple']?[entry.key] as Map?;
       final commentary = notes[(sheet['paperUrl'] as String, entry.key)];
       final readingPages = commentary?['pageSource'] == 'readingCopy';
       final pageLabel = readingPages ? '열람본' : '문제지';
-      // Round 55 is served question by question, so it has no page numbers.
+      // Round 55 and the nine-subject police papers are located by number.
       String place(ExamGuideData note) => note['page'] == null
           ? "$pageLabel ${note['number']}번"
           : "$pageLabel ${note['page']}쪽";
@@ -51,7 +53,11 @@ Future<List<ExamGuideData>> loadPaperCatalog([
             if (a != '-')
               <String, dynamic>{
                 'number': i + 1,
-                'answer': a == '*' ? '*' : int.parse(a),
+                'answer': switch (a) {
+                  '*' => '*',
+                  '+' => (accepted!['${i + 1}'] as List).cast<int>(),
+                  _ => int.parse(a),
+                },
                 if (solutions[i + 1] case final note?) ...{
                   'topic': note['topic'],
                   'summary': points == null

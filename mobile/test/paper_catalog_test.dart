@@ -2,6 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gongbu_mobile/exam_guides.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Police exams that still had nine subjects of 20 questions.
+const nineDates = {'2021-08-21'};
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late List<ExamGuideData> sheets;
@@ -12,8 +15,11 @@ void main() {
     final old = sheets.where(
       (g) => g['paperUrl'] != null && g['agency'] != '서울특별시',
     );
-    expect(old.length, 57);
-    expect(old.expand((g) => g['items'] as List).length, 2449);
+    expect(old.length, 57 + nineDates.length * 9);
+    expect(
+      old.expand((g) => g['items'] as List).length,
+      2449 + nineDates.length * 180,
+    );
     for (final g in old) {
       final items = (g['items'] as List).cast<ExamGuideData>();
       if (g['agency'] == '국사편찬위원회') {
@@ -24,6 +30,9 @@ void main() {
         if (q['answer'] == '*') {
           expect(g['exam'], contains('제63회'));
           expect(q['number'], 42);
+        } else if (q['answer'] is List) {
+          expect(nineDates, contains(g['examDate']));
+          expect(q['answer'], hasLength(2));
         } else {
           expect(q['answer'], inInclusiveRange(1, g['choices'] as int));
         }
@@ -33,6 +42,48 @@ void main() {
         expect(items[30]['number'], 32);
         expect(items.last['number'], 40);
       }
+    }
+  });
+  test('nine-subject police papers carry notes for every choice', () {
+    for (final date in nineDates) {
+      final papers = sheets.where((g) => g['examDate'] == date).toList();
+      expect(papers, hasLength(9));
+      for (final paper in papers) {
+        expect(paper['items'], hasLength(20));
+        expect(paper['solutionCount'], 20);
+        expect(paper['pending'], isEmpty);
+        for (final q in paper['items']) {
+          expect(q['notes'], hasLength(4));
+          expect(q['summary'], startsWith("문제지 ${q['number']}번 · 시험 당시 기준"));
+        }
+      }
+    }
+  });
+  testWidgets('any officially accepted answer is graded as correct', (
+    tester,
+  ) async {
+    final sheet = sheets.firstWhere((g) => nineDates.contains(g['examDate']));
+    final guide = {
+      ...sheet,
+      'items': [
+        {
+          ...sheet['items'][0] as ExamGuideData,
+          'answer': [3, 4],
+        },
+      ],
+    };
+    for (final (pick, right) in [(3, 1), (4, 1), (1, 0)]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PaperSheet(key: ValueKey(pick), guide: guide),
+        ),
+      );
+      await tester.tap(find.byKey(ValueKey('answer-1-$pick')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('채점하기'));
+      await tester.pumpAndSettle();
+      expect(find.text('정답 $right/1'), findsOneWidget);
+      expect(find.text('내 답 $pick · 공식 정답 3번 또는 4번'), findsOneWidget);
     }
   });
   test('Seoul grade seven sheets are graded without explanations', () {

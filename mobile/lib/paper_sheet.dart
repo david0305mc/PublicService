@@ -109,8 +109,11 @@ class _PaperSheetState extends State<PaperSheet> {
               )![1]!,
             )
       : 1;
-  bool correct(int n) =>
-      byNumber[n]!['answer'] == '*' || answers[n] == byNumber[n]!['answer'];
+  bool correct(int n) => switch (byNumber[n]!['answer']) {
+    '*' => true,
+    final List accepted => accepted.contains(answers[n]),
+    final answer => answers[n] == answer,
+  };
 
   @override
   void dispose() {

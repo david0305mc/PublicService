@@ -14,6 +14,15 @@ NOTED_BASIC = {55}
 # Served question by question on the official practice pages, so there are no page numbers.
 ONLINE = {'55'}
 NOTED_POLICE = {140811, 140531, 140237, 140028, 139902, 139716, 134406, 131517}
+# Nine-subject rounds before 2022, located by question number instead of page.
+NINE = {5506}
+# Questions whose final key accepts more than one answer.
+MULTIPLE = {('2020-09-19', '한국사', 17): [1, 3], ('2020-05-30', '한국사', 9): [3, 4],
+            ('2020-05-30', '사회', 14): [1, 4]}
+
+
+def nine(sheet):
+    return sheet['paperUrl'].startswith(sheets.NINE_BOARD)
 
 
 class PastSheets(unittest.TestCase):
@@ -29,19 +38,28 @@ class PastSheets(unittest.TestCase):
             self.assertRegex(answers, '^[1-4]{20}$')
 
     def test_answer_keys(self):
-        self.assertEqual(len(self.sheets), 41)
-        self.assertEqual(len({s['paperUrl'] for s in self.sheets}), 41)
+        self.assertEqual(len(self.sheets), 41 + len(NINE))
+        self.assertEqual(len({s['paperUrl'] for s in self.sheets}), 41 + len(NINE))
+        self.assertEqual({int(s['paperUrl'].rsplit('=', 1)[1]) for s in self.sheets if nine(s)}, NINE)
         for sheet in self.sheets:
-            self.assertIn(int(sheet['examDate'][:4]), range(2021, 2026))
+            self.assertIn(int(sheet['examDate'][:4]), range(2020, 2026))
             for key in ('paperSha256', 'answerSha256'):
                 self.assertRegex(sheet[key], '^[a-f0-9]{64}$')
+            if nine(sheet):
+                self.assertEqual(list(sheet['subjects']), list(sheets.NINE_SUBJECTS.values()))
+            several = {(sheet['examDate'], subject, int(n)): accepted
+                       for subject, rows in sheet.get('multiple', {}).items() for n, accepted in rows.items()}
+            self.assertEqual(several, {k: v for k, v in MULTIPLE.items() if k[0] == sheet['examDate']})
             for subject, answers in sheet['subjects'].items():
-                self.assertEqual(len(answers), 50 if 'points' in sheet else 20 if subject == '헌법' else 40)
+                self.assertEqual(len(answers), 50 if 'points' in sheet
+                                 else 20 if subject == '헌법' or nine(sheet) else 40)
                 for i, answer in enumerate(answers, 1):
                     if (sheet['examDate'], subject, i) == ('2022-08-20', '경찰학', 31):
                         self.assertEqual(answer, '-')
                     elif (sheet['examDate'], subject, i) == ('2023-02-11', '심화', 42):
                         self.assertEqual(answer, '*')
+                    elif (sheet['examDate'], subject, i) in MULTIPLE:
+                        self.assertEqual(answer, '+')
                     else:
                         self.assertIn(answer, '12345'[:sheet['choices']])
             if 'points' in sheet:
@@ -86,7 +104,7 @@ class PastSheets(unittest.TestCase):
             sheet, = [s for s in self.sheets if s['paperUrl'] == doc['paperUrl']]
             if sheet['agency'] == '경찰청':
                 # A round counts only when every scored question of the subject has notes.
-                scored = [n for n, k in enumerate(sheet['subjects'][doc['subject']], 1) if k in '1234']
+                scored = [n for n, k in enumerate(sheet['subjects'][doc['subject']], 1) if k in '1234+']
                 self.assertEqual([row['number'] for row in doc['items'] if 'notes' in row], scored)
                 police.add((int(path.stem.split('-')[1]), doc['subject']))
             else:
@@ -104,7 +122,8 @@ class PastSheets(unittest.TestCase):
         self.assertEqual(rounds, NOTED)
         self.assertEqual(basic, NOTED_BASIC)
         self.assertEqual(police, {(post, subject) for post in NOTED_POLICE
-                                  for subject in ('헌법', '형사법', '경찰학')})
+                                  for subject in ('헌법', '형사법', '경찰학')}
+                         | {(post, subject) for post in NINE for subject in sheets.NINE_SUBJECTS.values()})
 
     def test_police_notes(self):
         paths = list((CONTENT / 'paper-notes').glob('police-*.json'))
@@ -114,9 +133,12 @@ class PastSheets(unittest.TestCase):
         for path, doc in zip(paths, docs):
             sheet, = [s for s in self.sheets if s['paperUrl'] == doc['paperUrl']]
             self.assertEqual(sheet['agency'], '경찰청')
-            self.assertIn('QANdx=' + path.stem.split('-')[1] + '&', sheet['paperUrl'])
             self.assertFalse(doc['expertReviewed'])
             self.assertFalse(doc['currentStandardReviewed'])
+            if nine(sheet):
+                self.check_nine(path, doc, sheet)
+                continue
+            self.assertIn('QANdx=' + path.stem.split('-')[1] + '&', sheet['paperUrl'])
             self.assertRegex(doc['readingCopySha256'], '^[a-f0-9]{64}$')
             self.assertTrue(doc['readingCopyUrl'].startswith('https://'))
             key = sheet['subjects'][doc['subject']]
@@ -138,3 +160,23 @@ class PastSheets(unittest.TestCase):
                     source = doc['sources'][reference]
                     self.assertTrue(source['label'])
                     self.assertTrue(source['url'].startswith('https://'))
+
+    def check_nine(self, path, doc, sheet):
+        # Written from the official file itself, so there is no reading copy to cite.
+        self.assertTrue(sheet['paperUrl'].endswith('=' + path.stem.split('-')[1]))
+        self.assertNotIn('readingCopyUrl', doc)
+        rows = doc['items']
+        self.assertEqual([row['number'] for row in rows], list(range(1, 21)))
+        self.assertEqual(len({row['summary'] for row in rows}), 20)
+        self.assertEqual(set(doc['sources']), {k for row in rows for k in row.get('sources', [])})
+        for row in rows:
+            where = (path.stem, row['number'])
+            self.assertNotIn('page', row, where)
+            self.assertTrue(row['topic'], where)
+            self.assertGreater(len(row['summary']), 35, where)
+            # Law questions always cite what was opened for them.
+            if doc['subject'] in ('형법', '형사소송법', '경찰학개론'):
+                self.assertTrue(row.get('sources'), where)
+        for source in doc['sources'].values():
+            self.assertTrue(source['label'])
+            self.assertTrue(source['url'].startswith('https://'))

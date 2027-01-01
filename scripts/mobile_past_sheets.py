@@ -18,6 +18,14 @@ POLICE = {
     2023: [(139902, 139904), (139716, 139783)],
     2022: [(134406, 135359), (131517, 131527)],
 }
+# Papers of the nine-subject exam, from the board that took over in gongmuwon.gosi.kr:
+# year, session, exam day, paper post, final key post, day the final key was posted.
+POLICE_NINE = [
+    (2021, 2, '2021-08-21', 5506, 5507, '2021-08-23'),
+]
+NINE_BOARD = 'https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC1_PRBLM_CRANS&pstId='
+NINE_SUBJECTS = {'한국사': '한국사', '영어': '영어', '형법': '형법', '형소법': '형사소송법',
+                 '경찰학': '경찰학개론', '국어': '국어', '수학': '수학', '사회': '사회', '과학': '과학'}
 HOST = 'https://www.historyexam.go.kr'
 
 
@@ -99,6 +107,39 @@ def police(source, year, session, paper, final):
                 answerPublished=days[1], booklet=None, paperUrl=links[0], keyUrl=links[1],
                 paperSha256=digest(question), answerSha256=digest(key),
                 subjects=dict(zip(['헌법', '형사법', '경찰학'], answers)), choices=4)
+
+
+def police_nine(source, year, session, day, paper, final, published):
+    """Nine subjects of 20 questions. '+' marks a question with several accepted answers."""
+    question, key = source / f'ps5-{paper}', source / f'ps5-{final}'
+    label = f'’{year % 100}년 제{session}차'
+    if not preview(question).strip().startswith(label + ' 경찰공무원(순경) 채용'):
+        raise ValueError(paper)
+    title, head, *lines = [line for line in preview(key).splitlines() if line.strip()]
+    # The provisional key is a separate file whose title says 가답안.
+    if not title.startswith('<' + label) or not title.endswith('필기시험 정답>'):
+        raise ValueError(final)
+    # Columns after the ninth belong to the career track of police administration graduates.
+    names = [re.sub(r'\s', '', x) for x in re.findall('<([^<>]+)>', head)][1:]
+    if names[:9] != list(NINE_SUBJECTS) or set(names[9:]) - {'수사', '행정법'} or len(lines) != 20:
+        raise ValueError((final, names))
+    answers = dict.fromkeys(NINE_SUBJECTS.values(), '')
+    multiple = {}
+    for number, line in enumerate(lines, 1):
+        row = re.findall('<([^<>]+)>', line)
+        if row[0] != str(number) or len(row) != len(names) + 1:
+            raise ValueError(row)
+        for subject, cell in zip(NINE_SUBJECTS.values(), row[1:]):
+            if not re.fullmatch('[1-4](,?[1-4])*', cell):
+                raise ValueError(row)
+            accepted = [int(x) for x in cell.replace(',', '')]
+            if len(accepted) > 1:
+                multiple.setdefault(subject, {})[str(number)] = accepted
+            answers[subject] += cell if len(accepted) == 1 else '+'
+    return dict(exam=f'{year}년 제{session}차 순경 공채', agency='경찰청', examDate=day,
+                answerPublished=published, booklet=None, paperUrl=f'{NINE_BOARD}{paper}',
+                keyUrl=f'{NINE_BOARD}{final}', paperSha256=digest(question), answerSha256=digest(key),
+                subjects=answers, **({'multiple': multiple} if multiple else {}), choices=4)
 
 
 def history(source, file):
@@ -240,7 +281,8 @@ def build(source):
     if len(sheets) != 40:
         raise ValueError('missing papers')
     # Only the basic paper of round 55 is still offered for 2020 and 2021.
-    return [seoul(), *sheets, practice(source, 55, 3)]
+    nine = [police_nine(source, *row) for row in POLICE_NINE]
+    return [seoul(), *sheets, *nine, practice(source, 55, 3)]
 
 
 if __name__ == '__main__':
