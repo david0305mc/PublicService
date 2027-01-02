@@ -163,10 +163,10 @@ void main() {
           g['paperUrl'] != null &&
           !const {'서울특별시', '국가직 7급', '지방직 7급', '7급 PSAT'}.contains(g['agency']),
     );
-    expect(old.length, 57 + nineDates.length * 9);
+    expect(old.length, 59 + nineDates.length * 9);
     expect(
       old.expand((g) => g['items'] as List).length,
-      2449 + nineDates.length * 180,
+      2529 + nineDates.length * 180,
     );
     for (final g in old) {
       final items = (g['items'] as List).cast<ExamGuideData>();

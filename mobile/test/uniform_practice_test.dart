@@ -47,7 +47,37 @@ void main() {
       expect(q.accepts(null), isFalse);
     }
     final fire = all.where((q) => q.guide['agency'] == '소방청');
-    expect(fire.map((q) => (q.subject, q.item['number'])).toSet().length, 126);
+    expect(fire.map((q) => (q.subject, q.item['number'])).toSet().length, 210);
+    for (final (field, subject, first, last) in [
+      ('화학', '화학개론', 33, 40),
+      ('정보통신', '컴퓨터일반', 41, 46),
+      ('구급', '응급처치학개론', 24, 32),
+    ]) {
+      final mock = practiceMock(all, fire: true, special: true, field: field);
+      expect(mock, hasLength(65));
+      expect(mock.take(25).map((q) => q.subject), everyElement('소방학개론'));
+      final section = mock.skip(25);
+      expect(section.map((q) => q.subject), everyElement(subject));
+      expect(section.map((q) => q.number), List.generate(40, (i) => i + 1));
+      expect(section.first.page, first);
+      expect(section.last.page, last);
+      expect(
+        section.where((q) => q.item['summary'] == null),
+        hasLength(field == '구급' ? 4 : 40),
+      );
+    }
+    for (final (subject, key) in [
+      ('화학개론', '2411132433332412342432214212414312143443'),
+      ('컴퓨터일반', '3334431331334322242214141131234111214112'),
+    ]) {
+      expect(
+        fire
+            .where((q) => q.subject == subject)
+            .map((q) => q.item['answer'])
+            .join(),
+        key,
+      );
+    }
     final special = practiceMock(all, fire: true, special: true);
     expect(special.length, 65);
     expect(special.where((q) => q.subject == '소방관계법규').length, 40);
@@ -109,6 +139,70 @@ void main() {
       expect(find.text('1 / 1'), findsOneWidget);
     },
   );
+  testWidgets(
+    'fire answer-only questions show official results after submission',
+    (tester) async {
+      for (final (name, n, answer) in [
+        ('화학개론', 1, 2),
+        ('컴퓨터일반', 40, 2),
+        ('응급처치학개론', 5, 2),
+      ]) {
+        final q = all.singleWhere(
+          (e) =>
+              e.subject == name && e.number == n && e.guide['agency'] == '소방청',
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            home: PracticeReader(
+              key: ValueKey(name),
+              items: [q],
+              saved: const {},
+            ),
+          ),
+        );
+        await tester.tap(find.text('$answer번'));
+        await tester.pump();
+        await tester.tap(find.text('채점'));
+        await tester.pumpAndSettle();
+        if (find.text('제출').evaluate().isNotEmpty) {
+          await tester.tap(find.text('제출'));
+        }
+        await tester.pumpAndSettle();
+        expect(find.text('정답 1 / 1'), findsOneWidget);
+        await tester.tap(find.byType(ActionChip).first);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('공식 정답 ·'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+  testWidgets('소방 경채 채점 전용 답안지는 공식 쪽수를 안내하고 미응답을 포함한다', (tester) async {
+    for (final (subject, choice, location) in [
+      ('화학개론', 2, '29~36쪽'),
+      ('컴퓨터일반', 3, '37~42쪽'),
+    ]) {
+      final q = all.firstWhere(
+        (q) => q.guide['agency'] == '소방청' && q.subject == subject,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PaperSheet(key: ValueKey(subject), guide: q.guide),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining(location), findsOneWidget);
+      expect(find.text('문제지·정답 공고'), findsOneWidget);
+      await tester.tap(find.byKey(ValueKey('answer-1-$choice')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('채점하기'));
+      await tester.pumpAndSettle();
+      expect(find.text('미응답 39문항'), findsOneWidget);
+      await tester.tap(find.text('제출'));
+      await tester.pumpAndSettle();
+      expect(find.text('정답 1/40'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
   testWidgets('review exposes linked changes only after submission', (
     tester,
   ) async {

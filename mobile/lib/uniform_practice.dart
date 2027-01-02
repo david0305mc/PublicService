@@ -58,7 +58,16 @@ Future<List<PracticeItem>> practiceItems(List<ExamGuideData> guides) async {
             (g['agency'] == '경찰청' || g['agency'] == '소방청'),
       );
       final public = section['public'] == true;
-      for (final item in guide['items']) {
+      final questions = [
+        ...(guide['items'] as List).cast<ExamGuideData>(),
+        for (final held in guide['pending'])
+          if (held['officialAnswer'] != null)
+            <String, dynamic>{
+              'number': held['number'],
+              'answer': held['officialAnswer'],
+            },
+      ]..sort((a, b) => (a['number'] as int).compareTo(b['number'] as int));
+      for (final item in questions) {
         final n = item['number'] as int;
         final number = public
             ? (guide['publicNumbers'] as List).indexOf(n) + 1
@@ -77,18 +86,26 @@ Future<List<PracticeItem>> practiceItems(List<ExamGuideData> guides) async {
 const _policeCounts = {'헌법': 20, '형사법': 40, '경찰학': 40};
 const _fireCounts = {'소방학개론': 25, '소방관계법규': 25, '행정법총론': 25};
 
+const _fireSpecial = {
+  '일반': '소방관계법규',
+  '구급': '응급처치학개론',
+  '화학': '화학개론',
+  '정보통신': '컴퓨터일반',
+};
+
 /// Round-robin sampling avoids a random paper consisting of just one year.
 List<PracticeItem> practiceMock(
   List<PracticeItem> rows, {
   bool fire = false,
   bool special = false,
+  String field = '일반',
   Random? random,
 }) {
   final result = <PracticeItem>[];
   final counts = !fire
       ? _policeCounts
       : special
-      ? const {'소방학개론': 25, '소방관계법규': 40}
+      ? {'소방학개론': 25, _fireSpecial[field]!: 40}
       : _fireCounts;
   final fireName = special ? '2026 소방 경채' : '2026 소방 공채';
   for (final entry in counts.entries) {
@@ -312,7 +329,9 @@ class _UniformPracticeState extends State<UniformPractice> {
               ),
               const SizedBox(height: 12),
               Text(
-                fire ? '공채와 경채 PDF를 구분해 주세요. 응급처치학개론 4문항은 채점에서 제외했어요.' : '경찰청 공식 정답으로 채점해요. PDF는 별도 열람본으로 공식 HWP와 차이가 있을 수 있어요. 2026년 1차는 최종정답 확인 중입니다.',
+                fire
+                    ? '공채와 경채 PDF를 구분해 주세요. 화학개론과 컴퓨터일반은 채점 전용이에요. 응급처치학개론 4문항은 공식 정답으로 채점하고 해설은 검토 중이에요.'
+                    : '경찰청 공식 정답으로 채점해요. PDF는 별도 열람본으로 공식 HWP와 차이가 있을 수 있어요. 2026년 1차는 최종정답 확인 중입니다.',
               ),
               const SizedBox(height: 8),
               const Text(
@@ -348,7 +367,10 @@ class _UniformPracticeState extends State<UniformPractice> {
     final first = items.first;
     final files = items.map((q) => q.pdf).whereType<PracticePdf>().toSet();
     final special = first.name == '2026 소방 경채';
-    final mock = practiceMock(items, fire: fire, special: special);
+    final mocks = {
+      for (final field in special ? _fireSpecial.keys : const ['일반'])
+        field: practiceMock(items, fire: fire, special: special, field: field),
+    };
     final link = first.guide['paperUrl'] ?? first.guide['links'][0]['url'];
     return Card(
       child: Padding(
@@ -387,13 +409,14 @@ class _UniformPracticeState extends State<UniformPractice> {
               ),
             if (first.date == '2022-08-20')
               const Text('경찰학 31번은 공식 정답이 없어 과목 연습만 지원해요.'),
-            if (mock.isNotEmpty)
-              FilledButton(
-                onPressed: busy ? null : () => run(mock, timed: true),
-                child: Text(
-                  '${special ? "경채 일반" : "공채"} 모의고사 · ${mock.length}문항 / ${mock.length}분',
+            for (final entry in mocks.entries)
+              if (entry.value.isNotEmpty)
+                FilledButton(
+                  onPressed: busy ? null : () => run(entry.value, timed: true),
+                  child: Text(
+                    '${special ? "경채 ${entry.key}" : "공채"} 모의고사 · ${entry.value.length}문항 / ${entry.value.length}분',
+                  ),
                 ),
-              ),
             Wrap(
               spacing: 6,
               children: [
@@ -603,7 +626,7 @@ class _PracticeReaderState extends State<PracticeReader> {
           Text('응답 ${answers.length} / ${items.length} · 별표는 검토할 문제예요.'),
         if (flags.isNotEmpty) ...[const Text('표시한 문항'), grid(flags)],
         const SizedBox(height: 12),
-        Text(done ? '번호를 눌러 해설 보기' : '번호로 이동'),
+        Text(done ? '번호를 눌러 정답 확인' : '번호로 이동'),
         grid(Iterable.generate(items.length)),
       ],
     );
@@ -626,20 +649,24 @@ class _PracticeReaderState extends State<PracticeReader> {
           Text(
             '${correct(index) ? "정답" : "오답"} · 내 답 ${answer == null ? "미응답" : "$answer번"} · ${guideAnswerLabel(item["answer"])}',
           ),
-          Text(item['topic'], style: Theme.of(context).textTheme.titleMedium),
-          const Text('시험일 기준 자체 해설 · 전문 감수 전'),
-          for (final note in q.alerts)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(note),
+          if (item['summary'] == null)
+            Text(q.subject == '응급처치학개론' ? '공식 정답 · 해설 검토 중' : '공식 정답 · 채점 전용')
+          else ...[
+            Text(item['topic'], style: Theme.of(context).textTheme.titleMedium),
+            const Text('시험일 기준 자체 해설 · 전문 감수 전'),
+            for (final note in q.alerts)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(note),
+                ),
               ),
-            ),
-          Text(item['summary']),
-          ..._choiceNotes(item['notes']),
-          for (final id in item['sources'] ?? const [])
-            if (q.guide['sources'][id] case final Map source)
-              _SourceLink(source['label'], source['url']),
+            Text(item['summary']),
+            ..._choiceNotes(item['notes']),
+            for (final id in item['sources'] ?? const [])
+              if (q.guide['sources'][id] case final Map source)
+                _SourceLink(source['label'], source['url']),
+          ],
         ],
         if (linked)
           _PracticePage(key: ValueKey(index), pdf: pdf, initial: q.page!)

@@ -268,6 +268,8 @@ def report():
         pending = '·'.join(str(p['number']) for p in data['pending']) or '없음'
         lines.append(f"|{data['subject']}|{public}|{special}|{pending}|")
     lines.extend([
+        '', '[경채 채점 전용 답안지](../fire-sheets.json)는 화학개론과 컴퓨터일반 각 40문항이다. '
+        '기존 해설 126개와 응급처치학개론 해설 보류 4개를 포함해 공통 문항 중복 제외 210개를 채점한다.',
         '', '[응급처치학개론 보류 4문항의 문제지 쪽수와 검토 근거](fire-2026-emergency-holds.md)',
         '', '## 운전면허 한국어', '',
         f"[11월 30일 시행판]({driver[0]['sourceUrl']})의 1·2종 보통, 대형·특수 문제은행을 기준으로 한다. "

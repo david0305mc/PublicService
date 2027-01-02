@@ -13,6 +13,9 @@ Future<List<ExamGuideData>> loadPaperCatalog([
     jsonDecode(await rootBundle.loadString('content/seven-sheets.json'))
         as List,
   );
+  past.addAll(
+    jsonDecode(await rootBundle.loadString('content/fire-sheets.json')) as List,
+  );
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
   final notes = <(String, String), ExamGuideData>{};
   for (final path in manifest.listAssets()) {
@@ -47,6 +50,8 @@ Future<List<ExamGuideData>> loadPaperCatalog([
         'sources': commentary?['sources'] ?? const {},
         ...sheet as ExamGuideData,
         'subject': entry.key,
+        if (sheet['locations'] != null)
+          'location': sheet['locations'][entry.key],
         'autoCredit': answers.contains('*'),
         'pending': [
           for (final (i, a) in answers.split('').indexed)

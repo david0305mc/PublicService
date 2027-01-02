@@ -266,13 +266,21 @@ class _PaperSheetState extends State<PaperSheet> {
                             guide['paperUrl'] == null &&
                             guide['links'] != null)
                           _SourceLink('공식 문제지', guide['links'][0]['url']),
+                        if (guide['location'] case final String location)
+                          Text('시험문제/정답 → 문제/정답 안내에서 열어 주세요.\n$location'),
                         if (guide['paperUrl'] != null)
                           Wrap(
                             children: [
-                              _SourceLink('공식 문제지', guide['paperUrl']),
+                              _SourceLink(
+                                guide['keyUrl'] == guide['paperUrl']
+                                    ? '문제지·정답 공고'
+                                    : '공식 문제지',
+                                guide['paperUrl'],
+                              ),
                               if (guide['readingCopyUrl'] != null)
                                 _SourceLink('열람본', guide['readingCopyUrl']),
-                              _SourceLink('정답 공고', guide['keyUrl']),
+                              if (guide['keyUrl'] != guide['paperUrl'])
+                                _SourceLink('정답 공고', guide['keyUrl']),
                               if (guide['reviewUrl'] != null)
                                 _SourceLink('이의 심사 결과', guide['reviewUrl']),
                             ],
