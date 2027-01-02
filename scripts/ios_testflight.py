@@ -86,12 +86,18 @@ def prepare(root, team):
     PROJECT.write_text(configure(PROJECT.read_text(), team, profile['Name']))
 
 
+def validate_metadata(info, version, build):
+    require(re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', version), 'Use a three-part iOS version')
+    expected = dict(CFBundleIdentifier=BUNDLE, DTPlatformName='iphoneos',
+                    CFBundleShortVersionString=version, CFBundleVersion=build)
+    for field, value in expected.items():
+        require(info.get(field) == value, f'Unexpected IPA {field}: {info.get(field)!r}, expected {value!r}')
+
+
 def verify(root, team):
     app, = (root / 'unpacked/Payload').glob('*.app')
     info = plistlib.loads((app / 'Info.plist').read_bytes())
-    require(info['CFBundleIdentifier'] == BUNDLE and info['DTPlatformName'] == 'iphoneos'
-            and info['CFBundleVersion'] == os.environ['BUILD_NUMBER']
-            and info['CFBundleShortVersionString'] == '1.0', 'Unexpected IPA metadata')
+    validate_metadata(info, os.environ['IOS_VERSION'], os.environ['BUILD_NUMBER'])
     require((app / 'Frameworks/App.framework/flutter_assets/assets/bank/index.json').stat().st_size,
             'Offline question bank missing')
     subprocess.run(['lipo', app / 'Runner', '-verify_arch', 'arm64'], check=True)

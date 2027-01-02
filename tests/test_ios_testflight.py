@@ -30,6 +30,16 @@ class TestFlightTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(SystemExit):
                 tf.validate(dict(self.profile, Entitlements=ent), self.team, self.identities)
 
+    def test_flutter_export_metadata(self):
+        info = dict(CFBundleIdentifier=tf.BUNDLE, DTPlatformName='iphoneos',
+                    CFBundleShortVersionString='1.0.0', CFBundleVersion='103.1')
+        tf.validate_metadata(info, '1.0.0', '103.1')
+        for field in info:
+            with self.subTest(field=field), self.assertRaises(SystemExit):
+                tf.validate_metadata({**info, field: 'other'}, '1.0.0', '103.1')
+        with self.assertRaises(SystemExit):
+            tf.validate_metadata(info, '1.0', '103.1')
+
     def test_runner_only(self):
         project = tf.PROJECT.read_text()
         result = tf.configure(project, self.team, 'SmartStudy AppStore')

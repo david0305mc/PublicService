@@ -13,6 +13,8 @@ jobs:
     if: github.repository == 'david0305mc/PublicService' && github.ref == 'refs/heads/main'
     runs-on: macos-26
     timeout-minutes: 75
+    env:
+      IOS_VERSION: "1.0.0"
     defaults:
       run:
         shell: bash
@@ -89,7 +91,7 @@ jobs:
           done) &
           monitor=$!
           trap 'kill "$monitor" 2>/dev/null || true' EXIT
-          flutter build ipa --release --no-pub --build-name=1.0 --build-number="$BUILD_NUMBER" \
+          flutter build ipa --release --no-pub --build-name="$IOS_VERSION" --build-number="$BUILD_NUMBER" \
             --export-options-plist="$TF_DIR/export.plist"
           shopt -s nullglob
           files=(build/ios/ipa/*.ipa)
@@ -122,7 +124,7 @@ jobs:
           args=(-f "$TF_DIR/SmartStudy.ipa" -t ios --apiKey "$KEY_ID" --apiIssuer "$ISSUER_ID")
           xcrun altool --validate-app "${args[@]}"
           xcrun altool --upload-app "${args[@]}"
-          echo "TestFlight internal upload accepted: 1.0 ($BUILD_NUMBER) · $GITHUB_SHA. Check processing in App Store Connect." >> "$GITHUB_STEP_SUMMARY"
+          echo "TestFlight internal upload accepted: $IOS_VERSION ($BUILD_NUMBER) · $GITHUB_SHA. Check processing in App Store Connect." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove temporary signing data
         if: always() && env.TF_DIR != ''
