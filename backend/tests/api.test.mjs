@@ -242,7 +242,7 @@ test('environment config has separate DBs and no credentials',async()=>{
   const play=['nugtsd3b636c0a6vrovs0lbu7f4ov8pn','1su6p1b72cjfrr340qv2uokt3de6far9','1rrdel5tsnjv5a658a4iik5bv7r142q7'].map(id=>`903313117552-${id}.apps.googleusercontent.com`);
   assert.deepEqual(config.env.development.vars.GOOGLE_CLIENT_IDS.split(','),ids);
   assert.deepEqual(config.env.production.vars.GOOGLE_CLIENT_IDS.split(','),[...ids,...play]);
-  for(const stage of ['development','production'])assert.equal(config.env[stage].vars.APPLE_CLIENT_IDS,'');
+  for(const stage of ['development','production'])assert.equal(config.env[stage].vars.APPLE_CLIENT_IDS,'app.david.smartstudy');
   assert(!JSON.stringify(config).includes('CF_API_TOKEN'));assert.equal(config.preview_urls,false);
 });
 
@@ -260,4 +260,17 @@ test('core study summaries reject extra fields, answers and impossible counts', 
   assert.equal(validateItem(row('day:2026-02-30:abcdefgh',{n:1,c:1,u:1})),false);
   assert.equal(validateItem(row('day:2026-02-28:abcdefgh',{n:1,c:2,u:1})),false);
   assert.equal(validateItem(row('review:q',review({w:2}))),false);
+});
+
+test('both environments accept Smart Study Apple tokens and reject another app', async () => {
+  const config=JSON.parse((await readFile(new URL('../wrangler.jsonc',import.meta.url),'utf8')).replace(/^\s*\/\/.*$/gm,''));
+  const {privateKey,publicKey}=await generateKeyPair('RS256');
+  const verify=createAuthenticator({apple:publicKey});
+  const sign=aud=>new SignJWT({}).setProtectedHeader({alg:'RS256'}).setIssuer('https://appleid.apple.com').setAudience(aud).setSubject('opaque').setIssuedAt().setExpirationTime('5m').sign(privateKey);
+  for(const {vars} of Object.values(config.env)){
+    assert.equal(vars.APPLE_CLIENT_IDS,'app.david.smartstudy');
+    const user=await verify(as(await sign('app.david.smartstudy')),vars);
+    assert.equal(user.provider,'apple');
+    await assert.rejects(verify(as(await sign('other.app')),vars),{code:'INVALID_TOKEN'});
+  }
 });

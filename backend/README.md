@@ -35,13 +35,13 @@ npm run deploy:prod
 
 매일 03:17(한국 시각) 예약 실행이 730일 동안 로그인·동기화가 없는 계정을 한 번에 50개까지 지운다. `sync_accounts.updated_at`이 마지막 이용 시각이다. 개발과 운영 모두 2026-12-30에 배포했다. 개발 DB에 넣은 가짜 계정 `cron-test-old`(3년 전)와 `cron-test-new`로 첫 예약 실행을 확인한 뒤 남은 `cron-test-new`를 지운다. 로그에는 삭제한 개수만 남긴다.
 
-## Google·Apple 인증 설정 대기
+## Google·Apple 인증 설정
 
-개발과 운영 환경에 같은 Google Web·Android Client ID를 등록했다. Apple은 비어 있으며 `GET /v1/config`가 `enabled:false`로 표시한다. 개발용 가짜 계정이나 인증 우회는 운영에 포함하지 않는다.
+개발과 운영 환경에 같은 Google Web·Android Client ID를 등록했다. 2027-01-02 양쪽 앱 Worker의 `APPLE_CLIENT_IDS`에 `app.david.smartstudy`를 설정하고 `GET /v1/config`에서 활성화를 확인했다. 동기화 스키마는 개발 2, 운영 3이다. 개발용 가짜 계정이나 인증 우회는 운영에 포함하지 않는다.
 
 1. **Google:** Google Cloud 프로젝트에서 동의 화면과 OAuth 클라이언트를 생성한다. Flutter Android의 패키지명·서명 인증서 SHA와 iOS Bundle ID를 등록하고, 앱에서 요청하는 서버용 Client ID를 확정한다. 승인할 ID만 환경별 `GOOGLE_CLIENT_IDS`에 쉼표로 구분해 기록한다.
-2. **Apple:** Apple Developer에서 최종 Bundle ID에 Sign in with Apple 기능을 활성화한다. 웹/Android 로그인도 제공하면 Services ID·도메인·리턴 URL을 별도 등록한다. 승인할 Bundle ID/Services ID를 `APPLE_CLIENT_IDS`에 기록한다. 현재 임시 앱 ID를 최종 ID로 간주하지 않는다.
-3. 개발 환경부터 재배포하고 실제 SDK에서 발급한 ID 토큰으로 검증한다. Apple 로그인과 Apple 자격 상태 확인은 후속 작업이다.
+2. **Apple:** Apple Developer에서 최종 Bundle ID에 Sign in with Apple 기능을 활성화한다. 웹/Android 로그인도 제공하면 Services ID·도메인·리턴 URL을 별도 등록한다. 승인할 Bundle ID/Services ID를 `APPLE_CLIENT_IDS`에 기록한다. 현재 허용 대상은 iOS 네이티브 앱 하나다.
+3. 개발 환경부터 재배포하고 실제 SDK에서 발급한 ID 토큰으로 검증한다. 서명된 기기에서 실제 Apple 인증 검증이 필요하다.
 
 이 ID들은 공개 식별자다. 비밀키·Client Secret·사용자 토큰은 소스에 넣지 않는다. 앱은 SDK가 발급한 단기 **ID 토큰**을 `POST /v1/session`에 한 번 보내고, 이후 요청에는 서버가 발급한 앱 세션 토큰을 쓴다. 세션은 마지막 사용 후 90일 동안 유지되며 서버에는 해시만 저장한다. Apple 웹 인증 코드 교환은 이 API에서 아직 제공하지 않는다.
 

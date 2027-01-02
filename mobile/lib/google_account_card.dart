@@ -18,7 +18,13 @@ class GoogleAccountCard extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(revoke ? 'Google 연결을 해제할까요?' : 'Google에서 로그아웃할까요?'),
+        title: Text(
+          revoke
+              ? 'Google 연결을 해제할까요?'
+              : session.gateway.isApple
+              ? 'Apple 계정에서 로그아웃할까요?'
+              : 'Google에서 로그아웃할까요?',
+        ),
         content: Text(
           sync?.enabled ?? false
               ? '이 기기의 학습 기록은 유지되고 동기화만 멈춥니다. 계정에 저장된 기록도 그대로 있습니다.'
@@ -63,12 +69,16 @@ class GoogleAccountCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          user == null ? '계정 연결됨' : 'Google 계정 연결됨',
+          session.gateway.isApple
+              ? 'Apple 계정 연결됨'
+              : user == null
+              ? '계정 연결됨'
+              : 'Google 계정 연결됨',
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         if (user?.displayName?.isNotEmpty ?? false) Text(user!.displayName!),
-        if (user != null)
+        if (user != null && user.email.isNotEmpty)
           Text(
             user.email.replaceFirstMapped(
               RegExp(r'^([^@])[^@]*@'),
@@ -81,7 +91,7 @@ class GoogleAccountCard extends StatelessWidget {
         else if (sync?.enabled ?? false) ...[
           // Signed in before this version had sync, or the session was lost.
           const Text(
-            '아직 동기화를 시작하지 않아 기록이 이 기기에만 있어요. Google 계정을 한 번 더 확인하면 다른 기기에서도 이어집니다.',
+            '아직 동기화를 시작하지 않아 기록이 이 기기에만 있어요. 계정을 한 번 더 확인하면 다른 기기에서도 이어집니다.',
             style: TextStyle(height: 1.7),
           ),
           const SizedBox(height: 8),
@@ -105,14 +115,17 @@ class GoogleAccountCard extends StatelessWidget {
               onPressed: session.busy || controller.busy
                   ? null
                   : () => end(context, session, false, sync),
-              child: const Text('Google 로그아웃'),
+              child: Text(
+                session.gateway.isApple ? 'Apple 로그아웃' : 'Google 로그아웃',
+              ),
             ),
-            TextButton(
-              onPressed: session.busy || controller.busy
-                  ? null
-                  : () => end(context, session, true, sync),
-              child: const Text('Google 연결 해제'),
-            ),
+            if (!session.gateway.isApple)
+              TextButton(
+                onPressed: session.busy || controller.busy
+                    ? null
+                    : () => end(context, session, true, sync),
+                child: const Text('Google 연결 해제'),
+              ),
           ],
         ),
       ],

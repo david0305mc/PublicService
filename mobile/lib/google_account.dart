@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show PlatformException;
+
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,6 +30,7 @@ class GoogleProfile {
 }
 
 abstract class GoogleAccountGateway {
+  bool get isApple => false;
   bool get supported;
   VoidCallback? onSignedOut;
   Future<GoogleProfile?> restore();
@@ -140,6 +143,12 @@ class GoogleAccountSession extends ChangeNotifier {
   String _error(Object error) {
     if (error is SyncException) return syncProblemText(error.problem);
 
+    if (gateway.isApple) {
+      if (error is PlatformException && error.code == 'canceled') {
+        return 'Apple 로그인을 취소했습니다.';
+      }
+      return 'Apple 로그인에 실패했습니다. Apple 계정과 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+    }
     if (error is GoogleSignInException) {
       return switch (error.code) {
         GoogleSignInExceptionCode.canceled =>
@@ -198,7 +207,7 @@ class GoogleAccountSession extends ChangeNotifier {
     _notify();
     try {
       final next = await gateway.signIn();
-      if (next.id.isEmpty || next.email.isEmpty) {
+      if (next.id.isEmpty || (!gateway.isApple && next.email.isEmpty)) {
         throw StateError('Invalid identity');
       }
       if (_disposed || epoch != _epoch) return false;
@@ -210,7 +219,7 @@ class GoogleAccountSession extends ChangeNotifier {
         rethrow;
       }
       if (_disposed || epoch != _epoch) return false;
-      profile = next;
+      profile = gateway.isApple ? GoogleProfile(id: next.id, email: '') : next;
       return true;
     } catch (error) {
       if (epoch == _epoch) {

@@ -17,6 +17,11 @@ import 'study.dart';
 import 'study_brand.dart';
 import 'login_screen.dart';
 import 'google_account.dart';
+import 'apple_account.dart';
+
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
+
 import 'google_account_card.dart';
 import 'sync_service.dart';
 import 'sync_views.dart';
@@ -63,7 +68,10 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   late final updates = widget.updateController ?? AppUpdateController();
   late final SyncService sync = widget.sync ?? SyncService.fromBuild();
   late final GoogleAccountSession googleSession = GoogleAccountSession(
-    widget.googleGateway ?? NativeGoogleAccountGateway(),
+    widget.googleGateway ??
+        (defaultTargetPlatform == TargetPlatform.iOS
+            ? NativeAppleGateway()
+            : NativeGoogleAccountGateway()),
   );
   @override
   void initState() {
@@ -77,8 +85,24 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) unawaited(updates.check());
-    if (state == AppLifecycleState.resumed) sync.onForeground();
+    if (state == AppLifecycleState.resumed) {
+      if (googleSession.gateway.isApple) {
+        unawaited(_resumeApple());
+      } else {
+        sync.onForeground();
+      }
+    }
     if (state == AppLifecycleState.paused) sync.onBackground();
+  }
+
+  Future<void> _resumeApple() async {
+    final revoked = await sync.checkAppleRevocation();
+    if (!mounted) return;
+    if (revoked && !sync.connected) {
+      await googleSession.signOut();
+    } else {
+      sync.onForeground();
+    }
   }
 
   @override

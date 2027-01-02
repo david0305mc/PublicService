@@ -1,3 +1,4 @@
+import AuthenticationServices
 import CryptoKit
 import Flutter
 import UIKit
@@ -5,6 +6,7 @@ import UniformTypeIdentifiers
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private let apple = AppleLogin()
   private let papers = HannDocuments()
 
   override func application(
@@ -19,6 +21,9 @@ import UniformTypeIdentifiers
     let channel = FlutterMethodChannel(
       name: "kr.smartgichul.app/hann", binaryMessenger: engineBridge.applicationRegistrar.messenger())
     channel.setMethodCallHandler(papers.handle)
+    let login = FlutterMethodChannel(name: "app.david.smartstudy/apple",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    login.setMethodCallHandler(apple.handle)
   }
 }
 
@@ -290,4 +295,76 @@ private func stagePdf(_ url: URL, _ directory: URL, _ expected: [String: Int],
   try fm.moveItem(at: temp, to: destination)
   accepted.insert(sha)
   return sha
+}
+
+// AuthenticationServices provides the credential. The API verifies its signature
+// and audience before any study records are opened.
+private final class AppleLogin: NSObject, ASAuthorizationControllerDelegate,
+    ASAuthorizationControllerPresentationContextProviding {
+  private var reply: FlutterResult?
+  private var window: UIWindow?
+  private var state = ""
+  private var controller: ASAuthorizationController?
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    let provider = ASAuthorizationAppleIDProvider()
+    if call.method == "authorized", let user = call.arguments as? String {
+      provider.getCredentialState(forUserID: user) { status, error in
+        DispatchQueue.main.async {
+          if error != nil { result(nil); return }
+          result(status == .authorized)
+        }
+      }
+      return
+    }
+    guard call.method == "signIn" else { result(FlutterMethodNotImplemented); return }
+    guard reply == nil, let anchor = UIApplication.shared.connectedScenes
+      .compactMap({ $0 as? UIWindowScene })
+      .first(where: { $0.activationState == .foregroundActive })?.windows
+      .first(where: { $0.isKeyWindow }) else {
+      result(FlutterError(code: "unavailable", message: nil, details: nil)); return
+    }
+    let request = provider.createRequest()
+    // No name or email scopes. Only the opaque Apple subject is needed.
+    state = UUID().uuidString
+    request.state = state
+    request.nonce = call.arguments as? String
+    let auth = ASAuthorizationController(authorizationRequests: [request])
+    auth.delegate = self
+    auth.presentationContextProvider = self
+    window = anchor
+    reply = result
+    controller = auth
+    auth.performRequests()
+  }
+
+  func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+    return window!
+  }
+
+  private func finish(_ value: Any) {
+    let result = reply
+    reply = nil
+    controller = nil
+    window = nil
+    state = ""
+    result?(value)
+  }
+
+  func authorizationController(controller: ASAuthorizationController,
+                               didCompleteWithAuthorization authorization: ASAuthorization) {
+    guard controller === self.controller else { return }
+    guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+          credential.state == state, let data = credential.identityToken,
+          let token = String(data: data, encoding: .utf8) else {
+      finish(FlutterError(code: "invalid", message: nil, details: nil)); return
+    }
+    finish(["user": credential.user, "token": token])
+  }
+
+  func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+    guard controller === self.controller else { return }
+    let canceled = (error as? ASAuthorizationError)?.code == .canceled
+    finish(FlutterError(code: canceled ? "canceled" : "failed", message: nil, details: nil))
+  }
 }

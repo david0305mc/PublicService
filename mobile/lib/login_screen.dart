@@ -28,10 +28,12 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   bool working = false;
 
-  Future<void> enterGoogle() async {
+  Future<void> enterAccount() async {
     final session = GoogleAccountScope.maybeOf(context);
     if (session == null || !session.supported) {
-      await explainProvider('Google');
+      await explainProvider(
+        defaultTargetPlatform == TargetPlatform.iOS ? 'Apple' : 'Google',
+      );
       return;
     }
     if (working || session.busy || session.restoring) return;
@@ -160,7 +162,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 (session?.busy ?? false) ||
                                 (session?.restoring ?? false)
                             ? null
-                            : enterGoogle,
+                            : enterAccount,
                         child: const Text('Google로 계속하기'),
                       ),
                     if (showApple)
@@ -171,16 +173,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           backgroundColor: Colors.black,
                           foregroundColor: Colors.white,
                         ),
-                        onPressed: working
+                        onPressed: working || (session?.busy ?? false)
                             ? null
-                            : () => explainProvider('Apple'),
+                            : enterAccount,
                         icon: const Icon(Icons.apple),
                         label: const Text('Apple로 계속하기'),
                       ),
                     if (showGoogle || showApple) ...[
                       const SizedBox(height: 10),
                       Text(
-                        showApple
+                        showApple && (!(session?.supported ?? false) || !syncOn)
                             ? 'Apple 로그인은 연결 준비 중입니다. 지금은 게스트로 시작해 주세요.'
                             : (session?.supported ?? false) && syncOn
                             ? '로그인하면 복습·일별 학습 요약·포인트·즐겨찾기·책장·이어 풀기 위치·시험 설정·모의고사 점수가 계정에 저장되어 다른 기기에서도 이어집니다. 이 기록은 미국에 있는 서버에 보관돼요.'
@@ -198,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           '이전 Google 연결을 확인하고 있어요. 게스트로도 시작할 수 있습니다.',
                         ),
                       ),
-                    if (showGoogle && session?.message != null)
+                    if ((showGoogle || showApple) && session?.message != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 12),
                         child: Text(

@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
 
 import 'study.dart';
+
+import 'apple_account.dart';
 import 'sync_api.dart';
 
 enum SyncStatus { signedOut, ready, syncing, waiting, needsLogin, failed }
@@ -14,9 +17,15 @@ class SyncService extends ChangeNotifier {
     : sessions = sessions ?? SecureSessionStore(),
       _now = clock ?? DateTime.now;
 
-  factory SyncService.fromBuild() => SyncService(
-    api: syncApiUrl.isEmpty ? null : HttpSyncApi(Uri.parse(syncApiUrl)),
-  );
+  factory SyncService.fromBuild() {
+    final url = syncApiUrl.isEmpty && Platform.isIOS
+        ? 'https://gongbu-api.cloudflare-control-room.workers.dev'
+        : syncApiUrl;
+    return SyncService(
+      api: url.isEmpty ? null : HttpSyncApi(Uri.parse(url)),
+      sessions: Platform.isIOS ? AppleSessionStore(SecureSessionStore()) : null,
+    );
+  }
 
   final SyncApi? api;
   final SessionStore sessions;
@@ -91,6 +100,33 @@ class SyncService extends ChangeNotifier {
       _schedule();
     }
     notifyListeners();
+  }
+
+  Future<bool> checkAppleRevocation() async {
+    final store = sessions;
+    if (!connected || store is! AppleSessionStore) return false;
+    final user = store.currentUser;
+    final epoch = _epoch;
+    if (user == null ||
+        await store.authorized(user) != false ||
+        _disposed ||
+        epoch != _epoch ||
+        !connected) {
+      return false;
+    }
+    final token = _token!;
+    _stop();
+    _set(SyncStatus.needsLogin, SyncProblem.login);
+    unawaited(api!.closeSession(token).catchError((Object _) {}));
+    final account = _controller?.account;
+    if (account != null) {
+      try {
+        await store.delete(account);
+      } on Exception {
+        // Launch also checks Apple credentials before restoring.
+      }
+    }
+    return true;
   }
 
   void onForeground() {
@@ -233,7 +269,7 @@ class SyncService extends ChangeNotifier {
   /// caller must then undo the login, so study never continues in the records
   /// of whoever used this phone before. Guest records are not touched; see
   /// [mergeGuest].
-  Future<bool> connect(String idToken) async {
+  Future<bool> connect(String idToken, {String? appleUser}) async {
     final c = _controller!;
     final before = status == SyncStatus.needsLogin
         ? SyncStatus.needsLogin
@@ -244,7 +280,15 @@ class SyncService extends ChangeNotifier {
     try {
       final session = await api!.openSession(idToken);
       if (epoch != _epoch) throw const SyncException(SyncProblem.login);
-      await sessions.write(session.account, session.token);
+      final store = sessions;
+      if (store is AppleSessionStore) {
+        if (appleUser == null || appleUser.isEmpty) {
+          throw const SyncException(SyncProblem.login);
+        }
+        await store.save(session.account, session.token, appleUser);
+      } else {
+        await store.write(session.account, session.token);
+      }
       await c.openAccount(session.account);
       if (epoch != _epoch) throw const SyncException(SyncProblem.login);
       _token = session.token;

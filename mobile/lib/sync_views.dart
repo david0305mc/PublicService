@@ -15,10 +15,14 @@ Future<bool> signInWithGoogle(
 }) => session.signIn(
   again: again,
   saveEntry: (profile) async {
+    final apple = session.gateway.isApple;
+    if (apple && !(sync?.enabled ?? false)) {
+      throw const SyncException(SyncProblem.server);
+    }
     if (sync != null && sync.enabled) {
       final token = profile.idToken;
       if (token == null) throw const SyncException(SyncProblem.login);
-      await sync.connect(token);
+      await sync.connect(token, appleUser: apple ? profile.id : null);
     }
     try {
       await controller.preferGoogleEntry();
@@ -95,7 +99,9 @@ void _say(BuildContext context, String text) =>
 String storageLabel(BuildContext context, StudyController controller) {
   if (SyncScope.maybeOf(context)?.active ?? false) return '계정 · 동기화';
   if (GoogleAccountScope.maybeOf(context)?.signedIn ?? false) {
-    return 'Google · 기기 저장';
+    return GoogleAccountScope.maybeOf(context)!.gateway.isApple
+        ? 'Apple · 기기 저장'
+        : 'Google · 기기 저장';
   }
   return controller.account == null ? '게스트 · 기기 저장' : '로그아웃 · 기기 저장';
 }
@@ -127,8 +133,8 @@ class SyncDetails extends StatelessWidget {
       builder: (context) => AlertDialog(
         scrollable: true,
         title: const Text('계정과 서버 기록을 삭제할까요?'),
-        content: const Text(
-          '서버에 저장된 계정과 학습 기록을 바로 삭제합니다. 되돌릴 수 없고, 다른 기기의 로그인도 끊깁니다. 다른 기기 안에 저장된 기록은 그 기기에 남습니다.\n\n이 기기의 기록은 어떻게 할까요?',
+        content: Text(
+          '서버에 저장된 계정과 학습 기록을 바로 삭제합니다. 되돌릴 수 없고, 다른 기기의 로그인도 끊깁니다. 다른 기기 안에 저장된 기록은 그 기기에 남습니다.\n\n이 기기의 기록은 어떻게 할까요?${session.gateway.isApple ? '\n\n삭제 후 iPhone 또는 iPad의 설정 → Apple 계정 → Apple로 로그인에서 스마트 기출 연결도 해제해 주세요.' : ''}',
         ),
         actions: [
           TextButton(
