@@ -18,8 +18,9 @@ Element? lookup<T extends Widget>() {
   Element? found;
   void visit(Element element) {
     if (found != null ||
-        element.widget is Offstage && (element.widget as Offstage).offstage)
+        element.widget is Offstage && (element.widget as Offstage).offstage) {
       return;
+    }
     if (element.widget is T) {
       found = element;
     } else {
@@ -27,7 +28,8 @@ Element? lookup<T extends Widget>() {
     }
   }
 
-  visit(WidgetsBinding.instance.rootElement!);
+  final root = WidgetsBinding.instance.rootElement;
+  if (root != null) visit(root);
   return found;
 }
 
