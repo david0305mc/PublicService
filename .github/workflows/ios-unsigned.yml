@@ -57,9 +57,11 @@ jobs:
           echo "$id $version ($build)"
           test "$id" = app.david.smartstudy
           test "$(plutil -extract DTPlatformName raw "$plist")" = iphoneos
-          lipo -verify_arch arm64 "$app/Runner"
+          lipo "$app/Runner" -verify_arch arm64
+          echo "Verified arm64 device executable"
           test ! -e "$app/embedded.mobileprovision"
           test ! -e "$app/_CodeSignature"
+          echo "No provisioning profile or app signature"
           test -s "$app/Frameworks/App.framework/flutter_assets/assets/bank/index.json"
           du -sh "$app"
       - name: Analyze Flutter app
