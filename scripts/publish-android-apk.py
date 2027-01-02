@@ -105,7 +105,7 @@ def verify_android(apk, report):
         raise ValueError('APK signature mismatch.')
     badging = subprocess.check_output([str(tools / 'aapt'), 'dump', 'badging', str(apk)], text=True)
     package = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", badging)
-    if not package or package.groups() != ('kr.smartgichul.app', str(report['versionCode']), report['version']):
+    if not package or package.groups() != ('app.david.smartstudy', str(report['versionCode']), report['version']):
         raise ValueError('APK package/version differs from verified report.')
 
 

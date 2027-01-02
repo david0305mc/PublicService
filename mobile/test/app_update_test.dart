@@ -123,7 +123,7 @@ void main() {
     () async {
       PackageInfo.setMockInitialValues(
         appName: '스마트 기출',
-        packageName: 'kr.smartgichul.app',
+        packageName: 'app.david.smartstudy',
         version: '0.3.3',
         buildNumber: '6',
         buildSignature: '',

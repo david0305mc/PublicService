@@ -89,7 +89,7 @@ def verify_bundle():
         raise RuntimeError('Unexpected bundle signer.')
     with zipfile.ZipFile(bundle) as archive:
         manifest = archive.read('base/manifest/AndroidManifest.xml')
-        if b'kr.smartgichul.app' not in manifest:
+        if b'app.david.smartstudy' not in manifest:
             raise RuntimeError('Unexpected package.')
         for name in archive.namelist():
             if name.endswith(('/AndroidManifest.xml', '.dex')):

@@ -40,19 +40,19 @@ iOS에는 Google 버튼을 표시하지 않으며 iOS Google Client ID와 URL sc
 |구분|값|
 |---|---|
 |Android 앱 이름|스마트 기출|
-|Android Package name|`kr.smartgichul.app`|
-|iOS Bundle ID|`kr.gongbu.gongbuMobile`|
+|Android Package name|`app.david.smartstudy`|
+|iOS Bundle ID|`app.david.smartstudy`|
 
-Android와 iOS 식별자는 서로 다르다. 이 문서 작업에서 기존 식별자를 바꾸지 않는다.
+위의 기존 Android OAuth 등록 기록은 이전 패키지에만 적용된다. 새 패키지와 실제 서명 인증서 조합을 별도로 등록하고 로그인 동작을 확인한다.
 
 ## Google 발급 순서
 
 1. [Google Cloud Console](https://console.cloud.google.com/)에서 소유할 프로젝트를 선택하거나 생성한다.
 2. **Google Auth platform → Branding**에서 앱 이름 `스마트 기출`, 지원 이메일·개발자 연락처를 설정한다. 출시용 개인정보처리방침·서비스 도메인은 실제 운영할 주소로 준비한다.
 3. **Audience**에서 일반 이용자 대상이면 External을 선택한다. 테스트 단계에는 사용할 Google 계정을 Test users에 추가한다. 출시 시 게시/검증 요구사항은 콘솔에서 별도 확인한다.
-4. **Clients → Create client → Android**를 선택한다. Package name에 `kr.smartgichul.app`, SHA-1에 설치할 앱의 **서명 인증서 SHA-1**을 넣는다. SHA-256과 혼동하지 않는다. 디버그·직접 배포 APK·Play 배포는 인증서가 다를 수 있으므로 필요한 패키지/인증서 조합별 클라이언트를 등록한다. Play App Signing 사용 시 Play Console의 App integrity/App signing에 있는 **앱 서명 인증서**를 사용한다. 업로드 인증서와 구분한다. 이 작업을 위해 기존 키를 교체하거나 APK를 빌드할 필요는 없다.
+4. **Clients → Create client → Android**를 선택한다. Package name에 `app.david.smartstudy`, SHA-1에 설치할 앱의 **서명 인증서 SHA-1**을 넣는다. SHA-256과 혼동하지 않는다. 디버그·직접 배포 APK·Play 배포는 인증서가 다를 수 있으므로 필요한 패키지/인증서 조합별 클라이언트를 등록한다. Play App Signing 사용 시 Play Console의 App integrity/App signing에 있는 **앱 서명 인증서**를 사용한다. 업로드 인증서와 구분한다. 이 작업을 위해 기존 키를 교체하거나 APK를 빌드할 필요는 없다.
 5. **Create client → Web application**도 만든다. Flutter의 서버용 ID 토큰 요청에 사용할 Web Client ID이며, 통상 `...apps.googleusercontent.com` 형태다. 현재 네이티브 로그인용 준비이므로 기존 Sites 주소나 미구현 콜백을 임의로 Redirect URI에 넣지 않는다. 실제 SDK/서버 연동 방식에 필요한 주소를 확정한 후 등록한다.
-6. iOS에도 Google 로그인을 제공하기로 정하면 **Create client → iOS**에서 Bundle ID `kr.gongbu.gongbuMobile`을 등록한다. iOS Client ID와 URL Scheme 설정용 reversed Client ID를 보관한다. 실제 URL Scheme/SDK 연결은 후속 작업이다. iOS를 Apple·게스트로만 제공한다면 이 단계는 생략한다.
+6. iOS에도 Google 로그인을 제공하기로 정하면 **Create client → iOS**에서 Bundle ID `app.david.smartstudy`를 등록한다. iOS Client ID와 URL Scheme 설정용 reversed Client ID를 보관한다. 실제 URL Scheme/SDK 연결은 후속 작업이다. iOS를 Apple·게스트로만 제공한다면 이 단계는 생략한다.
 7. 기본 로그인에는 OpenID/이메일/프로필 범위만 사용하도록 검토하고 Drive·연락처 등 불필요한 API 권한은 요청하지 않는다.
 
 전달할 공개 값: **Android Client ID, 서버용 Web Client ID, iOS Client ID/reversed Client ID**. Client Secret이나 사용자 ID 토큰은 채팅·앱 소스에 넣지 않는다. 실제 서명 키나 암호를 보내지 않는다.
@@ -62,7 +62,7 @@ Android와 iOS 식별자는 서로 다르다. 이 문서 작업에서 기존 식
 ## Apple 발급 순서
 
 1. [Apple Developer](https://developer.apple.com/account/)에서 사용할 개발자 팀을 선택한다. 해당 팀에서 Sign in with Apple 설정을 사용할 수 있어야 한다.
-2. **Certificates, Identifiers & Profiles → Identifiers → App IDs**에서 `kr.gongbu.gongbuMobile`을 찾거나 해당 Bundle ID로 Explicit App ID를 등록한다.
+2. **Certificates, Identifiers & Profiles → Identifiers → App IDs**에서 `app.david.smartstudy`를 찾거나 해당 Bundle ID로 Explicit App ID를 등록한다.
 3. 해당 App ID의 **Sign in with Apple** 기능을 켜고 Primary App ID로 구성한다. 실제 앱 연결 시 Xcode의 **Runner → Signing & Capabilities → + Capability → Sign in with Apple**도 추가한다. 이번 화면 작업에서는 서명/entitlement를 변경하지 않는다.
 4. **iOS 네이티브 Apple 로그인**에서는 이 Bundle ID가 client identifier/audience다. Google처럼 별도의 무작위 Client ID를 발급받는 형태가 아니다.
 5. **Android에서도 Apple 로그인**을 제공하려면 **Identifiers → + → Services IDs**에서 고유한 Services ID를 만든다. 예를 들어 본인이 관리하는 식별자 체계에 맞는 값을 정하되 예시 값을 실제 등록 완료 값으로 사용하지 않는다. Sign in with Apple을 켜고 위 Primary App ID와 연결한다.

@@ -9,7 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 const appDownloadPage =
     'https://gongbu-publicservice-david.wemadeconnec-5602.chatgpt.site/download';
 const _repository = 'david0305mc/PublicService';
-const _packageName = 'kr.smartgichul.app';
+const _packageName = 'app.david.smartstudy';
 final latestAppReleaseUrl = Uri.https(
   'api.github.com',
   '/repos/$_repository/releases/latest',

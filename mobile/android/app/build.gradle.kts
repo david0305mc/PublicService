@@ -31,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "kr.smartgichul.app"
+        applicationId = "app.david.smartstudy"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

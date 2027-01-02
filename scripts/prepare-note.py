@@ -13,14 +13,14 @@ def replace(file, before, after):
         sys.exit(f'Check Note variant mapping for {file}')
     path.write_text(text.replace(before, after))
 
-old = 'kr.smartgichul.app'
+old = 'app.david.smartstudy'
 new = 'kr.smartgichul.note'
 replace('mobile/android/app/build.gradle.kts', f'applicationId = "{old}"', f'applicationId = "{new}"')
 # Keep the original Kotlin namespace and matching Flutter method channel.
 replace('mobile/android/app/src/main/AndroidManifest.xml', 'android:label="스마트 기출"', 'android:label="기출노트"')
 replace('mobile/lib/app_update.dart', old, new)
 replace('mobile/test/app_update_test.dart', old, new)
-replace('scripts/ci-android-apk.py', "b'kr.smartgichul.app' not in manifest", "b'kr.smartgichul.note' not in manifest")
+replace('scripts/ci-android-apk.py', f"b'{old}' not in manifest", f"b'{new}' not in manifest")
 for folder in ['lib', 'test']:
     for p in (root/'mobile'/folder).rglob('*.dart'):
         src = p.read_text()
