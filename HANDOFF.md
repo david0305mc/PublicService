@@ -1,5 +1,13 @@
 # 경찰·소방·한능검 인수인계
 
+## 소방 경채 해설 및 공채·경채 과거 자료 재검토 (2027-01-02)
+
+- [소방청 채용 시험문제/정답](https://gongmuwon.gosi.kr/spcsv/indexMain3.do) 게시판 SPC3_PRBLM_CRANS 4번(2026-03-07 경채 문제지), 5번(03-20 확정답안)과 [원장](mobile/content/fire-sheets.json)을 대조했다. [화학개론](mobile/content/paper-notes/fire-2026-chemistry.json) 인쇄 29~36쪽과 정답 4쪽, [컴퓨터일반](mobile/content/paper-notes/fire-2026-computer.json) 인쇄 37~42쪽과 정답 5쪽이다. 문제 PDF의 실제 쪽수는 인쇄 번호보다 4 크다. 책형은 미표기다. 80문항의 자체 해설, 보기별 풀이 320개와 쪽수를 연결했다. 별도 답안지 자료로 기존 채점 키와 정규 은행 버전을 유지한다.
+- 공식 PDF를 렌더링해 화학개론 도식·평형식과 컴퓨터일반 코드·트리를 확인했다. 화학 2·6·20·23·34·35·39·40번, 컴퓨터 7·8·17번의 주요 계산을 별도 산술·이진 인코딩·스케줄링으로 재확인했다. 참고 자료는 [반응속도](https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws), [전지 전위](https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium), [배위화합물](https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds), [UDP](https://www.rfc-editor.org/rfc/rfc768), [utmp](https://man7.org/linux/man-pages/man5/utmp.5.html), [HTTP](https://www.rfc-editor.org/rfc/rfc9110.html#name-put), [NIST 표준 선정 기록](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/archived-crypto-projects/aes-development)이다. 전문감수 및 현행 기준 전수 검토는 미완료다.
+- [응급처치학개론 5·16·20·30번](mobile/content/reviews/fire-2026-emergency-holds.md)은 공식 답과 검토 이유를 제출 후 보여 준다. 착륙지 경사·이격 기준, 알칼리화 조건, 성인 지속 주입량 및 포도당 용량을 단정하지 않는다. 정규 해설 집계에서 계속 제외한다.
+- [2020~2025년 보관 후보와 SHA-256](mobile/content/reviews/fire-2020-2025-candidates.md)에 공채 전과목 문제지와 정답표·비교본 18개, 경채 법규 발췌 4개와 경채 답안 3개를 정리했다. 2025년 공경채는 정답표를 공유한다. 공식 출처와 사용 조건을 함께 확인하지 못해 앱 반영은 보류했다. 다음은 119고시 2922번의 공식 이관본, 2021·2022년 시행일 차이, 경채 전체 문제지와 2020·2021년 B형 확인이다. 검토용 사본을 중복 수집하지 않는다.
+- `python scripts/prepare-uniform-papers.py --copies /tmp --check` 17개 문서 검증, 원장·웹 고정 4,291개·이미지 검사, 깨끗한 체크아웃 자료 생성·검증, Flutter 1,851개와 Python 711개 통과, 정적 분석 이상 없음. Node 172개 통과 및 기존 웹 실패 7개 유지. 9급 원본 재생성과 APK 빌드·배포는 실행하지 않았다.
+
 ## 기술자격 필기 2020~2026년 실전 예상 (2027-01-02)
 
 - [종목별 자료와 출처](mobile/content/technical/README.md)에 따라 2020~2023년 과목당 20문항씩 14과목을 추가했다. 산업안전기사 480, 전기기사 400, 전기기능사 240문항이다. 실제 기출과 응시자 복원 원문은 수록하지 않았다. 기사 두 종목은 민간 자료의 주제를 참고했다. 전기기능사는 연도별 민간 목록 조회 제한으로 공통 교육 범위에 맞춰 구성했다.

@@ -61,9 +61,18 @@ void main() {
       expect(section.map((q) => q.number), List.generate(40, (i) => i + 1));
       expect(section.first.page, first);
       expect(section.last.page, last);
+      for (final q in section) {
+        if (field != '구급') {
+          expect(q.guide['solutionCount'], 40);
+          expect(q.item['summary'], startsWith('문제지 ${q.page! - 4}쪽'));
+          expect(q.item['notes'], hasLength(4));
+        } else if (q.item['summary'] == null) {
+          expect(q.item['reason'], contains('공식 정답은'));
+        }
+      }
       expect(
         section.where((q) => q.item['summary'] == null),
-        hasLength(field == '구급' ? 4 : 40),
+        hasLength(field == '구급' ? 4 : 0),
       );
     }
     for (final (subject, key) in [
@@ -140,7 +149,7 @@ void main() {
     },
   );
   testWidgets(
-    'fire answer-only questions show official results after submission',
+    'fire solutions and pending reasons appear only after submission',
     (tester) async {
       for (final (name, n, answer) in [
         ('화학개론', 1, 2),
@@ -160,6 +169,8 @@ void main() {
             ),
           ),
         );
+        final text = (q.item['reason'] ?? q.item['summary']) as String;
+        expect(find.text(text), findsNothing);
         await tester.tap(find.text('$answer번'));
         await tester.pump();
         await tester.tap(find.text('채점'));
@@ -171,12 +182,17 @@ void main() {
         expect(find.text('정답 1 / 1'), findsOneWidget);
         await tester.tap(find.byType(ActionChip).first);
         await tester.pumpAndSettle();
-        expect(find.textContaining('공식 정답 ·'), findsOneWidget);
+        expect(find.text(text), findsOneWidget);
+        if (name == '응급처치학개론') {
+          expect(find.text('공식 정답 · 해설 검토 중'), findsOneWidget);
+        } else {
+          expect(find.text(q.item['topic']), findsOneWidget);
+        }
         expect(tester.takeException(), isNull);
       }
     },
   );
-  testWidgets('소방 경채 채점 전용 답안지는 공식 쪽수를 안내하고 미응답을 포함한다', (tester) async {
+  testWidgets('소방 경채 해설 답안지는 공식 쪽수를 안내하고 미응답을 포함한다', (tester) async {
     for (final (subject, choice, location) in [
       ('화학개론', 2, '29~36쪽'),
       ('컴퓨터일반', 3, '37~42쪽'),
@@ -200,6 +216,12 @@ void main() {
       await tester.tap(find.text('제출'));
       await tester.pumpAndSettle();
       expect(find.text('정답 1/40'), findsOneWidget);
+      await tester.tap(find.text('1번 · 정답'));
+      await tester.pumpAndSettle();
+      expect(find.text(q.item['summary']), findsOneWidget);
+      for (final note in q.item['notes']) {
+        expect(find.text(note), findsOneWidget);
+      }
       expect(tester.takeException(), isNull);
     }
   });

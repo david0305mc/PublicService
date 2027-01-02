@@ -39,3 +39,12 @@
 - 30번은 [대한당뇨병학회 안내](https://www.diabetes.or.kr/bbs/?code=news&mode=view&number=2275)에서 중증 저혈당 처치의 일반적인 방향을 확인했다. 해당 지문에 적힌 특정 농도와 용량의 조합은 검증하지 못했다.
 
 따라서 기존 36개 해설과 4개 보류 구분을 유지한다. 다음 검토에는 출제 근거가 명시된 소방청 자료 또는 해당 조건을 다룬 국내 전문 지침과 전문 검토가 필요하다.
+
+## 2027-01-02 추가 확인
+
+채점과 해설 보류 상태를 유지했다. 자료실·답안지와 PDF 연습에서 공식 답 공개 후 확인할 수 있는 쟁점을 보강했다. 아래 문헌은 개념 확인에 한정하며 시험 당시 출제 근거나 현장 처치 지침으로 간주하지 않는다.
+
+- 5번은 [미 연방항공청의 헬기 운영 안내](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap10_section_2.html)에서 야간 조명의 방향을 확인했다. 국내의 기종별 경사 한도와 차량 대기 기준은 미확인이다.
+- 16번은 [고압 전기 손상 문헌](https://pmc.ncbi.nlm.nih.gov/articles/PMC5860824/)에서 체중 기준 단위를 재확인했다. 산도와 중탄산나트륨 조건의 일괄 적용 근거는 미확인이다.
+- 20번은 [대한신장학회 재난 대응 자료](https://ksn.or.kr/bbs/skin/publication/download.php?code=guideline_k&number=2245#page=19)에서 압궤 환자의 칼륨과 순환량 문제를 구별했다. 지문의 성인 지속 주입 조건은 확인되지 않았다.
+- 30번은 [미국당뇨병학회 저혈당 원인](https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/causes-prevention)과 [증상](https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/symptoms-treatment)을 참고했다. 식사와 약물 이력은 추정 단서다. 확진이나 특정 투여량으로 일반화하지 않는다.

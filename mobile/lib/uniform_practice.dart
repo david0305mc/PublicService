@@ -65,6 +65,7 @@ Future<List<PracticeItem>> practiceItems(List<ExamGuideData> guides) async {
             <String, dynamic>{
               'number': held['number'],
               'answer': held['officialAnswer'],
+              'reason': held['reason'],
             },
       ]..sort((a, b) => (a['number'] as int).compareTo(b['number'] as int));
       for (final item in questions) {
@@ -330,7 +331,7 @@ class _UniformPracticeState extends State<UniformPractice> {
               const SizedBox(height: 12),
               Text(
                 fire
-                    ? '공채와 경채 PDF를 구분해 주세요. 화학개론과 컴퓨터일반은 채점 전용이에요. 응급처치학개론 4문항은 공식 정답으로 채점하고 해설은 검토 중이에요.'
+                    ? '공채와 경채 PDF를 구분해 주세요. 화학개론과 컴퓨터일반은 제출 후 선지별 해설을 볼 수 있어요. 응급처치학개론 4문항은 공식 정답으로 채점하고 해설은 검토 중이에요.'
                     : '경찰청 공식 정답으로 채점해요. PDF는 별도 열람본으로 공식 HWP와 차이가 있을 수 있어요. 2026년 1차는 최종정답 확인 중입니다.',
               ),
               const SizedBox(height: 8),
@@ -649,9 +650,15 @@ class _PracticeReaderState extends State<PracticeReader> {
           Text(
             '${correct(index) ? "정답" : "오답"} · 내 답 ${answer == null ? "미응답" : "$answer번"} · ${guideAnswerLabel(item["answer"])}',
           ),
-          if (item['summary'] == null)
-            Text(q.subject == '응급처치학개론' ? '공식 정답 · 해설 검토 중' : '공식 정답 · 채점 전용')
-          else ...[
+          if (item['summary'] == null) ...[
+            if (item['reason'] case final String reason) ...[
+              const Text('공식 정답 · 해설 검토 중'),
+              Text(reason),
+              if (q.subject == '응급처치학개론')
+                const Text('시험 검토용입니다. 실제 구조·진단·처치에 사용하지 마세요.'),
+            ] else
+              const Text('공식 정답 · 채점 전용'),
+          ] else ...[
             Text(item['topic'], style: Theme.of(context).textTheme.titleMedium),
             const Text('시험일 기준 자체 해설 · 전문 감수 전'),
             for (final note in q.alerts)

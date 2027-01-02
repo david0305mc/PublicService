@@ -166,8 +166,16 @@ class PastSheets(unittest.TestCase):
             doc = json.loads(path.read_text())
             if not any('notes' in row for row in doc['items']):
                 continue
-            sheet, = [s for s in self.all if s['paperUrl'] == doc['paperUrl']]
-            if sheet['agency'] == '서울특별시':
+            if path.stem.startswith('fire-'):
+                sheet, = json.loads((CONTENT / 'fire-sheets.json').read_text())
+                self.assertEqual(doc['paperUrl'], sheet['paperUrl'])
+                self.assertFalse(doc['expertReviewed'])
+                self.assertFalse(doc['currentStandardReviewed'])
+                self.assertEqual([q['number'] for q in doc['items']], list(range(1, 41)))
+                self.assertEqual(''.join(str(q['answer']) for q in doc['items']), sheet['subjects'][doc['subject']])
+            else:
+                sheet, = [s for s in self.all if s['paperUrl'] == doc['paperUrl']]
+            if sheet['agency'] in ('서울특별시', '소방청'):
                 self.assertIn(doc['subject'], sheet['subjects'])
             elif sheet['agency'] == '경찰청':
                 # A round counts only when every scored question of the subject has notes.

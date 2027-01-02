@@ -139,6 +139,18 @@ def report():
         count = {'police2const': 20, 'firetheory': 25, 'fireadmin': 25}.get(name, 40)
         partition(numbered(data['items'], name), numbered(data['pending'], name),
                   set(range(1, count + 1)), name)
+    sheet, = read('mobile/content/fire-sheets.json')
+    fire_notes = []
+    for slug in ('chemistry', 'computer'):
+        book = read(f'mobile/content/paper-notes/fire-2026-{slug}.json')
+        subject = book['subject']
+        require(all(book[k] == sheet[k] for k in ('paperUrl', 'paperSha256', 'answerSha256')), subject)
+        require(numbered(book['items'], subject) == set(range(1, 41)), subject)
+        for item in book['items']:
+            require(str(item['answer']) == sheet['subjects'][subject][item['number'] - 1] and
+                    len(item['notes']) == 4 and item['summary'].strip(), subject)
+        fire_notes.append(book)
+    require({b['subject'] for b in fire_notes} == set(sheet['subjects']), '소방 해설 과목')
     public_law = guides['firelaw']['publicNumbers']
     require(len(set(public_law)) == len(public_law) == 25 and
             set(public_law) <= numbered(guides['firelaw']['items'], '소방관계법규'), '공채 법규 대응')
@@ -171,13 +183,13 @@ def report():
         ('한국사능력검정시험', *total('hann-'), sum(v for _, _, v in hann), '심화 3회분·기본 2회분은 해설만'),
         ('공인중개사', *total('realtor-'), '—', '제37회 2차 2교시 24번은 반대 하급심 결정 있음'),
         ('경찰 순경 공채', 0, 0, counts(POLICE), '1차 최종정답 공고 미확인'),
-        ('소방 공채·경채', 0, 0, counts(FIRE), '경채 응급처치학개론 4문항 채점 가능·해설 검토 중'),
+        ('소방 공채·경채', 0, 0, counts(FIRE) + sum(len(b['items']) for b in fire_notes), '경채 응급처치학개론 4문항 채점 가능·해설 검토 중'),
         ('운전면허 한국어', *total('driving-'), counts(DRIVING), f'검토 의견 {len(reviewed)}개 포함, 보류 {len(missing)}개'),
     ]
     lines = [
         '# 2026년 우선 시험별 앱 수록 현황', '',
         f"앱 자료 `{bank['contentVersion']}` 기준. 예제는 제외했다. 자료실 수치는 이 표에서 다룬 회차의 "
-        '자료실 문항 수다. 운전면허 자료실은 별도 연습과 중복이다. 공식 시험지를 따로 보면서 이용하며 앱 채점 수에 더하지 않는다.', '',
+        '자료실 문항 수다. 소방은 별도 답안지에 연결된 경채 해설도 포함한다. 운전면허 자료실은 별도 연습과 중복이다. 공식 시험지를 따로 보면서 이용하며 앱 채점 수에 더하지 않는다.', '',
         '|시험|수록 누계|2026년 수록|2026년 자료실|확인할 부분|', '|---|---:|---:|---:|---|',
     ]
     for name, all_years, year, how_many, reason in rows:
@@ -267,9 +279,11 @@ def report():
         special = '—' if name == 'fireadmin' else count
         pending = '·'.join(str(p['number']) for p in data['pending']) or '없음'
         lines.append(f"|{data['subject']}|{public}|{special}|{pending}|")
+    for book in fire_notes:
+        lines.append(f"|{book['subject']}|—|{len(book['items'])}|없음|")
     lines.extend([
-        '', '[경채 채점 전용 답안지](../fire-sheets.json)는 화학개론과 컴퓨터일반 각 40문항이다. '
-        '기존 해설 126개와 응급처치학개론 해설 보류 4개를 포함해 공통 문항 중복 제외 210개를 채점한다.',
+        '', '[경채 답안지](../fire-sheets.json)에 연결한 두 과목의 핵심 해설 80개와 선지 풀이 320개는 자료실 33권과 별도로 관리한다. '
+        '공통 문항 중복 제외 210개를 채점하며 206개에 해설이 있다.',
         '', '[응급처치학개론 보류 4문항의 문제지 쪽수와 검토 근거](fire-2026-emergency-holds.md)',
         '', '## 운전면허 한국어', '',
         f"[11월 30일 시행판]({driver[0]['sourceUrl']})의 1·2종 보통, 대형·특수 문제은행을 기준으로 한다. "

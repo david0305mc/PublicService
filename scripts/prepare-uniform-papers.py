@@ -83,6 +83,13 @@ def fire_special():
             register(root / paper['path'], paper['sha256'], url, guide['exam'],
                      guide['examDate'], subject, 4, rows)
             sheet['subjects'][subject] = final_answers(key[answer_page-1], subject)
+            slug = {'화학개론': 'chemistry', '컴퓨터일반': 'computer'}[subject]
+            notes = read(f'paper-notes/fire-2026-{slug}.json')
+            if (notes['subject'] != subject or notes['paperUrl'] != url or
+                    notes['paperSha256'] != paper['sha256'] or notes['answerSha256'] != final['sha256'] or
+                    [(q['number'], q['page']) for q in notes['items']] != rows or
+                    ''.join(str(q['answer']) for q in notes['items']) != sheet['subjects'][subject]):
+                raise ValueError(f'{subject} 해설과 공식 문제지·확정 답안 불일치')
             sheet['locations'][subject] = f'경채 문제지 {start}~{end}쪽 · 확정 답안 {answer_page}쪽'
     return sheet
 
