@@ -200,6 +200,17 @@ extension _CatalogViews on _HomeState {
         papers.isNotEmpty &&
         papers.every((p) => p.source == 'hann') &&
         query.isEmpty;
+    final sevenAgency =
+        papers.isEmpty ||
+            query.isNotEmpty ||
+            !papers.every((p) => p.source == papers.first.source)
+        ? null
+        : switch (papers.first.source) {
+            'national7' => '국가직 7급',
+            'local7' => '지방직 7급',
+            'psat7' => '7급 PSAT',
+            _ => null,
+          };
     final rounds = [
       for (final p in papers) ?RegExp(r'제(\d+)회').firstMatch(p.title)?[1],
     ]..sort();
@@ -249,6 +260,23 @@ extension _CatalogViews on _HomeState {
                         label: const Text('내 시험을 골라 맞는 자료만 보기'),
                       ),
                     ...rows,
+                    if (sevenAgency != null)
+                      ListTile(
+                        leading: const Icon(Icons.edit_note),
+                        title: Text('$sevenAgency 이전 연도 답안지'),
+                        subtitle: const Text('공식 문제지를 보며 답을 입력하고 채점할 수 있어요.'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => PaperCatalog(
+                              controller: c,
+                              papers: loadPaperCatalog(),
+                              agency: sevenAgency,
+                            ),
+                          ),
+                        ),
+                      ),
                     if (history) ...[
                       _HannEntry(controller: c),
                       OutlinedButton.icon(

@@ -1,5 +1,14 @@
 # 경찰·소방·한능검 인수인계
 
+## 7급 2020~2026년 미수록 답안지 (2027-01-02)
+
+- 사용자 지시로 7급은 2020~2026년을 대조했다. 2026년 전체와 2025년 9월 국가직 행정법·행정학 50번호는 기존 자료를 유지했다. 정규 은행 및 사용자 기록 변경은 없다.
+- [신규 답안지 원장](mobile/content/seven-sheets.json)에 회차별 시행일, 책형, 문제지·최종정답 공고 URL, 공고일, ZIP·PDF·보조 HWP SHA-256을 기록했다. [국가직 예시](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5998)와 [최종정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5999), [서울시 문제지](https://local.gosi.go.kr/klid/sihum/exampaperView.do?strOperOrgCd=10&strSeq=3619&strClass=7)와 [최종정답](https://local.gosi.go.kr/klid/sihum/exampaperView.do?strOperOrgCd=10&strSeq=3636&strClass=7)를 포함한다. 출제기관 사이트에서 문제지를 따로 열며 문제지 파일은 재배포하지 않는다.
+- 20회차 592개 과목 답안지, 13,425번호 중 13,422개 채점. 2020 국가직 전기기기 16번은 ②·③을 인정한다. 2021 국가직 건축구조학 2번, 2024 국가직 통신이론 11번과 서울시 토질역학 10번은 정답 없음으로 제외한다. 2025년 근로감독·산업안전 분야 1차는 7월 공채와 별도 회차다.
+- 원본은 로컬 data/originals/downloads/seven-history/ 아래 해시 이름으로 보존한다. `python scripts/mobile_seven_history.py`로 43개 파일의 해시, 과목·책형과 정답 행을 대조했다. 2024·2025 지방직과 2022 국가직 2차 PDF는 숫자가 깨져 같은 공고의 한글 파일 미리보기에서 완전한 행을 각각 10·10·9개 찾아 파일별 숫자 대응을 확인했다. 서울시 스캔본 등 각 묶음의 표제는 표본 확인했다. 전 페이지 육안 대조·문항 본문 수록·해설과 현행 법령 검토는 하지 않았다.
+- [2022 PSAT 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4164)는 확인했다. [최종정답 공고 4171](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4171)이 오류를 반환해 75개를 보류했다. 서울시 자체출제는 공식 게시판에서 2020~2022년 자료를 확인하지 못했다. 다음 확인 대상은 이 두 공백이며, 추가 원본을 확보하기 전에는 같은 답안지를 다시 작성하지 않는다. 다음 시험은 소방이다.
+- Flutter 1,849개 통과, 정적 분석 이상 없음. 정규 은행 20,224문항과 이미지, 웹 고정 4,291개 해시, 별도 체크아웃 앱 자료 생성·검증 통과. 최초 전체 검사는 원본 경로 누락과 이전 버전이 남은 집계표 때문에 실패했다. 시험별 현황·과목 대조표의 앱 자료 버전만 갱신하고 보관 원본을 연결해 집계표와 실패한 Python 묶음을 재검증했다. 외부 경로를 허용하지 않는 두 묶음은 별도 체크아웃 안에 보관 원본 복사 후 51개 통과. Node 171개 통과, 기존 웹 관련 실패 7개 유지. 전체 검사 스크립트 자체를 다시 실행하지는 않았다. APK 빌드·배포는 하지 않았다.
+
 ## 5급·한능검 외 시험 이미지 최적화 (2027-01-02)
 
 - 기준 커밋 4829a713. 원본 대조에는 data/assets.json, mobile/content/assets.json, mobile/content/realtor-assets.json에 등록된 원본 WebP 영역과 SHA-256을 사용했다. 한능검 1,997개와 5급 145개는 기존 해시와 경로를 보존했다. 다른 4,598개 중 3,929개를 교체해 15,571,722B를 절감했다.

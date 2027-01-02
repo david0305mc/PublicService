@@ -101,7 +101,7 @@ class _ExamGuidesState extends State<ExamGuides> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
             children: [
               const Text(
-                '공식 문제지를 보며 번호별 해설을 확인하세요. 서울시 7급·경찰·소방·한능검 등은 답안지에서 직접 채점할 수 있어요. 결과는 학습 기록에 저장되지 않습니다.',
+                '공식 문제지를 보며 번호별 해설을 확인하세요. 국가직·지방직·서울시 7급과 경찰·소방·한능검 등은 답안지에서 직접 채점할 수 있어요. 결과는 학습 기록에 저장되지 않습니다.',
                 style: TextStyle(height: 1.6),
               ),
               const SizedBox(height: 16),

@@ -13,7 +13,10 @@ void main() {
   });
   testWidgets('서울시 답안지에서 미응답과 오답을 원번호로 다시 풀고 처음 결과로 돌아간다', (tester) async {
     final guide = sheets.singleWhere(
-      (g) => g['agency'] == '서울특별시' && g['subject'] == '수의보건학',
+      (g) =>
+          g['agency'] == '서울특별시' &&
+          g['examDate'] == '2026-10-31' &&
+          g['subject'] == '수의보건학',
     );
     final items = guide['items'] as List;
     final first = items.first['answer'] as int;
@@ -117,9 +120,48 @@ void main() {
     expect(find.text('정답 3/3'), findsOneWidget);
     expect(find.text('오답 다시 풀기'), findsNothing);
   });
+  test('7급 연도별 답안지와 복수 정답 및 채점 제외 번호를 보존한다', () {
+    final seven = sheets.where(
+      (g) =>
+          const {
+            '국가직 7급',
+            '지방직 7급',
+            '서울특별시',
+            '7급 PSAT',
+          }.contains(g['agency']) &&
+          !g['examDate'].startsWith('2026'),
+    );
+    expect(seven, hasLength(592));
+    expect(seven.expand((g) => g['items'] as List), hasLength(13422));
+    expect(
+      seven.where(
+        (g) =>
+            g['examDate'] == '2025-09-20' &&
+            const {'행정법', '행정학'}.contains(g['subject']),
+      ),
+      isEmpty,
+    );
+    final electric = seven.singleWhere(
+      (g) => g['examDate'] == '2020-09-26' && g['subject'] == '전기기기',
+    );
+    expect(electric['items'][15]['answer'], [2, 3]);
+    for (final (date, subject, number) in [
+      ('2024-10-12', '통신이론', 11),
+      ('2024-11-02', '토질역학', 10),
+      ('2021-09-11', '건축구조학', 2),
+    ]) {
+      final g = seven.singleWhere(
+        (g) => g['examDate'] == date && g['subject'] == subject,
+      );
+      expect(g['pending'].single['number'], number);
+      expect(g['items'][number - 1]['number'], number + 1);
+    }
+  });
   test('historic rows preserve answer numbers, weights and exclusions', () {
     final old = sheets.where(
-      (g) => g['paperUrl'] != null && g['agency'] != '서울특별시',
+      (g) =>
+          g['paperUrl'] != null &&
+          !const {'서울특별시', '국가직 7급', '지방직 7급', '7급 PSAT'}.contains(g['agency']),
     );
     expect(old.length, 57 + nineDates.length * 9);
     expect(
@@ -193,7 +235,9 @@ void main() {
     }
   });
   test('Seoul grade seven keeps all keys and links reviewed explanations', () {
-    final seoul = sheets.where((g) => g['agency'] == '서울특별시');
+    final seoul = sheets.where(
+      (g) => g['agency'] == '서울특별시' && g['examDate'] == '2026-10-31',
+    );
     expect(seoul.length, 47);
     expect(seoul.where((g) => g['guideId'] != null).single['subject'], '지방재정론');
     for (final g in seoul) {
@@ -448,7 +492,7 @@ void main() {
             g['subject'] == subject &&
             (subject == '헌법'
                 ? '${g['paperUrl']}'.contains('140811')
-                : g['agency'] == '서울특별시'),
+                : g['agency'] == '서울특별시' && g['examDate'] == '2026-10-31'),
       );
       final first = sheet['items'][0];
       final notes = (first['notes'] as List).cast<String>();
@@ -751,32 +795,36 @@ void main() {
     expect(find.text('응답 0/20'), findsOneWidget);
   });
 
-  testWidgets('catalog falls back to a year the chosen agency has', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(360, 800);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(home: PaperCatalog(papers: Future.value(sheets))),
-    );
-    await tester.pumpAndSettle();
-    for (final (label, exam) in [
-      ('계리직', '2026 우정9급(계리) 가책형'),
-      ('기상직', '2026 기상직 7급 공채 제2차 나책형'),
-      ('고졸 경채', '2026 지방직 9급 고졸 경채 A책형'),
-      ('소방', '2026 소방'),
-      ('서울시 7급', '2026년 제2회 서울시 7급 A책형'),
-    ]) {
-      await tester.tap(find.widgetWithText(ChoiceChip, '경찰'));
+  testWidgets(
+    'catalog keeps the year when available and otherwise selects the latest',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(home: PaperCatalog(papers: Future.value(sheets))),
+      );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('2023'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(label));
-      await tester.pumpAndSettle();
-      expect(find.textContaining(exam), findsWidgets);
-      expect(tester.takeException(), isNull);
-    }
-  });
+      for (final (label, exam) in [
+        ('계리직', '2026 우정9급(계리) 가책형'),
+        ('기상직', '2026 기상직 7급 공채 제2차 나책형'),
+        ('고졸 경채', '2026 지방직 9급 고졸 경채 A책형'),
+        ('소방', '2026 소방'),
+        ('서울시 7급', '2023년 제2회 서울시 7급 B책형'),
+        ('국가직 7급', '2023년 국가직 7급 2차 가책형'),
+        ('지방직 7급', '2023년 지방직 7급 B책형'),
+        ('7급 PSAT', '2023년 국가직 7급 1차 PSAT 인책형'),
+      ]) {
+        await tester.tap(find.widgetWithText(ChoiceChip, '경찰'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('2023'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        expect(find.textContaining(exam), findsWidgets);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
 }

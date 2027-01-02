@@ -9,6 +9,10 @@ Future<List<ExamGuideData>> loadPaperCatalog([
   final past = jsonDecode(
     await rootBundle.loadString('content/past-sheets.json'),
   ) as List;
+  past.addAll(
+    jsonDecode(await rootBundle.loadString('content/seven-sheets.json'))
+        as List,
+  );
   final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
   final notes = <(String, String), ExamGuideData>{};
   for (final path in manifest.listAssets()) {
@@ -111,7 +115,9 @@ class _PaperCatalogState extends State<PaperCatalog> {
 
   late String agency = widget.agency;
   late String level = widget.subject;
-  String year = '2026';
+  late String year = const {'국가직 7급', '지방직 7급', '7급 PSAT'}.contains(agency)
+      ? '2025'
+      : '2026';
   final subjectSearch = TextEditingController();
 
   @override
@@ -145,11 +151,19 @@ class _PaperCatalogState extends State<PaperCatalog> {
                   (a, b) => b['examDate'].compareTo(a['examDate'] as String),
                 ))
               : all.where((g) => g['examDate'].startsWith(year));
-          final seoul = agency == '서울특별시';
+          final searchable = const {
+            '서울특별시',
+            '국가직 7급',
+            '지방직 7급',
+          }.contains(agency);
           final query = subjectSearch.text.replaceAll(RegExp(r'\s+'), '');
-          final shown = seoul
+          final shown = searchable
               ? (papers
-                    .where((g) => (g['subject'] as String).contains(query))
+                    .where(
+                      (g) => (g['subject'] as String)
+                          .replaceAll(RegExp(r'\s+'), '')
+                          .contains(query),
+                    )
                     .toList()
                   ..sort(
                     (a, b) => (a['subject'] as String).compareTo(
@@ -174,6 +188,9 @@ class _PaperCatalogState extends State<PaperCatalog> {
                     '우정사업본부': '계리직',
                     '기상청': '기상직',
                     '인사혁신처': '고졸 경채',
+                    '국가직 7급': '국가직 7급',
+                    '7급 PSAT': '7급 PSAT',
+                    '지방직 7급': '지방직 7급',
                     '서울특별시': '서울시 7급',
                   }.entries)
                     ChoiceChip(
@@ -233,7 +250,9 @@ class _PaperCatalogState extends State<PaperCatalog> {
                 const Text('2차 경찰학 31번은 공식 답안에 정답 없음으로 표시돼 채점에서 제외합니다.'),
               if (history && level == '심화')
                 const Text('80·81회 심화는 기출문제에서 바로 풀 수 있습니다.'),
-              if (seoul) ...[
+              if (agency == '국가직 7급' && year == '2025')
+                const Text('행정법과 행정학은 기출문제에서 바로 풀 수 있습니다.'),
+              if (searchable) ...[
                 const SizedBox(height: 12),
                 TextField(
                   controller: subjectSearch,
