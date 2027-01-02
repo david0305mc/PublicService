@@ -14,6 +14,18 @@ const _channel = MethodChannel('app.david.smartstudy/apple');
 class NativeAppleGateway extends GoogleAccountGateway {
   @override
   bool get isApple => true;
+
+  void observeChanges(Future<void> Function() check) {
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'credentialChanged') await check();
+    });
+  }
+
+  @override
+  void dispose() {
+    _channel.setMethodCallHandler(null);
+  }
+
   @override
   bool get supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 

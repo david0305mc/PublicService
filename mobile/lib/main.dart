@@ -77,6 +77,8 @@ class _GongbuAppState extends State<GongbuApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final gateway = googleSession.gateway;
+    if (gateway is NativeAppleGateway) gateway.observeChanges(_resumeApple);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(updates.check());
     });

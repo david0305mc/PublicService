@@ -116,7 +116,7 @@ class SyncService extends ChangeNotifier {
     }
     final token = _token!;
     _stop();
-    _set(SyncStatus.needsLogin, SyncProblem.login);
+    _set(SyncStatus.signedOut);
     unawaited(api!.closeSession(token).catchError((Object _) {}));
     final account = _controller?.account;
     if (account != null) {

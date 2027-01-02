@@ -24,6 +24,7 @@ import UniformTypeIdentifiers
     let login = FlutterMethodChannel(name: "app.david.smartstudy/apple",
       binaryMessenger: engineBridge.applicationRegistrar.messenger())
     login.setMethodCallHandler(apple.handle)
+    apple.observeRevocation(login)
   }
 }
 
@@ -301,6 +302,20 @@ private func stagePdf(_ url: URL, _ directory: URL, _ expected: [String: Int],
 // and audience before any study records are opened.
 private final class AppleLogin: NSObject, ASAuthorizationControllerDelegate,
     ASAuthorizationControllerPresentationContextProviding {
+  private var observer: NSObjectProtocol?
+
+  func observeRevocation(_ channel: FlutterMethodChannel) {
+    if let observer = observer { NotificationCenter.default.removeObserver(observer) }
+    observer = NotificationCenter.default.addObserver(
+      forName: ASAuthorizationAppleIDProvider.credentialRevokedNotification,
+      object: nil, queue: .main
+    ) { _ in channel.invokeMethod("credentialChanged", arguments: nil) }
+  }
+
+  deinit {
+    if let observer = observer { NotificationCenter.default.removeObserver(observer) }
+  }
+
   private var reply: FlutterResult?
   private var window: UIWindow?
   private var state = ""

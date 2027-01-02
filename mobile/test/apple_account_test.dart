@@ -93,7 +93,17 @@ void main() {
       final session = GoogleAccountScope.maybeOf(scope)!;
       expect(session.profile!.idToken, isNull);
       mode = 'revoked';
-      expect(await sync.checkAppleRevocation(), isTrue);
+      await messenger.handlePlatformMessage(
+        'app.david.smartstudy/apple',
+        const StandardMethodCodec().encodeMethodCall(
+          const MethodCall('credentialChanged'),
+        ),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+      expect(session.signedIn, isFalse);
+      expect(sync.active, isFalse);
+      expect(find.text('Apple로 계속하기'), findsOneWidget);
       expect(sync.connected, isFalse);
       expect(await store.read(account), isNull);
       expect(keys.tokens, isEmpty);
