@@ -13,7 +13,17 @@ var chain: SecKeychain?
 guard SecKeychainOpen(path, &chain) == errSecSuccess, let keychain = chain else {
     fatalError("Temporary keychain unavailable")
 }
+// Authorize the system signer explicitly. The runner cannot answer Keychain prompts.
+var signer: SecTrustedApplication?
+var acl: SecAccess?
+guard SecTrustedApplicationCreateFromPath("/usr/bin/codesign", &signer) == errSecSuccess,
+      let trustedSigner = signer,
+      SecAccessCreate("Runner distribution" as CFString, [trustedSigner] as CFArray, &acl) == errSecSuccess,
+      let signingAccess = acl else {
+    fatalError("Cannot configure signing access")
+}
 let options: [String: Any] = [
+    kSecImportExportAccess as String: signingAccess,
     kSecImportExportPassphrase as String: password,
     kSecImportExportKeychain as String: keychain
 ]

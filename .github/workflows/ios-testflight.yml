@@ -80,8 +80,15 @@ jobs:
           plutil -lint mobile/ios/Runner.xcodeproj/project.pbxproj
 
       - name: Archive and export internal TestFlight IPA
+        timeout-minutes: 20
         working-directory: mobile
         run: |
+          # Log process names only. Never print command arguments or environment.
+          (while sleep 60; do
+            ps -axo etime,comm | grep -E '/(codesign|xcodebuild|swift-frontend|clang|dart|rsync|actool|ld)$' | head -15 || true
+          done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
           flutter build ipa --release --no-pub --build-name=1.0 --build-number="$BUILD_NUMBER" \
             --export-options-plist="$TF_DIR/export.plist"
           shopt -s nullglob

@@ -61,6 +61,18 @@ def prepare(root, team):
     identities = subprocess.check_output(['security', 'find-identity', '-v', '-p', 'codesigning',
                                           os.environ['SIGNING_KEYCHAIN']], text=True)
     uid, fingerprint = validate(profile, team, identities)
+    # Test the same signer as Xcode without opening a GUI or modifying a system binary.
+    probe = root / 'signing-probe'
+    shutil.copy('/usr/bin/true', probe)
+    probe.chmod(0o700)
+    try:
+        subprocess.run(['codesign', '--force', '--sign', fingerprint, '--timestamp=none',
+                        '--keychain', os.environ['SIGNING_KEYCHAIN'], probe], check=True, timeout=45)
+    except subprocess.TimeoutExpired:
+        raise SystemExit('Non-interactive code signing timed out')
+    finally:
+        probe.unlink(missing_ok=True)
+    print('Non-interactive distribution signing verified')
     folder = Path.home() / 'Library/Developer/Xcode/UserData/Provisioning Profiles'
     folder.mkdir(parents=True, exist_ok=True)
     installed = folder / f'{uid}.mobileprovision'
