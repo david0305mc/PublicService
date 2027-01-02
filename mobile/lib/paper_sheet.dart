@@ -47,6 +47,17 @@ class PaperButtons extends StatelessWidget {
     return Wrap(
       spacing: 8,
       children: [
+        if (guide['sevenKey'] != null)
+          FilledButton.tonalIcon(
+            icon: const Icon(Icons.menu_book_outlined),
+            label: Text(guide['agency'] == '서울특별시' ? 'PDF로 풀기' : '바로 풀기'),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => SevenPractice(guide: guide),
+              ),
+            ),
+          ),
         for (final public in [if (dual) true, false])
           FilledButton.icon(
             icon: const Icon(Icons.edit_note),
@@ -95,6 +106,7 @@ class PaperSheet extends StatefulWidget {
 
 class _PaperSheetState extends State<PaperSheet> {
   ExamGuideData get guide => widget.guide;
+  late final _SevenReading? reading = guide['reading'];
   late final items = (guide['items'] as List).cast<ExamGuideData>();
   late final pending = (guide['pending'] as List).cast<ExamGuideData>();
   late final excluded = pending.where((h) => h['officialAnswer'] == null);
@@ -213,7 +225,13 @@ class _PaperSheetState extends State<PaperSheet> {
         : (widget.public ? '공채 ' : '경채 ');
     return Scaffold(
       appBar: AppBar(
-        title: Text("$track${guide['subject']} ${retrying ? '오답 연습' : '답안지'}"),
+        title: Text(
+          "$track${guide['subject']} ${retrying
+              ? '오답 연습'
+              : reading != null
+              ? '기출 풀기'
+              : '답안지'}",
+        ),
       ),
       body: SafeArea(
         child: Column(
@@ -287,9 +305,12 @@ class _PaperSheetState extends State<PaperSheet> {
                           ),
                         if (!retrying && guide['autoCredit'] == true)
                           const Text('42번은 문항 오류로 전원 정답 처리합니다.'),
-                        const Text(
-                          '공식 문제지의 번호에 맞춰 답을 선택하세요. 화면을 닫으면 답안이 사라집니다.',
-                        ),
+                        if (reading case final reading?)
+                          _SevenIntro(reading: reading)
+                        else
+                          const Text(
+                            '공식 문제지의 번호에 맞춰 답을 선택하세요. 화면을 닫으면 답안이 사라집니다.',
+                          ),
                         if (excluded.isNotEmpty)
                           Text(
                             "정답이 없는 ${excluded.map((q) => q['number']).join('·')}번은 채점에서 제외합니다.",
@@ -303,6 +324,24 @@ class _PaperSheetState extends State<PaperSheet> {
                   final label =
                       "${widget.public ? paperNumbers.indexOf(n) + 1 : n}번";
                   final notes = q['notes'] as List?;
+                  if (reading case final paper?) {
+                    return _SevenQuestion(
+                      key: ValueKey(n),
+                      paper: paper,
+                      guide: guide,
+                      question: q,
+                      selected: answers[n],
+                      graded: submitted,
+                      correct: correct(n),
+                      onChoose: (i) => setState(() {
+                        if (answers[n] == i) {
+                          answers.remove(n);
+                        } else {
+                          answers[n] = i;
+                        }
+                      }),
+                    );
+                  }
                   if (q['answer'] == '*') {
                     return ListTile(
                       title: Text('$label · 전원 정답'),

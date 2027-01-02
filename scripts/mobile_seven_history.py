@@ -30,7 +30,8 @@ def canonical(value):
             .replace('(한문포함)', '').replace('(친족상속법제외)', ''))
 
 
-def papers(sheet):
+def paper_files(sheet):
+    """Map each relevant PDF to its normalized title without changing booklet IDs."""
     titles = set()
     with zipfile.ZipFile(original(sheet, 'paper', '.zip')) as archive:
         for member in archive.infolist():
@@ -56,8 +57,15 @@ def papers(sheet):
             title = canonical(label)
             assert title not in titles, name
             titles.add(title)
-            with fitz.open(stream=archive.read(member), filetype='pdf') as doc:
-                assert len(doc) and all(not p.rect.is_empty for p in doc), name
+            yield title, name, archive.read(member)
+
+
+def papers(sheet):
+    titles = set()
+    for title, name, data in paper_files(sheet):
+        titles.add(title)
+        with fitz.open(stream=data, filetype='pdf') as doc:
+            assert len(doc) and all(not p.rect.is_empty for p in doc), name
     return titles
 
 

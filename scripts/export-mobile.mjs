@@ -1,3 +1,4 @@
+import {verifySevenReading} from './mobile-seven-reading.mjs';
 import {buildStatusLedger} from './mobile-question-status.mjs';
 import {cp, mkdir, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -20,6 +21,7 @@ const destination = new URL('mobile/assets/bank/', root);
 const unsplit = new URL('mobile/.generated/questions.json', root);
 const check = process.argv.includes('--check');
 await verifyWebFreeze();
+await verifySevenReading();
 const {version,records:questions,curriculum,examRules,images:originals}=await mobileContentSource({check});
 const images = [...await appImages(originals), ...await hannImages()];
 // Web buttons only implement image zoom. Flutter supplies its own zoom gesture;

@@ -1,5 +1,14 @@
 # 경찰·소방·한능검 인수인계
 
+## 7급 직접 풀기 및 전산 과목 1차 해설 (2027-01-02)
+
+- [시행일·책형·과목·공식 문제지와 최종 정답·해시](mobile/content/seven-sheets.json)는 유지했다. 국가직·지방직·PSAT와 서울시 자체 출제 20회 592과목에 `바로 풀기` 또는 `PDF로 풀기`를 추가했다. 기존 답안지와 같은 번호·정답으로 채점 및 오답 재시도한다. 답안은 종전과 같이 세션 종료 시 사라진다. 2026년 및 2025년 2차 행정법·행정학은 중복 수록하지 않았다.
+- [인사혁신처 공개자료](https://www.data.go.kr/data/15168062/fileData.do) 원본 묶음과 대조한 PDF 470개 및 한글 파일의 [근거](mobile/content/reviews/seven-originals.json). 공고 PDF와 SHA-256이 일치한다. 한글 파일의 공백과 괄호를 유지하고 PDF와 문항별 한글·영숫자·선지 번호 순서를 대조했다. PDF 10,985번호 중 6,972개는 개별 문항과 선지 모두 평문으로 표시한다. 공통 지문과 시험 유의사항은 별도다. 2,461개는 도표 등과 텍스트 선지를 결합하고 1,552개는 수식·배치 등을 보존한 선지를 보며 번호를 선택한다. 공식 무정답 2개를 제외해 10,983개를 채점한다. 그림 샘플과 가장자리는 점검했으며 전 문항을 육안으로 감수한 것은 아니다.
+- 서울시 122개 스캔 문제지 374쪽의 사용 조건은 확인하지 못해 원문을 배포하지 않는다. [번호 위치](scripts/seven-scan-layout.json)와 PDF 해시·크기만 앱에 넣었다. 서울시 공고 ZIP에서 이용자가 직접 꺼낸 과목 PDF의 사본을 기기에 보관하는 방식이다. 2,440개 중 무정답 1개를 제외해 2,439개를 채점한다. 기기 실물 테스트는 미실시.
+- 로컬 재생성은 `python scripts/prepare-seven-reading.py`로 한다. 원본 ZIP은 기존 seven-history 폴더, 한글 원본은 그 아래 reading 폴더의 SHA-256.hwp다. 이미지 원장은 `mobile/content/reviews/seven-layout/`, WebP 731개(40,708,690바이트)는 `mobile/content/images/seven/`, 지문과 조각 위치는 `mobile/content/seven-reading/`에 있다. 변경 시 원장에 적힌 144dpi 좌표로 PDF를 216dpi로 다시 렌더링한 후 축소한다. 앱 실행 시 시험을 선택한 뒤 자료를 읽는다.
+- [2025년 9월 20일 국가직 2차 가책형](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5998)과 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5999). 전산 5과목 121개 자체 해설과 484개 선지별 근거는 `mobile/content/paper-notes/seven-20250920-*.json`에 있다. 데이터베이스론 13번은 미확정 읽기와 요약 오류의 중첩, 소프트웨어공학 7번은 최초 반복의 실행 경로, 인공지능 9번은 경로와 상태별 비용 갱신의 차이, 21번은 로짓의 정확한 정의를 재검토해야 한다. 채점에서 뺀 것은 아니다.
+- 검증: Flutter 1,859개와 Python 714개 통과, 정적 분석 이상 없음. Node 174개 통과, 고정 웹 관련 기존 실패 7개. 웹 고정 4,291개와 9급 원본 재생성 400건 일치. APK·스토어·웹 배포 미실시. 다음 작업은 2025년 국가직 경제학부터 남은 과목과 지방직, PSAT를 점검한다.
+
 ## 소방 경채 해설 및 공채·경채 과거 자료 재검토 (2027-01-02)
 
 - [소방청 채용 시험문제/정답](https://gongmuwon.gosi.kr/spcsv/indexMain3.do) 게시판 SPC3_PRBLM_CRANS 4번(2026-03-07 경채 문제지), 5번(03-20 확정답안)과 [원장](mobile/content/fire-sheets.json)을 대조했다. [화학개론](mobile/content/paper-notes/fire-2026-chemistry.json) 인쇄 29~36쪽과 정답 4쪽, [컴퓨터일반](mobile/content/paper-notes/fire-2026-computer.json) 인쇄 37~42쪽과 정답 5쪽이다. 문제 PDF의 실제 쪽수는 인쇄 번호보다 4 크다. 책형은 미표기다. 80문항의 자체 해설, 보기별 풀이 320개와 쪽수를 연결했다. 별도 답안지 자료로 기존 채점 키와 정규 은행 버전을 유지한다.

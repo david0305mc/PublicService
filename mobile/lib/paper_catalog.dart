@@ -9,10 +9,13 @@ Future<List<ExamGuideData>> loadPaperCatalog([
   final past = jsonDecode(
     await rootBundle.loadString('content/past-sheets.json'),
   ) as List;
-  past.addAll(
-    jsonDecode(await rootBundle.loadString('content/seven-sheets.json'))
-        as List,
-  );
+  final seven = jsonDecode(
+    await rootBundle.loadString('content/seven-sheets.json'),
+  ) as List;
+  for (final sheet in seven) {
+    sheet['sevenKey'] = (sheet['paperSha256'] as String).substring(0, 16);
+  }
+  past.addAll(seven);
   past.addAll(
     jsonDecode(await rootBundle.loadString('content/fire-sheets.json')) as List,
   );
@@ -42,6 +45,11 @@ Future<List<ExamGuideData>> loadPaperCatalog([
         for (final q in (commentary?['items'] as List? ?? const []))
           q['number'] as int: q as ExamGuideData,
       };
+      final held = <int, String>{
+        if (sheet['sevenKey'] != null)
+          for (final q in commentary?['pending'] ?? const [])
+            q['number'] as int: q['reason'] as String,
+      };
       final count = solutions.length;
       guides.add({
         if (readingPages) 'readingCopyUrl': commentary!['readingCopyUrl'],
@@ -67,6 +75,7 @@ Future<List<ExamGuideData>> loadPaperCatalog([
                   '+' => (accepted!['${i + 1}'] as List).cast<int>(),
                   _ => int.parse(a),
                 },
+                'reason': ?held[i + 1],
                 if (solutions[i + 1] case final note?) ...{
                   'topic': note['topic'],
                   'summary': points == null
@@ -113,6 +122,10 @@ class _PaperCatalogState extends State<PaperCatalog> {
           : '채점 및 해설 ${guide["items"].length}문항';
     }
     final count = guide['solutionCount'] as int;
+    if (guide['sevenKey'] != null) {
+      final mode = guide['agency'] == '서울특별시' ? 'PDF 연결 후 풀기' : '바로 풀기';
+      return count == 0 ? '$mode · 채점' : '$mode · 해설 $count문항';
+    }
     if (count == 0) return '채점 전용';
     if (count == (guide['items'] as List).length) return '채점 및 해설';
     return '채점 및 해설 $count문항';

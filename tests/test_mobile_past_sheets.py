@@ -166,7 +166,35 @@ class PastSheets(unittest.TestCase):
             doc = json.loads(path.read_text())
             if not any('notes' in row for row in doc['items']):
                 continue
-            if path.stem.startswith('fire-'):
+            seven = path.stem.startswith('seven-')
+            if seven:
+                seven_sheets = json.loads((CONTENT / 'seven-sheets.json').read_text())
+                sheet, = [s for s in seven_sheets if s['paperUrl'] == doc['paperUrl']]
+                self.assertFalse(doc['expertReviewed'])
+                self.assertFalse(doc['currentStandardReviewed'])
+                for field in ('answerSha256', 'paperSha256'):
+                    self.assertEqual(doc[field], sheet[field])
+                key = sheet['paperSha256'][:16]
+                book = json.loads((CONTENT / 'seven-reading' / (key + '.json')).read_text())
+                text = book['subjects'][doc['subject']]['items']
+                answers = sheet['subjects'][doc['subject']]
+                numbers = [q['number'] for q in doc['items']]
+                self.assertEqual(numbers, sorted(set(numbers)))
+                self.assertTrue(numbers)
+                pending = doc.get('pending', [])
+                self.assertEqual(sorted(numbers + [q['number'] for q in pending]),
+                                 [i for i, a in enumerate(answers, 1) if a != '-'])
+                for q in pending:
+                    self.assertTrue(q['reason'].strip())
+                    self.assertEqual(str(q['answer']), answers[q['number'] - 1])
+                for q in doc['items']:
+                    i = q['number'] - 1
+                    self.assertIn(i, range(len(answers)))
+                    self.assertEqual(str(q['answer']), answers[i])
+                    self.assertEqual(q['page'], text[i]['page'])
+                    self.assertTrue(q['topic'].strip())
+                    self.assertGreater(len(q['summary']), 35)
+            elif path.stem.startswith('fire-'):
                 sheet, = json.loads((CONTENT / 'fire-sheets.json').read_text())
                 self.assertEqual(doc['paperUrl'], sheet['paperUrl'])
                 self.assertFalse(doc['expertReviewed'])
@@ -175,7 +203,7 @@ class PastSheets(unittest.TestCase):
                 self.assertEqual(''.join(str(q['answer']) for q in doc['items']), sheet['subjects'][doc['subject']])
             else:
                 sheet, = [s for s in self.all if s['paperUrl'] == doc['paperUrl']]
-            if sheet['agency'] in ('서울특별시', '소방청'):
+            if seven or sheet['agency'] in ('서울특별시', '소방청'):
                 self.assertIn(doc['subject'], sheet['subjects'])
             elif sheet['agency'] == '경찰청':
                 # A round counts only when every scored question of the subject has notes.

@@ -419,7 +419,12 @@ void main() {
     for (final sheet in sheets.where((g) => g['paperUrl'] != null)) {
       if (sheet['guideId'] != null || sheet['subject'] == '심화') continue;
       final notes = [for (final q in sheet['items']) q['notes'] as List?];
-      if (sheet['agency'] == '소방청') {
+      if (sheet['sevenKey'] != null) {
+        final reviewed = notes.whereType<List>().toList();
+        expect(reviewed, hasLength(sheet['solutionCount']));
+        expect(reviewed, everyElement(hasLength(sheet['choices'])));
+        expect(sheet['hasSolutions'], reviewed.isNotEmpty);
+      } else if (sheet['agency'] == '소방청') {
         expect(sheet['solutionCount'], 40);
         expect(notes, everyElement(hasLength(4)));
       } else if (sheet['subject'] == '기본' ||

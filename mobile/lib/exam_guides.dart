@@ -11,6 +11,7 @@ import 'study.dart' show hannGrade, StudyController;
 
 part 'driving_practice.dart';
 part 'paper_sheet.dart';
+part 'seven_practice.dart';
 part 'paper_catalog.dart';
 part 'uniform_practice.dart';
 
@@ -101,7 +102,7 @@ class _ExamGuidesState extends State<ExamGuides> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
             children: [
               const Text(
-                '공식 문제지를 보며 번호별 해설을 확인하세요. 국가직·지방직·서울시 7급과 경찰·소방·한능검 등은 답안지에서 직접 채점할 수 있어요. 결과는 학습 기록에 저장되지 않습니다.',
+                '7급 기출은 바로 풀거나 공식 문제지로 답안지를 작성할 수 있어요. 서울시 7급 자체 출제 문항은 원본 PDF를 연결해 주세요. 결과는 학습 기록에 저장되지 않습니다.',
                 style: TextStyle(height: 1.6),
               ),
               const SizedBox(height: 16),
