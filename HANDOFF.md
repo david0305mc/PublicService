@@ -1,5 +1,13 @@
 # 경찰·소방·한능검 인수인계
 
+## 2027-01-02 7급 해설 100개 추가 · 누계 410개
+
+2025-07-19 자료해석 25개, 2025-07-19 언어논리 25개, 2025-09-20 전자회로 25개, 2025-09-20 전기기기 25개. 선지별 근거 450개 추가. 채점 대상 13,422개 중 해설 미수록 13,012개(기존 전산 보류 4개 포함).
+
+[2025-07-19 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6008)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5994) · [2025-09-20 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5998)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5999). 전기기기의 NEMA 분류 및 보자력 온도계수는 Rockwell Automation과 Arnold Magnetic Technologies 자료를 해설에 연결했다. 7월 언어논리 18번의 가능한 배치 4개와 자료해석의 비율·합계를 확인했다. PSAT의 규정은 지문 내부의 판단이며 현행 법령 설명으로 확장하지 않았다.
+
+Flutter 1,859개 및 Python 714개 통과. 정적 분석 이상 없음. Node 174개 통과, 고정 웹 관련 기존 실패 7개. 웹 고정 4,291개 일치. 앱 자체 해설로 전문감수는 미실시. 다음 시작점은 2025년 7월 상황판단, 11월 PSAT.
+
 ## 2027-01-02 7급 해설 94개 추가 · 누계 310개
 
 2025-09-20 회로이론 25개, 2025-09-20 자동제어 24개, 2025-09-20 전기자기학 25개, 2025-11-01 물리학개론 20개. 선지별 근거 376개 추가. 채점 대상 13,422개 중 해설 미수록 13,112개(기존 전산 보류 4개 포함).
