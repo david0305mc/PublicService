@@ -1,5 +1,13 @@
 # 경찰·소방·한능검 인수인계
 
+## 2027-01-02 7급 해설 89개 추가 · 누계 2,309개
+
+2023-09-23 수리수문학 25개, 2023-09-23 토질역학 25개, 2023-10-28 수리수문학 19개, 2023-10-28 토질역학 20개. 선지별 근거 356개 추가. 채점 대상 13,422개 중 해설 미수록 11,113개(검토 보류 포함).
+
+[2023-09-23 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4370)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4371) · [2023-10-28 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4384)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4389). 토질역학은 유선망·압밀·응력경로를, 수리수문학은 단위유량도와 도수 전후 비력을 검산했다. 수자원 이용량은 국가지표체계의 해당 기간 대표 연도를 참고했다. 지방직 수리수문학 16번은 [비눗막 두 계면 식](https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action)으로 얻은 0.025 N/m가 보기와 달라 해설을 보류했다.
+
+Flutter 1,859개 및 Python 717개 통과. 정적 분석 이상 없음. Node 174개 통과, 고정 웹 관련 기존 실패 7개. 웹 고정 4,291개 일치. 일반 은행 버전 mobile-2bee92837a9b6ad09021 유지. 9급 원본 재생성 비교는 생략했다. 앱 자체 해설로 전문감수는 미실시. 다음 시작점은 2023년 국가직 화공열역학·전달현상·반응공학·화학개론.
+
 ## 2027-01-02 7급 해설 92개 추가 · 누계 2,220개
 
 2023-09-23 자동제어 23개, 2023-09-23 전자회로 24개, 2023-09-23 응용역학 25개, 2023-10-28 응용역학 20개. 선지별 근거 368개 추가. 채점 대상 13,422개 중 해설 미수록 11,202개(검토 보류 포함).
