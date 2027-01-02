@@ -1,5 +1,13 @@
 # 경찰·소방·한능검 인수인계
 
+## 2027-01-02 7급 해설 68개 추가 · 누계 1,668개
+
+2024-10-12 인사·조직론 24개, 2024-10-12 심리학 24개, 2024-11-02 국어(한문 포함) 20개. 선지별 근거 272개 추가. 채점 대상 13,422개 중 해설 미수록 11,754개(검토 보류 포함).
+
+[2024-10-12 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4603)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4605) · [2024-11-02 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4614)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=4619). 국어는 문맥과 어문 규범을 대조했다. 심리학 1번은 [미국심리학회 자료](https://www.apa.org/topics/psychotherapy/about-psychologists)에서 추가 자격에 따른 처방 권한 예외가 확인돼 보류했다. 인사·조직론은 시험일 기준 10개 법령을 대조하고 23번의 최근 5개년 통계는 원표 확인이 더 필요해 보류했다.
+
+Flutter 1,859개 및 Python 714개 통과. 정적 분석 이상 없음. Node 174개 통과, 고정 웹 관련 기존 실패 7개. 웹 고정 4,291개 일치. 일반 은행 버전 mobile-2bee92837a9b6ad09021 유지. 9급 원본 재생성 비교는 생략했다. 앱 자체 해설로 전문감수는 미실시. 다음 시작점은 2024년 국가직 교육학, 무역학 등.
+
 ## 2027-01-02 7급 해설 74개 추가 · 누계 1,600개
 
 2024-10-12 기계설계 25개, 2024-10-12 경영학 24개, 2024-10-12 기계공작법 25개. 선지별 근거 296개 추가. 채점 대상 13,422개 중 해설 미수록 11,822개(검토 보류 포함).
