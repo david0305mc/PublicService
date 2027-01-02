@@ -32,9 +32,12 @@ class TestFlightTests(unittest.TestCase):
 
     def test_runner_only(self):
         project = tf.PROJECT.read_text()
-        result = tf.configure(project, self.team, self.profile['UUID'])
+        result = tf.configure(project, self.team, 'SmartStudy AppStore')
         self.assertEqual(result.count('CODE_SIGN_STYLE = Manual;'), 3)
-        self.assertEqual(result.count(self.profile['UUID']), 3)
+        self.assertEqual(result.count('PROVISIONING_PROFILE_SPECIFIER = "SmartStudy AppStore";'), 3)
+        self.assertNotIn(self.profile['UUID'], result)
+        with self.assertRaises(SystemExit):
+            tf.configure(project, self.team, 'bad";')
         self.assertEqual(project.count('CODE_SIGN_STYLE = Automatic;'),
                          result.count('CODE_SIGN_STYLE = Automatic;'))
         with self.assertRaises(SystemExit):

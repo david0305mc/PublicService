@@ -36,10 +36,13 @@ def validate(profile, team, identities):
     fingerprint = hashlib.sha1(cert).hexdigest().upper()
     require(any(fingerprint in line and 'Apple Distribution:' in line for line in identities.splitlines()),
             'P12 identity does not match the provisioning profile')
-    return str(uuid.UUID(profile['UUID'])).upper(), fingerprint
+    # Preserve Apple's UUID spelling for the installed filename.
+    require(str(uuid.UUID(profile['UUID'])) == profile['UUID'].lower(), 'Invalid profile UUID')
+    return profile['UUID'], fingerprint
 
 
-def configure(project, team, profile_id):
+def configure(project, team, profile_name):
+    require(re.fullmatch(r'[A-Za-z0-9 ._-]+', profile_name), 'Unsupported profile name')
     marker = 'CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;'
     require(project.count(marker) == 3, 'Unexpected Runner signing settings')
     return project.replace(marker, marker + f'''
@@ -47,7 +50,7 @@ def configure(project, team, profile_id):
                 CODE_SIGN_IDENTITY = "Apple Distribution";
                 "CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution";
                 DEVELOPMENT_TEAM = {team};
-                PROVISIONING_PROFILE_SPECIFIER = "{profile_id}";''')
+                PROVISIONING_PROFILE_SPECIFIER = "{profile_name}";''')
 
 
 def prepare(root, team):
@@ -65,10 +68,10 @@ def prepare(root, team):
     (root / 'installed').write_text(str(installed))
     shutil.copyfile(source, installed)
     options = dict(method='app-store-connect', destination='export', signingStyle='manual',
-                   teamID=team, provisioningProfiles={BUNDLE: uid}, signingCertificate=fingerprint,
+                   teamID=team, provisioningProfiles={BUNDLE: profile['Name']}, signingCertificate=fingerprint,
                    manageAppVersionAndBuildNumber=False, testFlightInternalTestingOnly=True)
     (root / 'export.plist').write_bytes(plistlib.dumps(options))
-    PROJECT.write_text(configure(PROJECT.read_text(), team, uid))
+    PROJECT.write_text(configure(PROJECT.read_text(), team, profile['Name']))
 
 
 def verify(root, team):
