@@ -1,5 +1,13 @@
 # 경찰·소방·한능검 인수인계
 
+## 2027-01-02 7급 해설 95개 추가 · 누계 216개
+
+2025-09-20 경제학 25개, 2025-09-20 물리학개론 25개, 2025-09-20 통계학 25개, 2025-11-01 경제학원론 20개. 선지별 근거 380개 추가. 채점 대상 13,422개 중 해설 미수록 13,206개(기존 전산 보류 4개 포함).
+
+[2025-09-20 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5998)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=5999) · [2025-11-01 문제지](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6005)와 [최종 정답](https://gongmuwon.gosi.kr/oprut/EvmArPrblmCransGdDtl.do?bbsId=BBSMSTR_000000000138&pstId=6006). 경제학과 통계학의 수치 및 물리학의 단위·회로식을 대조했다. 물리학개론 18번은 공인 답을 얻는 작은 진동 근사의 한계를 밝혔다.
+
+Flutter 1,859개 및 Python 714개 통과. 정적 분석 이상 없음. Node 174개 통과, 고정 웹 관련 기존 실패 7개. 웹 고정 4,291개 일치. 앱 자체 해설로 전문감수는 미실시. 다음 시작점은 2025 지방직 물리학개론과 국가직 회로이론.
+
 ## 7급 직접 풀기 및 전산 과목 1차 해설 (2027-01-02)
 
 - [시행일·책형·과목·공식 문제지와 최종 정답·해시](mobile/content/seven-sheets.json)는 유지했다. 국가직·지방직·PSAT와 서울시 자체 출제 20회 592과목에 `바로 풀기` 또는 `PDF로 풀기`를 추가했다. 기존 답안지와 같은 번호·정답으로 채점 및 오답 재시도한다. 답안은 종전과 같이 세션 종료 시 사라진다. 2026년 및 2025년 2차 행정법·행정학은 중복 수록하지 않았다.
