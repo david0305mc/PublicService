@@ -60,6 +60,7 @@ def main():
     date = re.search(r"^- 시행일: (\d{4}년 \d+월 \d+일)$", public, re.M)[1]
     old = (HERE / "privacy-20261229.html").read_text(encoding="utf-8")
     header, rest = old.split("</header>", 1)
+    header = header.replace("Android 앱 · kr.smartgichul.app", "Android · app.david.smartstudy<br>기존 Android · kr.smartgichul.app")
     header = re.sub(r"시행일 \d{4}년 \d+월 \d+일", f"시행일 {date}", header)
     footer = rest[rest.rindex("<footer"):]
     Path(sys.argv[1]).write_text(f"{header}</header>{render(public)}\n{footer}", encoding="utf-8")

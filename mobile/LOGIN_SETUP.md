@@ -43,7 +43,12 @@ iOS에는 Google 버튼을 표시하지 않으며 iOS Google Client ID와 URL sc
 |Android Package name|`app.david.smartstudy`|
 |iOS Bundle ID|`app.david.smartstudy`|
 
-위의 기존 Android OAuth 등록 기록은 이전 패키지에만 적용된다. 새 패키지와 실제 서명 인증서 조합을 별도로 등록하고 로그인 동작을 확인한다.
+### 새 패키지의 Android OAuth (2027-01-02)
+
+- `smart-gichul`에 `app.david.smartstudy` 직접 설치용 클라이언트 `903313117552-6fg7t4r4vmutrggt0v7pc8gp2oug25l4.apps.googleusercontent.com`를 등록했다.
+- 직접 설치용 SHA-1은 `E4:A6:9C:C2:D1:6D:8F:3D:DF:68:63:C5:A0:02:31:5C:C9:4A:56:71`이다. SDK에는 기존 Web Client ID를 유지한다.
+- 위 Play 인증서는 이전 패키지용이다. 새 앱의 Play 앱 서명 SHA-1을 확인한 뒤 미등록 조합을 추가하고 설치 경로별로 실기기 로그인을 확인한다.
+- 동기화를 켜기 전에 운영 서버의 `GOOGLE_CLIENT_IDS`에 새 Android ID를 추가하고 Google 토큰의 `azp` 검증을 확인한다. 이번 변경에는 운영 설정 변경이 포함되지 않는다.
 
 ## Google 발급 순서
 

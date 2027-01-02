@@ -10,7 +10,7 @@ import 'sync_api.dart';
 const googleWebClientId =
     '903313117552-9sfj21f6nk395e9tv0p1fvc4t1cq17td.apps.googleusercontent.com';
 const googleAndroidClientId =
-    '903313117552-j3jh4dgaj46do51dkkql5p4f0m0cqd91.apps.googleusercontent.com';
+    '903313117552-6fg7t4r4vmutrggt0v7pc8gp2oug25l4.apps.googleusercontent.com';
 
 class GoogleProfile {
   const GoogleProfile({
