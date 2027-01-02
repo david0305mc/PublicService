@@ -2,7 +2,7 @@ import test from 'node:test';
 import {readFile, readdir} from 'node:fs/promises';
 import {digest} from '../scripts/content-lib.mjs';
 import assert from 'node:assert/strict';
-import {appImages, replaceImages} from '../scripts/mobile-app-images.mjs';
+import {appImages, checkHannFrame, replaceImages} from '../scripts/mobile-app-images.mjs';
 import {mobileContentSource} from '../scripts/mobile-content-source.mjs';
 
 const image = {path: 'images/a.webp', sha256: 'a', bytes: 100, inputRoot: 'public/'};
@@ -105,4 +105,17 @@ test('stored copies match their ledger without changing paths or content version
   assert.equal(source.version, version(source.curriculum, source.examRules, hashes));
   const total = list => list.reduce((sum, i) => sum + i.bytes, 0);
   assert.ok(total(images) < total(source.images) * .75);
+});
+
+test('Hann frame sizes, scale and encoding match the original-based policy', async () => {
+  const root = new URL('../mobile/content/', import.meta.url);
+  const {images} = JSON.parse(await readFile(new URL('app-images.json', root), 'utf8'));
+  const entry = images.find(e => e.method === 'hann-pdf' && e.scale < 1);
+  const bytes = await readFile(new URL('app-images/' + entry.path, root));
+  checkHannFrame(entry, bytes, entry.path);
+  for (const change of [{width: 0}, {height: 1}, {sourceWidth: 1}, {scale: 1},
+    {quality: 0}, {category: 'unknown'}, {format: 'png'}]) {
+    assert.throws(() => checkHannFrame({...entry, ...change}, bytes, entry.path), /변환 정보/);
+  }
+  assert.throws(() => checkHannFrame(entry, bytes.subarray(0, 29), entry.path), /변환 정보/);
 });

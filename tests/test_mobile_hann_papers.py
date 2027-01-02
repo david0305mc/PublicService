@@ -51,6 +51,7 @@ class HistoryPapers(unittest.TestCase):
             boxes = row.get('boxes') or [
                 [n, 0, 0, w, h] for n, (_, _, w, h) in enumerate(row['images'], 1)]
             sizes = {}
+            offsets = {}
             for box in boxes + list(row.get('shared', {}).values()):
                 _, x, y, right, bottom = box
                 sizes[tuple(box)] = (right-x, bottom-y)
@@ -64,12 +65,25 @@ class HistoryPapers(unittest.TestCase):
                     for _, y, _, bottom in layout[4:]:
                         self.assertTrue(top <= y < bottom <= end)
                 sizes[tuple(box)] = (width, end-top)
-            expected = {key+'-'+'-'.join(map(str, box))+'.webp': size
+                offsets[tuple(box)] = top
+            expected = {key+'-'+'-'.join(map(str, box))+'.webp': (box, size)
                         for box, size in sizes.items()}
             with (content/'images/hann-offline'/f'{key}.webp-pack').open('rb') as pack:
                 for name in sorted(expected):
-                    length, _ = ledger.pop(name)
+                    entry = ledger.pop(name)
+                    box, (w, h) = expected[name]
+                    digest = row['images'][box[0]-1][0] if 'images' in row else row['sha256']
+                    self.assertEqual(entry['sourceSha256'], digest)
+                    self.assertEqual(entry['sourceTop'], offsets.get(box, 0))
+                    self.assertEqual((entry['sourceWidth'], entry['sourceHeight']), (w, h))
+                    limit = {'photo': 480, 'diagram': 560, 'mixed': 560, 'text': w}[entry['category']]
+                    width = min(w, limit)
+                    self.assertAlmostEqual(entry['scale'], width/w)
+                    self.assertEqual(entry['quality'], 65)
+                    length = entry['bytes']
                     with Image.open(BytesIO(pack.read(length))) as frame:
-                        self.assertEqual(frame.size, expected[name], name)
+                        self.assertEqual(frame.size, (width, round(h*width/w)), name)
+                        self.assertEqual(frame.size, (entry['width'], entry['height']))
+                        self.assertEqual(frame.format.lower(), entry['format'])
                 self.assertFalse(pack.read(1))
         self.assertFalse(ledger)

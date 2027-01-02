@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import os
+import runpy
 from pathlib import Path
 
 from PIL import Image
@@ -26,6 +27,8 @@ LARGE_PHOTOS = {
     'b5dd0e2d23177ede858ca3533a276f2f658bbc3afae275fdce99f1af8cbd892e',
     'ca56fdb65efdb0156793bc2090a9d7f1789b85e157cb43e252ead7b364edc3bb',
 }
+HANN = 'hann-pdf'
+POLICY = json.loads((ROOT/'scripts/hann-image-policy.json').read_text())
 LEVELS = [round(round(value / 17) * 17) for value in range(256)]
 
 
@@ -91,6 +94,45 @@ def problem(original, copy, method):
     return None if copy.size == (width, round(original.height * width / original.width)) else 'size differs'
 
 
+def metadata(image, copy, method):
+    quality = {GRAY: 100, PHOTO: 85, LARGE: 80, HANN: POLICY['quality']}[method]
+    return dict(sourceWidth=image.width, sourceHeight=image.height,
+                width=copy.width, height=copy.height,
+                scale=round(copy.width/image.width, 8), format='webp', quality=quality)
+
+
+def refresh_hann(recorded):
+    # Rounds 80 and 81 share the frozen web paths. Render their registered
+    # PDF clips directly; the web WebP only identifies which asset to replace.
+    import fitz
+    encode_hann = runpy.run_path(str(ROOT/'scripts/embed-mobile-hann.py'))['encode']
+    sources = json.loads((ROOT/'data/assets.json').read_text())['images']
+    prior = {e['path']: e for e in recorded}
+    papers = {}
+    for a in sources:
+        path = a['path']
+        if not path.startswith('images/hann/'):
+            continue
+        source = ROOT / a['sourceFile']
+        if source not in papers:
+            papers[source] = (fitz.open(source), sha(source.read_bytes()))
+        doc, digest = papers[source]
+        old = prior.get(path, {})
+        if digest != a['sourceSha256'] or old.get('pdfSha256', digest) != digest:
+            raise ValueError('Hann source changed: ' + path)
+        scale = a['pdfScale']
+        pix = doc[a['pdfPage']-1].get_pixmap(matrix=fitz.Matrix(scale, scale), clip=a['pdfClip'])
+        image = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+        small, entry = encode_hann(image, old.get('category', 'text'))
+        if image.size != (a['width'], a['height']) or len(small) >= a['bytes']:
+            raise ValueError('Review Hann crop: ' + path)
+        target = COPIES / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(small)
+        prior[path] = dict(entry, path=path, method=HANN, sourceSha256=a['sha256'], pdfSha256=digest)
+    return list(prior.values())
+
+
 def optimize(item):
     path, (file, digest) = item
     data = file.read_bytes()
@@ -118,18 +160,37 @@ def verify(item):
     if sha(copy) != entry['sha256'] or len(copy) != entry['bytes'] or len(copy) >= len(original):
         return 'copy changed: ' + path
     image = Image.open(io.BytesIO(original)).convert('RGB')
+    decoded = Image.open(io.BytesIO(copy)).convert('RGB')
+    if any(entry.get(k) != v for k, v in metadata(image, decoded, entry['method']).items()):
+        return 'metadata differs: ' + path
+    if entry['method'] == HANN:
+        if not path.startswith('images/hann/') or len(entry['pdfSha256']) != 64:
+            return 'invalid Hann source: ' + path
+        limit = POLICY['maxWidth'][entry['category']] or image.width
+        w = min(image.width, limit)
+        if decoded.size != (w, round(image.height*w/image.width)):
+            return 'Hann dimensions differ: ' + path
+        return None
     if method_for(path, digest, original, image) != entry['method']:
         return 'method differs: ' + path
-    issue = problem(image, Image.open(io.BytesIO(copy)).convert('RGB'), entry['method'])
+    issue = problem(image, decoded, entry['method'])
     return issue and f'{issue}: {path}'
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', action='store_true')
+    mode.add_argument('--refresh-hann', action='store_true', help='Recreate 80/81 from verified PDFs')
     args = parser.parse_args()
     images = sources()
     recorded = json.loads(LEDGER.read_text())['images'] if LEDGER.exists() else []
+    if args.refresh_hann:
+        recorded = refresh_hann(recorded)
+    originals = json.loads((ROOT/'data/assets.json').read_text())['images']
+    pdfs = {a['path']: a['sourceSha256'] for a in originals if a['path'].startswith('images/hann/')}
+    if {e['path']: e['pdfSha256'] for e in recorded if e['method'] == HANN} != pdfs:
+        raise SystemExit('Hann PDF sources changed. Review categories and use --refresh-hann.')
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 2)) as pool:
         if args.check:
             missing = [e['path'] for e in recorded if e['path'] not in images]
@@ -145,6 +206,8 @@ def main():
             done = {e['path']: e for e in recorded if e['path'] in images and e['sourceSha256'] == images[e['path']][1]
                     and (COPIES / e['path']).exists() and sha((COPIES / e['path']).read_bytes()) == e['sha256']}
             todo = [item for item in sorted(images.items()) if item[0] not in done]
+            if any(path in pdfs for path, _ in todo):
+                raise SystemExit('Rebuild Hann copies from PDFs with --refresh-hann.')
             for result in pool.map(optimize, todo, chunksize=16):
                 if result:
                     entry, small = result
@@ -153,6 +216,11 @@ def main():
                     target.write_bytes(small)
                     done[entry['path']] = entry
             entries = [done[path] for path in sorted(done)]
+            for entry in entries:
+                if 'sourceWidth' not in entry:
+                    path = entry['path']
+                    with Image.open(images[path][0]) as src, Image.open(COPIES/path) as dst:
+                        entry.update(metadata(src, dst, entry['method']))
             LEDGER.write_text(json.dumps(dict(version=1, images=entries), indent=1) + '\n')
     before = sum(images[e['path']][0].stat().st_size for e in entries)
     print(f'App images: {len(entries)} copies, {before} -> {sum(e["bytes"] for e in entries)} bytes')

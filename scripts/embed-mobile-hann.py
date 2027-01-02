@@ -8,7 +8,7 @@ import runpy
 from pathlib import Path
 
 import fitz
-from PIL import Image, ImageChops
+from PIL import Image
 
 verify = runpy.run_path(str(Path(__file__).with_name('verify-mobile-hann.py')))
 content = verify['CONTENT']
@@ -16,7 +16,26 @@ folder = content / 'images/hann-offline'
 width, height = verify['SCALE']
 
 
-def export(row, source):
+# Each category was selected against the original material, before scaling.
+# Mixed illustrations with captions use the diagram limit. Never upscale.
+POLICY = verify['read'](Path(__file__).with_name('hann-image-policy.json'))
+
+
+def encode(image, category):
+    w, h = image.size
+    target = min(w, POLICY['maxWidth'][category] or w)
+    if target < w:
+        image = image.resize((target, round(h * target / w)), Image.Resampling.LANCZOS)
+    buffer = BytesIO()
+    image.save(buffer, format='WEBP', quality=POLICY['quality'], method=6)
+    data = buffer.getvalue()
+    return data, dict(category=category, sourceWidth=w, sourceHeight=h,
+                      width=image.width, height=image.height, scale=round(target/w, 8),
+                      format='webp', quality=POLICY['quality'], bytes=len(data),
+                      sha256=hashlib.sha256(data).hexdigest())
+
+
+def export(row, source, previous):
     number = row['round']
     basic = row['level'] == '기본'
     key = f"hann-{'basic' if basic else 'advanced'}-{number}"
@@ -36,21 +55,18 @@ def export(row, source):
 
     def save(box, image):
         name = key + '-' + '-'.join(map(str, box)) + '.webp'
-        buffer = BytesIO()
+        prior = previous.get(name, {})
+        digest = row['images'][box[0]-1][0] if 'images' in row else row['sha256']
+        if prior.get('sourceSha256', digest) != digest:
+            raise ValueError('Review category for changed original: ' + name)
+        top = 0
         # The key identifies the source region. Match HannLayout in Flutter.
         if tuple(box) in windows:
             top, bottom = windows[tuple(box)]
             image = image.crop((0, top, image.width, bottom))
-        # Only quantize strictly monochrome clips. Preserve even subtle map colors.
-        r, g, b = image.split()
-        if not ImageChops.difference(r, g).getbbox() and not ImageChops.difference(g, b).getbbox():
-            gray = image.point([round(v / 17) * 17 for v in range(256)] * 3)
-            gray.save(buffer, format='WEBP', lossless=True, method=6)
-        else:
-            image.save(buffer, format='WEBP', quality=75, method=6)
-        data = buffer.getvalue()
+        data, entry = encode(image, prior.get('category', 'text'))
         frames[name] = data
-        entries[name] = [len(data), hashlib.sha256(data).hexdigest()]
+        entries[name] = dict(entry, sourceSha256=digest, sourceTop=top)
 
     if 'images' in row:
         for n, (_, _, w, h) in enumerate(row['images'], 1):
@@ -78,9 +94,9 @@ def export(row, source):
     return entries
 
 
-def verified_export(row, source):
+def verified_export(row, source, previous):
     verify['verify_source'](row, source, True)
-    return export(row, source)
+    return export(row, source, previous)
 
 
 if __name__ == '__main__':
@@ -90,7 +106,11 @@ if __name__ == '__main__':
     folder.mkdir(parents=True, exist_ok=True)
     ledger = {}
     rows = verify['read'](content / 'hann-papers.json')
+    path = content / 'hann-offline.json'
+    previous = verify['read'](path)
+    groups = [{k: v for k, v in previous.items() if k.startswith(Path(row['reading']).stem + '-')}
+              for row in rows]
     with ProcessPoolExecutor(max_workers=4) as pool:
-        for entries in pool.map(verified_export, rows, [args.source] * len(rows)):
+        for entries in pool.map(verified_export, rows, [args.source] * len(rows), groups):
             ledger.update(entries)
-    (content / 'hann-offline.json').write_text(json.dumps(ledger, sort_keys=True, indent=2) + '\n')
+    path.write_text(json.dumps(ledger, sort_keys=True, indent=2) + '\n')

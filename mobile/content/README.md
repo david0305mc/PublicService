@@ -1,6 +1,6 @@
 # 앱 전용 콘텐츠
 
-## 앱용 이미지 사본 (2026-12-30)
+## 앱용 이미지 사본 (2027-01-02)
 
 앱에는 `images/`의 원본 대신 용량을 줄인 `app-images/`의 사본을 담는다. 원본과 이미지 경로는 바꾸지 않는다. 경로가 바뀌면 채점 버전이 올라간다.
 
@@ -2170,6 +2170,17 @@ npm run mobile:validate
 원본이 있을 때 저장소 루트에서 `.venv/bin/python scripts/verify-mobile-hann.py --source /절대경로/exam-sheets --pixels`를 실행한다. 심화 77~79회, 기본 77·79회는 `data/originals/hann`도 필요하다. 모바일 디렉터리에서 `flutter test test/hann_papers_test.dart --dart-define=HANN_ARCHIVE=/절대경로/exam-sheets`로 보관 자료 전체를 복원해 확인한다.
 
 ### 한능검 오프라인 문제지 (2027-01-02)
+
+빌드용 원장 `app-images.json`과 `hann-offline.json`은 Git에서 관리한다. 두 원장은 Flutter 자산 목록에서 제외한다. 각 항목에 원본 영역의 픽셀 크기 `sourceWidth`·`sourceHeight`, 저장 크기 `width`·`height`, 가로 비율 `scale`, 형식 `format`, WebP 인코더 설정 `quality`, 결과 바이트 수와 SHA-256을 기록한다. 무손실 사본의 quality는 인코딩 노력 수준이다.
+
+한능검 40세트의 분류는 원장의 `category`로 관리한다. 사진·유물(photo)은 가로 최대 480px, 지도·도표(diagram)와 설명을 포함한 그림(mixed)은 560px로 맞춘다. 작은 글자가 많은 자료(text)는 원본 영역의 크기를 유지한다. 새 영역은 검토 전까지 text로 처리한다. 모두 WebP 품질 65로 저장하고 작은 이미지는 확대하지 않는다.
+
+다음에 크기를 바꿀 때는 `scripts/hann-image-policy.json`에서 기준을 수정하고 아래 두 명령을 원본 보관 환경에서 실행한다. 기존 사본의 크기나 비율은 재생성 입력으로 사용하지 않는다.
+
+- `.venv/bin/python scripts/embed-mobile-hann.py`는 38세트의 PDF를 1456×2064 기준으로 렌더링하거나 기본 55회 JPG를 읽는다. `hann-offline.json`의 sourceSha256은 해당 PDF 또는 개별 JPG 해시이고 sourceTop은 문항 사각형 기준 세로 시작점이다.
+- `.venv/bin/python scripts/optimize-mobile-images.py --refresh-hann`은 심화 80·81회 PDF를 `data/assets.json`의 pdfPage·pdfClip·pdfScale에 따라 렌더링한다. `app-images.json`의 pdfSha256은 시험지 해시이고 sourceSha256은 기존 앱 경로와 연결된 웹 이미지 해시다. 웹 파일은 수정하지 않는다.
+
+검증에는 `npm run mobile:images:check`, `npm run mobile:content`, `npm run mobile:content:check`와 `tests/test_mobile_hann_papers.py`를 사용한다.
 
 `hann-papers.json`의 `transcript`는 문항 번호순으로 질문과 글자 보기를 담는다. 그림 보기 122문항은 질문만 담고 보기 번호·그림·설명을 함께 표시한다. 교실 대화 9문항은 말풍선이 들어 있는 원화를 보존하고 선택 버튼에는 답변을 텍스트로 표시한다.
 
