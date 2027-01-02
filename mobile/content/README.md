@@ -6,6 +6,16 @@
 
 새 이미지를 추가한 뒤 Pillow가 설치된 환경(`.venv`)에서 `npm run mobile:images`를 실행하고, 사본과 `app-images.json`을 원본과 같은 커밋에 넣는다. `npm run mobile:images:check`는 모든 사본을 원본과 대조한다. 기준과 근거는 [용량 검토](../IMAGE_SIZE_REVIEW.md)에 있다.
 
+### 한능검·5급 외 시험 이미지 갱신 (2027-01-02)
+
+`.venv/bin/python scripts/optimize-mobile-images.py --refresh-exams`는 등록된 원본 WebP 영역을 해시로 확인한 다음 변환한다. 입력은 `data/assets.json`, `mobile/content/realtor-assets.json`, `mobile/content/assets.json`에 연결된 원본이다. 이전 앱 사본은 용량 비교에만 사용한다. 원본과 현재 사본보다 작아지는 경우만 교체한다. 한능검과 5급은 이 작업에서 제외한다.
+
+분류 기준은 `scripts/exam-image-policy.json`에서 관리한다. PDF 문항과 작은 글자가 있는 자료는 해상도를 유지한다. 도표는 가로 800px, 회로도·도면은 960px, 사진은 640px를 상한으로 한다. 사진과 설명이 한 장에 있으면 원래 크기를 유지한다. 개별 예외는 원본 해시로 지정한다. 회색 자료는 흰색과 검은색 경계값을 유지한 8단계로 변환하고, 선화는 변환 후 무손실 WebP로 저장한다. 사진은 품질 80, 사진과 설명을 담은 자료는 85다.
+
+`app-images.json`의 pack 항목은 `app-images/exam-*.webp-pack`에 있는 개별 WebP를 가리킨다. 원본 SHA-256 첫 글자별로 묶고 경로순으로 이어 붙인다. 각 파일의 길이와 해시, 가로·세로 크기, 축소 비율, 유형과 인코더 설정은 원장에 기록한다. pack 항목이 없는 사본은 개별 파일로 유지한다. 앱 자료 생성 단계에서 묶음을 풀어 기존 경로를 사용한다. 원장과 묶음 자체는 APK에 넣지 않는다.
+
+변환 후 `npm run mobile:images:check`, `npm run mobile:content`, `npm run mobile:content:check`로 원본과 결과를 대조한다. 변경한 묶음, 교체된 기존 사본, 원장을 함께 커밋한다.
+
 ## 해양경찰 해설집 25권 추가 및 보류 재검토 (2026-12-30)
 
 2026년 해양경찰 2차 17권과 3차 8권을 추가했다. 540개 번호 중 514개에 자체 해설과 선지 풀이 2,056개를 작성했다. 항해학 10개는 선박일반 풀이를 연결했고 16개는 근거가 부족해 보류했다. 자료실 누계는 45과목 60권, 중복을 제외한 해설 1,266개와 보류 24개다.

@@ -4,7 +4,9 @@ import {createHash} from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const folder = 'mobile/content/app-images/';
 const policy = JSON.parse(await readFile(new URL('scripts/hann-image-policy.json', root), 'utf8'));
-const methods = ['gray-16-lossless', 'photo-q85', 'photo-1600-q80', 'hann-pdf'];
+const exams = JSON.parse(await readFile(new URL('scripts/exam-image-policy.json', root), 'utf8'));
+const packedMethods = ['exam-gray', 'exam-color', 'exam-photo'];
+const methods = [...packedMethods, 'gray-16-lossless', 'photo-q85', 'photo-1600-q80', 'hann-pdf'];
 export const maxImageBytes = 500_000;
 
 // Swaps in the smaller committed copy but keeps the original path, because the
@@ -41,15 +43,65 @@ export function checkHannFrame(entry, data, name) {
     throw Error('한능검 이미지 변환 정보 오류: ' + name);
 }
 
+// A pack contains independent WebP files, ordered by their original paths.
+// Only the individual frames are exported to Flutter.
+export async function examFrames(entries, read) {
+  const groups = new Map(), frames = new Map();
+  for (const entry of entries) {
+    const packed = packedMethods.includes(entry.method);
+    if (!packed && entry.pack === undefined) continue;
+    const name = 'exam-' + entry.sourceSha256[0] + '.webp-pack';
+    if (!packed || entry.pack !== name || !/^[a-f0-9]{64}$/.test(entry.sourceSha256) ||
+        /^images\/(psat5|hann)\//.test(entry.path)) throw Error('시험 이미지 묶음 오류: ' + entry.path);
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(entry);
+  }
+  for (const [name, group] of groups) {
+    const data = await read(name);
+    let offset = 0;
+    for (const e of group.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)) {
+      const part = data.subarray(offset, offset + e.bytes);
+      const limit = exams.maxWidth[e.category];
+      const photo = Object.hasOwn(exams.quality, e.category);
+      if (![e.bytes, e.sourceWidth, e.sourceHeight, e.width, e.height].every(n => Number.isInteger(n) && n > 0) ||
+          e.bytes > maxImageBytes || !Object.hasOwn(exams.maxWidth, e.category) ||
+          e.width !== Math.min(e.sourceWidth, limit ?? e.sourceWidth) ||
+          Math.abs(e.height - e.sourceHeight * e.width / e.sourceWidth) > 0.5 ||
+          !Number.isFinite(e.scale) || Math.abs(e.scale - e.width / e.sourceWidth) > 1e-8 ||
+          e.quality !== (exams.quality[e.category] ?? 100) || photo !== (e.method === 'exam-photo') ||
+          e.format !== 'webp' || part.length !== e.bytes || part.length < 30 ||
+          part.toString('ascii', 0, 4) !== 'RIFF' || part.readUInt32LE(4) + 8 !== e.bytes ||
+          part.toString('ascii', 8, 16) !== (photo ? 'WEBPVP8 ' : 'WEBPVP8L') ||
+          createHash('sha256').update(part).digest('hex') !== e.sha256)
+        throw Error('시험 이미지 변환 정보 오류: ' + e.path);
+      const bits = part.readUInt32LE(21);
+      const width = photo ? part.readUInt16LE(26) & 0x3fff : 1 + (bits & 0x3fff);
+      const height = photo ? part.readUInt16LE(28) & 0x3fff : 1 + ((bits >>> 14) & 0x3fff);
+      if (width !== e.width || height !== e.height) throw Error('시험 이미지 해상도 오류: ' + e.path);
+      frames.set(e.path, part);
+      offset += e.bytes;
+    }
+    if (offset !== data.length) throw Error('시험 이미지 묶음 크기 오류: ' + name);
+  }
+  return frames;
+}
+
 export async function appImages(images) {
   const ledger = JSON.parse(await readFile(new URL('mobile/content/app-images.json', root), 'utf8'));
   const result = replaceImages(images, ledger);
+  const frames = await examFrames(ledger.images, name => readFile(new URL(folder + name, root)));
   const hann = new Map(ledger.images.filter(e => e.method === 'hann-pdf').map(e => [e.path, e]));
   for (const image of result.filter(image => image.inputRoot === folder)) {
+    if (frames.has(image.path)) {
+      image.data = frames.get(image.path);
+      frames.delete(image.path);
+      continue;
+    }
     const bytes = await readFile(new URL(folder + image.path, root));
     if (hann.has(image.path)) checkHannFrame(hann.get(image.path), bytes, image.path);
     if (bytes.length !== image.bytes || createHash('sha256').update(bytes).digest('hex') !== image.sha256) throw Error('앱용 이미지 해시 오류: ' + image.path);
   }
+  if (frames.size) throw Error('연결되지 않은 시험 이미지');
   return result;
 }
 

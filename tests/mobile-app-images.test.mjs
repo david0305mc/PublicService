@@ -2,7 +2,7 @@ import test from 'node:test';
 import {readFile, readdir} from 'node:fs/promises';
 import {digest} from '../scripts/content-lib.mjs';
 import assert from 'node:assert/strict';
-import {appImages, checkHannFrame, replaceImages} from '../scripts/mobile-app-images.mjs';
+import {appImages, checkHannFrame, examFrames, replaceImages} from '../scripts/mobile-app-images.mjs';
 import {mobileContentSource} from '../scripts/mobile-content-source.mjs';
 
 const image = {path: 'images/a.webp', sha256: 'a', bytes: 100, inputRoot: 'public/'};
@@ -118,4 +118,25 @@ test('Hann frame sizes, scale and encoding match the original-based policy', asy
     assert.throws(() => checkHannFrame({...entry, ...change}, bytes, entry.path), /변환 정보/);
   }
   assert.throws(() => checkHannFrame(entry, bytes.subarray(0, 29), entry.path), /변환 정보/);
+});
+
+test('exam packs preserve frame boundaries and exclude PSAT 5 and history', async () => {
+  const root = new URL('../mobile/content/', import.meta.url);
+  const {images} = JSON.parse(await readFile(new URL('app-images.json', root), 'utf8'));
+  const packed = images.filter(e => e.pack);
+  assert.ok(packed.length > 0);
+  assert.ok(packed.every(e => !/^images\/(psat5|hann)\//.test(e.path)));
+  const [e] = packed;
+  const group = packed.filter(item => item.pack === e.pack);
+  const bytes = await readFile(new URL('app-images/' + e.pack, root));
+  const read = async () => bytes;
+  const frames = await examFrames([...group].reverse(), read);
+  assert.equal(frames.size, group.length);
+  assert.equal(frames.get(e.path).length, e.bytes);
+  for (const change of [{path: 'images/psat5/a.webp'}, {path: 'images/hann/a.webp'},
+    {scale: 0}, {pack: '../invalid'}, {sha256: 'wrong'}, {height: 1}]) {
+    await assert.rejects(examFrames([{...e, ...change}, ...group.slice(1)], read), /시험 이미지/);
+  }
+  await assert.rejects(examFrames(group, async () => bytes.subarray(0, -1)), /시험 이미지/);
+  await assert.rejects(examFrames(group, async () => Buffer.concat([bytes, bytes])), /묶음 크기/);
 });
