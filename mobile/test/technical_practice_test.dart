@@ -69,26 +69,39 @@ void main() {
       final c = await StudyController.load(storage, bank);
       await c.configureExam('$id-written', [id]);
       expect(c.examCategory, ExamCategory.certificate);
-      expect(c.myPapers, hasLength(4 * count ~/ 20));
-      expect(c.quickPool, hasLength(4 * count));
+      expect(c.myPapers, hasLength(8 * count ~/ 20));
+      expect(c.quickPool, hasLength(8 * count));
       final mine = c.offeredMocks
           .where((exam) => exam.profile == '$id-written')
           .toList();
-      expect(mine, hasLength(4));
-      expect(mine.map((e) => e.id).toSet(), hasLength(4));
+      expect(mine, hasLength(8));
+      expect(mine.map((e) => e.id).toSet(), hasLength(8));
       final forecast = mine.where((e) => e.questions.first.forecast);
-      expect(forecast.map((e) => e.questions.first.year), [2026, 2025, 2024]);
+      expect(forecast.map((e) => e.questions.first.year), [
+        2026,
+        2025,
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+      ]);
       for (final exam in forecast) {
         expect(exam.questions, hasLength(count));
         expect(exam.title, contains('실전 예상'));
+        final first = exam.questions.first;
+        if (first.year < 2024) {
+          expect(exam.title, startsWith('연습 세트 ${first.year}'));
+          expect(first.label, startsWith('연습 세트 ${first.year}'));
+        }
         expect(exam.minutes, minutes);
         expect(exam.questions.every((q) => q.forecast), isTrue);
       }
       final mixed = c.mixedExams.singleWhere(
         (pool) => pool.latest.profile == '$id-written',
       );
-      expect(mixed.origins, {2024, 2025, 2026});
-      expect(mixed.papers, hasLength(3));
+      expect(mixed.origins, {2020, 2021, 2022, 2023, 2024, 2025, 2026});
+      expect(mixed.papers, hasLength(7));
       expect(
         mixed.papers.expand((e) => e.questions).every((q) => q.forecast),
         isTrue,
@@ -128,7 +141,7 @@ void main() {
     final drawings = bank.questions
         .where((q) => q.data['circuit'] != null)
         .toList();
-    expect(drawings, hasLength(18));
+    expect(drawings, hasLength(42));
     for (final q in drawings) {
       final c = await StudyController.load(MemoryStorage(), bank);
       await c.configureExam("${q.data['programId']}-written", [

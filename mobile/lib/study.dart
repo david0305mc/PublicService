@@ -160,8 +160,10 @@ class Question {
   String get packPath => hannPaper != null
       ? 'device/${data['examId']}'
       : 'packs/${data['examType'] ?? 'sample'}/$subject.json';
+  String get practicePeriod =>
+      forecast && year < 2024 ? '연습 세트 $year' : '$year년 기준';
   String get label => technicalPractice
-      ? "$year년 기준 ${data['examName']} · ${data['unit']} ${data['number']}번"
+      ? "$practicePeriod ${data['examName']} · ${data['unit']} ${data['number']}번"
       : official
       ? '${data['examName']} · $year년 · ${data['number']}번'
       : '스마트 기출 자체 예제';

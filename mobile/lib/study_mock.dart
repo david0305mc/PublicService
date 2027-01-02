@@ -166,7 +166,7 @@ List<TimedExam> buildTimedExams(QuestionBank bank) {
         TimedExam(
           id: '${entry.key}::${rule['session']}',
           title: first.technicalPractice
-              ? '${first.year}년 기준 ${first.data['examName']}'
+              ? '${first.practicePeriod} ${first.data['examName']}'
               : '${first.year}년 ${first.data['examName']} · 책형 ${first.data['booklet'] ?? '미표기'}',
           profile: profile,
           minutes: rule['minutes'] as int,

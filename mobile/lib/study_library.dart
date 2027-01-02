@@ -88,7 +88,7 @@ class StudyPaper {
       ? '${questions.length}문항 일부 수록 · 나머지 검토 중'
       : '${questions.length}문항 수록';
   String get title => first.technicalPractice
-      ? '$year년 기준 $examName · $subjectName'
+      ? '${first.practicePeriod} $examName · $subjectName'
       : '$year년 $examName $subjectName';
 
   /// The library card shows only the cover, so this, the subject, year and

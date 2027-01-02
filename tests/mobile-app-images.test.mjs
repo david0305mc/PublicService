@@ -95,7 +95,7 @@ test('stored copies match their ledger without changing paths or content version
   const technical = source.records.filter(q => q.kind === 'sample' && q.id.startsWith('practice-2026-'));
   assert.equal(technical.length, 280);
   const forecasts = source.records.filter(q => q.kind === 'sample' && q.id.startsWith('forecast-'));
-  assert.equal(forecasts.length, 840);
+  assert.equal(forecasts.length, 1960);
   for (const q of [...technical, ...forecasts]) added.add(q.id);
   const original = hashes.map(([id, hash]) => [id, beforeReview.get(id) ?? hash]).filter(([id]) => !id.startsWith('driving-ko-') && !added.has(id));
   const priorCatalog = {...curriculum, units: curriculum.units.slice(0, 4253)};

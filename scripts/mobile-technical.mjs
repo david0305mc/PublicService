@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 
-// A foundation set plus three independent forecast papers per qualification. The syllabus year is
+// A foundation set plus seven independent forecast papers per qualification. The syllabus year is
 // not a sitting date. Never attach official answer fields to these samples.
 const programs = [
   ['industrial-safety', 1431, 180, ['safety-prevention', 'safety-human', 'safety-machine',
@@ -35,6 +35,7 @@ export function validatePracticeSubject(subject, id) {
 export async function addTechnicalPractice(curriculum, rules) {
   const questions = [];
   const forecasts = [];
+  const olderForecasts = [];
   const prompts = new Set();
   for (const [programId, code, minutes, subjectIds] of programs) {
     const program = rules.programs.find(p => p.id === programId);
@@ -59,7 +60,7 @@ export async function addTechnicalPractice(curriculum, rules) {
       curriculum.units.push({id: 'unit-' + subjectId, subjectId, label: unit, sourceLabels: [unit]});
       const forecast = JSON.parse(await readFile(new URL('forecast/' + subjectId + '.json', file), 'utf8'));
       if (forecast.id !== subjectId || forecast.name !== unit ||
-          forecast.sets?.map(set => set.year).join() !== '2024,2025,2026')
+          forecast.sets?.map(set => set.year).join() !== '2020,2021,2022,2023,2024,2025,2026')
         throw Error('실전 예상 연도 또는 과목 오류: ' + subjectId);
       for (const set of forecast.sets) {
         if (!Number.isInteger(set.year)) throw Error('실전 예상 연도 오류');
@@ -72,7 +73,7 @@ export async function addTechnicalPractice(curriculum, rules) {
         for (const {number, prompt, options, answer, explanation, circuit} of items) {
           if (prompts.has(prompt)) throw Error('중복 필기 연습 문항: ' + prompt);
           prompts.add(prompt);
-          const destination = foundation ? questions : forecasts;
+          const destination = foundation ? questions : year < 2024 ? olderForecasts : forecasts;
           destination.push({
             id: series + '-' + year + '-' + subjectId + '-' + String(number).padStart(2, '0'),
             programId, profileId, subjectId, unit, kind: 'sample', publishReady: true,
@@ -87,5 +88,5 @@ export async function addTechnicalPractice(curriculum, rules) {
       }
     }
   }
-  return [...questions, ...forecasts];
+  return [...questions, ...forecasts, ...olderForecasts];
 }

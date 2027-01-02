@@ -89,11 +89,11 @@ test('recompute numerical keys independently in the units of the choices', () =>
   }
 });
 
-test('nine independent forecast papers keep foundation keys, annual scope and circuit labels separate', () => {
-  assert.equal(new Set(all.map(q => q.id)).size, 1120);
-  assert.equal(new Set(all.map(q => q.prompt)).size, 1120);
-  assert.equal(forecasts.length, 840);
-  assert.equal(new Set(forecasts.map(q => q.examId)).size, 9);
+test('21 independent forecast papers keep foundation keys, annual scope and circuit labels separate', () => {
+  assert.equal(new Set(all.map(q => q.id)).size, 2240);
+  assert.equal(new Set(all.map(q => q.prompt)).size, 2240);
+  assert.equal(forecasts.length, 1960);
+  assert.equal(new Set(forecasts.map(q => q.examId)).size, 21);
   for (const q of forecasts) {
     assert.equal(q.kind, 'sample');
     assert.equal(q.examId, q.profileId + '-' + q.year + '-forecast');
@@ -105,7 +105,7 @@ test('nine independent forecast papers keep foundation keys, annual scope and ci
     assert.equal(q.examDate, undefined);
     assert.ok(q.explanation.length > 15);
   }
-  for (const year of [2024, 2025, 2026]) {
+  for (const year of [2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
     const pool = forecasts.filter(q => q.year === year);
     assert.equal(pool.length, 280);
     const diagrams = pool.filter(q => q.circuit);
@@ -204,6 +204,85 @@ test('forecast calculations agree with independent formulas across the three for
       const error = Math.abs(numbers[q.answer]-value);
       assert.ok(error <= Math.max(.000001,Math.abs(value)*.005),q.id+' '+numbers[q.answer]+' vs '+value);
       assert.ok(numbers.every(n=>Number.isNaN(n) || Math.abs(n-value)>=error),q.id);
+    }
+  }
+});
+
+test('2020–2023 practice calculations match independent results for all 14 subjects', () => {
+  const {sqrt, PI, log10, ceil, floor} = Math;
+  for (let year = 2020; year <= 2023; year++) {
+    const k = year - 2018;
+    const a = k * 10;
+    const b = a / 2;
+    const expected = {
+      'safety-prevention': [
+        1e6*(k+1)/(a*10000), (80*k+120)*1000/(100*k*2000), 1000*(2*k+1)/(250*k),
+        (1-(2*k+1)/(4*a-k))*100, (1-4*k/(a+10))*100, a+30-(k+3),
+        (k+2)*4-2*3, 100*a/(a+3*a+50), 100*(2+6+k+1)/(40+60+a), ceil((k*a+3)/a)*45,
+      ],
+      'safety-human': [
+        (.7+.04*k)*.95*100, (b/100)**2*100, 100*(1-4/(3*a+4)), Math.log2(2**(k+1)),
+        a/8, 10*log10(k*1e7), a*100/k**2, (230+b+15*k-(200+b))/15,
+        a*.3, (1-4/(a+20))*100,
+      ],
+      'safety-machine': [
+        a*k*k/2, 4*a*a/2, b/100*160, 12000/a, PI*a/1000*600/60,
+        900*(b+10)/60, k/2*.6, a*100*.1**2/2, a/1e4*2e6/1000, a*10*10*6/12/1000,
+      ],
+      'safety-electric': [
+        120/(k*1e6)*1e6, 30**2*k/1000, a*1e-9*2000**2*500, (a+15)/k, b*4,
+        (a+35)*.001, (8-(8-b/1000))*1000, k*1e6*3e-6, (a*10)**2/5, 400*a*.001,
+      ],
+      'safety-chemical': [
+        a*200/250, a*360/300, a*100/250, 800*9.8*k/1000, (a*30+100)/(10*a),
+        2.4*15*a, k*.001*10000, (1-(k+1)/200)*100, .03*k*1000, a*10*.65,
+      ],
+      'safety-build': [
+        a*3*2, ceil(a*10*1.25/8), 24*(b+10)/100, 12/(a/100*.5), (k+2)/k,
+        6*(k+3)/2, 18*k/6, ceil((a+1)/4)+1, a/(2*Math.cos(PI/3)), 100*(2*a)/500,
+      ],
+      'ee-field': [
+        9e9*2e-6*k*1e-6/.3**2, 9e9*k*1e-9/.2, 8.85*a/1e4/.001, a*3*Math.cos(PI/3),
+        k*PI/(2*PI*.1), .4*5*b/100, a*10*.002/.1, a*4**2/2, k/1000*600, 3e8/sqrt(k*k)/1e8,
+      ],
+      'ee-power': [
+        sqrt(3)*22000*a*.8/1000, 3*a*a*.4, a*10*.6/.8, k/.05, 2*.15*a,
+        9.8*5*a*.8, (a*12+60)/24/a*100, 8*100/a, 10*(5*a)**2/(8*5000), (a-1.2)/a*100,
+      ],
+      'ee-machines': [
+        (1800-(1800-18*k))/18, 60*(k+1)/100, a*1000*.03, 220-a*.4, 4*.01*100*k*1500/120,
+        a*sqrt(100/400), 120/(200*k)*100, 120*50/(2*k), 4*k/200*100, 4.44*50*100*k*.005,
+      ],
+      'ee-control': [
+        45/(3+6*k), (a/2)**2/(k+1), 1/(1+5/a), 1/(a/2), 3*k, 2*k/(2*sqrt(100)),
+        20*log10(a/2), a/20, 3*(380/sqrt(3))**2/a, 1000/a,
+      ],
+      'ee-install': [
+        .018*2*a/10, sqrt(3)*a*(.1*.8+.05*.6), .6*a+.8*15, 1+a/60, a*720/(30*24),
+        8*(a*5/5)*60, (k+2)*2/.8, a*(.75-.25), a*90/60, 4000*a*.5*.8/100,
+      ],
+      'ec-theory': [
+        48/(k+6+8), a/10+a/20, 36*3/(3+k+4), a/2, k*k*4*30,
+        a*12, .2*k*k/2, 1/(k/1000), sqrt(a*a/2), Math.hypot(3*k,4*k),
+      ],
+      'ec-machines': [
+        220*100*k/1000, 10*a/200, 50+100*k*.5**2, (a-2)/a*100, 12*a/10, 230-.5*a,
+        2*k*1200/120, 1800*(1-k/100), a*sqrt(3), 2*(a+30),
+      ],
+      'ec-install': [
+        20*a*5*30/1000, 440*k/220, 3*(a+2*.5), ceil(56/floor(100/(k+1))), a/2+1,
+        12*(k+2)/300*100, 220-a*.2, 3000/a, 900/(k*k), a*10/1000,
+      ],
+    };
+    for (const [subject, values] of Object.entries(expected)) {
+      const paper = forecasts.filter(q => q.subjectId === subject && q.year === year);
+      assert.equal(values.length, 10);
+      values.forEach((value, i) => {
+        const q = paper[2*i+1];
+        const matches = q.options.map(option => Math.abs(parseFloat(option)-value) <= .00050001);
+        assert.deepEqual(matches, q.options.map((_, index) => index === q.answer), q.id);
+        assert.ok(q.explanation.includes(q.options[q.answer]), q.id);
+      });
     }
   }
 });
