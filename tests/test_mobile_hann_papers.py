@@ -40,3 +40,36 @@ class HistoryPapers(unittest.TestCase):
             self.assertEqual(first, row['shared'][str(n+1)])
             self.assertEqual(first[0], row['boxes'][n-1][0])
             self.assertLessEqual(first[-1], row['boxes'][n-1][2])
+
+    def test_offline_frames_preserve_source_scale_and_all_illustrations(self):
+        from io import BytesIO
+        from PIL import Image
+
+        ledger = read(content/'hann-offline.json')
+        for row in self.rows:
+            key = Path(row['reading']).stem
+            boxes = row.get('boxes') or [
+                [n, 0, 0, w, h] for n, (_, _, w, h) in enumerate(row['images'], 1)]
+            sizes = {}
+            for box in boxes + list(row.get('shared', {}).values()):
+                _, x, y, right, bottom = box
+                sizes[tuple(box)] = (right-x, bottom-y)
+            for box, layout in zip(boxes, read(content/row['reading'])):
+                top, end = layout[:2]
+                if end-top <= 24:
+                    continue
+                width, height = sizes[tuple(box)]
+                if isinstance(layout[4][0], int):
+                    end = height
+                    for _, y, _, bottom in layout[4:]:
+                        self.assertTrue(top <= y < bottom <= end)
+                sizes[tuple(box)] = (width, end-top)
+            expected = {key+'-'+'-'.join(map(str, box))+'.webp': size
+                        for box, size in sizes.items()}
+            with (content/'images/hann-offline'/f'{key}.webp-pack').open('rb') as pack:
+                for name in sorted(expected):
+                    length, _ = ledger.pop(name)
+                    with Image.open(BytesIO(pack.read(length))) as frame:
+                        self.assertEqual(frame.size, expected[name], name)
+                self.assertFalse(pack.read(1))
+        self.assertFalse(ledger)

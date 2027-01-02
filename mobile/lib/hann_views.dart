@@ -26,6 +26,7 @@ Widget _questionStem(Question q) {
     );
   }
   if (paper == null) return PaperHtml(q.presentation.stem);
+  final negative = q.prompt.indexOf('않은');
   final regions = paper.regions(q.data['number'] as int);
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -37,6 +38,28 @@ Widget _questionStem(Question q) {
           region: regions.first,
           label: '${paper.name} · 공통 자료',
         ),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Text.rich(
+          negative < 0
+              ? TextSpan(text: q.prompt)
+              : TextSpan(
+                  children: [
+                    TextSpan(text: q.prompt.substring(0, negative)),
+                    const TextSpan(
+                      text: '않은',
+                      style: TextStyle(decoration: TextDecoration.underline),
+                    ),
+                    TextSpan(text: q.prompt.substring(negative + 2)),
+                  ],
+                ),
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            height: 1.5,
+          ),
+        ),
+      ),
       _HannPrint(q, 0, key: ValueKey('${q.id}:print')),
       if (_figureDescriptions[q.id] case final description?)
         Padding(
@@ -110,7 +133,11 @@ class _HannPrintState extends State<_HannPrint> {
     final layout = q.hannLayout!;
     final prompt = widget.index == 0;
     final box = paper.regions(q.data['number'] as int).last;
-    final width = box[3] - box[1], height = box[4] - box[2];
+    final cropped = paper.assets != null && layout.hasMaterial;
+    final origin = cropped ? layout.start : 0;
+    final width = box[3] - box[1];
+    final height =
+        (cropped && !layout.hasTiles ? layout.end : box[4] - box[2]) - origin;
     final picker = _ZoomPicker.maybeOf(context);
     return ValueListenableBuilder(
       valueListenable: page,
@@ -148,7 +175,7 @@ class _HannPrintState extends State<_HannPrint> {
                   heightFactor: height / h,
                   alignment: Alignment(
                     w == width ? 0 : 2 * l / (width - w) - 1,
-                    h == height ? 0 : 2 * t / (height - h) - 1,
+                    h == height ? 0 : 2 * (t - origin) / (height - h) - 1,
                   ),
                   child: Image.memory(
                     bytes,
@@ -210,16 +237,13 @@ class _HannPrintState extends State<_HannPrint> {
             );
           }
 
-          final size = MediaQuery.textScalerOf(context).scale(prompt ? 18 : 16);
-          Widget printed(
-            List<List<int>> lines, {
-            bool passage = false,
-          }) => LayoutBuilder(
+          final size = MediaQuery.textScalerOf(context).scale(18);
+          Widget printed(List<List<int>> lines) => LayoutBuilder(
             builder: (context, c) {
               final pieces = <Widget>[];
               for (final line in lines) {
                 final top = line[1], bottom = line[3];
-                final scale = passage ? size / 21 : size / (bottom - top - 8);
+                final scale = size / 21;
                 var left = line.first;
                 for (final right in HannLayout.breaks(
                   line,
@@ -236,61 +260,47 @@ class _HannPrintState extends State<_HannPrint> {
               }
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: passage ? 4 : 0,
+                spacing: 4,
                 children: pieces,
               );
             },
           );
-          final print = printed(layout.lines[widget.index]);
-          if (!prompt) {
-            return Semantics(label: '${widget.index}번 보기', child: print);
-          }
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Semantics(
-                button: true,
-                label: '${q.prompt} · 전체 원문 확대',
-                child: InkWell(
-                  onTap: () => showDialog<void>(
-                    context: context,
-                    builder: (_) => Dialog.fullscreen(
-                      child: Scaffold(
-                        appBar: AppBar(title: Text(q.prompt)),
-                        bottomNavigationBar: picker?.bar(),
-                        body: SafeArea(
-                          child: SizedBox.expand(
-                            child: InteractiveViewer(
-                              maxScale: 8,
-                              child: Image.memory(bytes, fit: BoxFit.contain),
+              if (layout.hasMaterial)
+                Semantics(
+                  button: true,
+                  label: cropped ? '자료 확대' : '전체 원문 확대',
+                  child: InkWell(
+                    onTap: () => showDialog<void>(
+                      context: context,
+                      builder: (_) => Dialog.fullscreen(
+                        child: Scaffold(
+                          appBar: AppBar(
+                            title: Text('${paper.name} ${q.data['number']}번'),
+                          ),
+                          bottomNavigationBar: picker?.bar(),
+                          body: SafeArea(
+                            child: SizedBox.expand(
+                              child: InteractiveViewer(
+                                maxScale: 8,
+                                child: Image.memory(bytes, fit: BoxFit.contain),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ColoredBox(
-                        color: Colors.white,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 6),
-                          child: print,
-                        ),
-                      ),
-                      if (layout.hasMaterial)
-                        clip(
-                          0,
-                          layout.start,
-                          width,
-                          layout.end,
-                          key: ValueKey('${q.id}:material'),
-                        ),
-                    ],
+                    child: clip(
+                      0,
+                      layout.start,
+                      width,
+                      layout.end,
+                      key: ValueKey('${q.id}:material'),
+                    ),
                   ),
                 ),
-              ),
               if (layout.passage.isNotEmpty)
                 ExpansionTile(
                   key: ValueKey('${q.id}:passage'),
@@ -329,18 +339,25 @@ class _HannPrintState extends State<_HannPrint> {
                               1,
                               0,
                             ]),
-                            child: printed(layout.passage, passage: true),
+                            child: printed(layout.passage),
                           ),
                         ),
                       ),
                     ),
                   ],
                 ),
-              ExpansionTile(
-                key: ValueKey('${q.id}:original'),
-                title: const Text('인쇄된 문제와 보기 확인'),
-                children: [Image.memory(bytes, fit: BoxFit.contain)],
-              ),
+              if (cropped)
+                TextButton.icon(
+                  onPressed: () => _openExamSource(context, paper),
+                  icon: const Icon(Icons.open_in_new),
+                  label: const Text('공식 문제지 원문'),
+                )
+              else
+                ExpansionTile(
+                  key: ValueKey('${q.id}:original'),
+                  title: const Text('인쇄된 문제와 보기 확인'),
+                  children: [Image.memory(bytes, fit: BoxFit.contain)],
+                ),
             ],
           );
         },

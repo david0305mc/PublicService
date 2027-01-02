@@ -22,7 +22,7 @@ abstract class ExamDocument {
 /// Printed lines relative to the question crop: left, top, right, bottom,
 /// then optional horizontal breaks in the whitespace between words.
 class HannLayout {
-  HannLayout(List row)
+  HannLayout(List row, this.words)
     : start = row[0] as int,
       end = row[1] as int,
       kind = kinds[row[2] as int],
@@ -53,6 +53,8 @@ class HannLayout {
   final String kind;
   final List<List<List<int>>> lines;
   final bool hasTiles;
+  // The first entry is the prompt. Illustrated options remain in the source.
+  final List<String> words;
   bool wideTile(int index) {
     final [l, t, r, b] = lines[index].single;
     return r - l > 3 * (b - t);
@@ -165,8 +167,10 @@ class HannPaper extends ExamDocument {
           item['answer'] != null && item['answer'].toString() != key) {
         throw FormatException('$name $n번 해설을 확인해 주세요.');
       }
-      final layout = HannLayout(rows[i] as List);
-      if (layout.lines.length != count + 1) {
+      final words = (meta['transcript'][i] as List).cast<String>();
+      final layout = HannLayout(rows[i] as List, words);
+      if (layout.lines.length != count + 1 ||
+          words.length != (layout.hasTiles ? 1 : count + 1)) {
         throw FormatException('$name $n번 보기 수를 확인해 주세요.');
       }
       return <String, dynamic>{
@@ -190,15 +194,17 @@ class HannPaper extends ExamDocument {
         // Keep the solution's topic out of the reader before grading.
         'unit': eras[meta['eras'][i]]!,
         'topic': item['topic'],
-        'prompt': '$name $n번 · ${layout.kind}',
+        'prompt': words.first,
         'layout': layout,
-        'preview': '$name $n번 · ${layout.kind}',
+        'preview': '$name $n번 · ${words.first}',
         'text':
-            '${layout.kind}\n${item['topic']}\n$summary\n${(item['notes'] as List).join("\n")}',
+            '${words.join("\n")}\n${layout.kind}\n${item['topic']}\n$summary\n${(item['notes'] as List).join("\n")}',
         'answerLabelsOnly': false,
         'structured': true,
-        'optionsHtml': List.generate(count, (j) => '${j + 1}'),
-        'bodyHtml': '', 'hannPaper': this,
+        'optionsHtml': layout.hasTiles
+            ? List.generate(count, (j) => '${j + 1}')
+            : words.skip(1).map(htmlEscape.convert).toList(),
+        'bodyHtml': htmlEscape.convert(words.first), 'hannPaper': this,
         'explanation': summary, 'choiceNotes': item['notes'],
         if (item['sources'] case final List references)
           'hannReferences': [

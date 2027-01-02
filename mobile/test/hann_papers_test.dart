@@ -57,6 +57,7 @@ void main() {
     expect(history.length, 2000);
     expect(history.map((q) => q.id).toSet().length, 2000);
     expect(history.where((q) => q.data['profileId'] == 'hann-basic').length, 750);
+    var prompts = 0, options = 0, illustrated = 0;
     final paths = <String>{};
     for (final q in history) {
       final old = bank.byId[q.id]!;
@@ -64,17 +65,50 @@ void main() {
       expect(q.data['points'], old.data['points']);
       final paper = q.hannPaper;
       if (paper == null) continue;
+      final layout = q.hannLayout!;
+      prompts++;
+      expect(q.prompt, endsWith('?'));
+      expect(q.body, htmlEscape.convert(q.prompt));
+      if (layout.hasTiles) {
+        illustrated += q.options.length;
+      } else {
+        options += q.options.length;
+        expect(q.options, layout.words.skip(1).map(htmlEscape.convert));
+        expect(q.data['text'], contains(layout.words.last));
+      }
       for (final box in paper.regions(q.data['number'] as int)) {
         if (!paths.add(paper.assetPath(box))) continue;
         final bytes = await HannFiles.render(paper, box);
         expect(ascii.decode(bytes.sublist(8, 12)), 'WEBP');
       }
     }
-    expect(paths.length, greaterThan(1900));
+    expect(prompts, 1900);
+    expect(options, 8215);
+    expect(illustrated, 535);
+    expect(paths.length, 1908);
     final controller = await StudyController.load(MemoryStorage(), offline);
     await expectLater(controller.removeHannPaper(catalog.first, _Files()), throwsA(isA<HannFileError>()));
     expect(controller.bank.hasHannPaper(catalog.first), isTrue);
   }, timeout: const Timeout(Duration(minutes: 3)));
+
+  testWidgets('bundled material and options use the same text as local papers', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 1400);
+    addTearDown(tester.view.reset);
+    final offline = await tester.runAsync(() => bundled.withBundledHistory());
+    final q = offline!.byId['hann-79-advanced-1']!;
+    final c = await StudyController.load(MemoryStorage(), offline);
+    await c.start([q]);
+    await tester.pumpWidget(MaterialApp(home: Reader(controller: c)));
+    await tester.pumpAndSettle();
+    expect(find.text(q.prompt), findsOneWidget);
+    expect(find.text(q.hannLayout!.words[1]), findsOneWidget);
+    expect(find.byKey(ValueKey('${q.id}:material')), findsOneWidget);
+    expect(find.text('공식 문제지 원문'), findsOneWidget);
+    expect(find.text('인쇄된 문제와 보기 확인'), findsNothing);
+  });
 
   const archive = String.fromEnvironment('HANN_ARCHIVE');
   test('cancelled local PDF picker leaves the bank intact and rejects unknown files', () async {
@@ -235,7 +269,9 @@ void main() {
           );
           await tester.pump();
         }
-        expect(find.byKey(ValueKey('${q.id}:print')), findsOneWidget);
+        expect(find.text('(가) 시대의 생활 모습으로 옳은 것은?'), findsOneWidget);
+      expect(find.text('가락바퀴를 이용하여 실을 뽑았다.'), findsOneWidget);
+      expect(find.byKey(ValueKey('${q.id}:print')), findsOneWidget);
         expect(q.hannLayout!.lines, hasLength(5));
         final box = tester.widget<FractionallySizedBox>(crop);
         expect(
@@ -1502,6 +1538,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      expect(find.text('(가) 시대의 생활 모습으로 옳은 것은?'), findsOneWidget);
+      expect(find.text('가락바퀴를 이용하여 실을 뽑았다.'), findsOneWidget);
       expect(find.byKey(ValueKey('${q.id}:print')), findsOneWidget);
       expect(q.presentation.choices, hasLength(5));
       expect(q.hannLayout!.lines, hasLength(6));

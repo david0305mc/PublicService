@@ -52,6 +52,7 @@ def audit(row, sheets):
                              'contents.history.go.kr', 'cjyu.cheongju.go.kr'},
               key, name, 'reference')
     text = read(CONTENT / row['reading'])
+    check(len(row['transcript']) == 50, key, 'transcript length')
     check(len(text) == 50, key, 'length')
     for j, record in enumerate(text, 1):
         if 'images' in row:
@@ -81,6 +82,11 @@ def audit(row, sheets):
                       [a,*gaps,b]==sorted(set([a,*gaps,b])),key,j,'passage',line)
                 prev=u
         tiles = bool(choices and choices[0] and type(choices[0][0]) is int)
+        words = row['transcript'][j-1]
+        check(len(words) == (1 if tiles else 1 + len(choices)) and
+              all(isinstance(w, str) and w and w == w.strip() for w in words) and
+              words[0].endswith('?') and len(set(words)) == len(words),
+              key, j, 'transcript')
         previous = None
         boxes = []
         for ix, block in enumerate([stem, *choices]):

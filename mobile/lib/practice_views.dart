@@ -224,10 +224,14 @@ class _AnswerChoices extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                            if (question.hannLayout != null)
-                              _HannPrint(
-                                question,
-                                i + 1,
+                            if (question.hannLayout case final layout?)
+                              Text(
+                                layout.words[i + 1],
+                                style: TextStyle(
+                                  color: ink,
+                                  fontSize: 16,
+                                  height: 1.5,
+                                ),
                                 key: ValueKey('${question.id}:option:$i'),
                               )
                             else

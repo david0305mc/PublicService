@@ -22,11 +22,25 @@ def export(row, source):
     key = f"hann-{'basic' if basic else 'advanced'}-{number}"
     entries = {}
     frames = {}
+    layouts = verify['read'](content / row['reading'])
+    regions = row.get('boxes') or [[i, 0, 0, w, h] for i, (_, _, w, h) in enumerate(row['images'], 1)]
+    windows = {}
+    if not len(regions) == len(layouts) == len(row["transcript"]) == 50:
+        raise ValueError(key)
+    for box, layout, words in zip(regions, layouts, row['transcript']):
+        start, end = layout[:2]
+        # Shared passages have separate assets. Keep their short companion
+        # questions intact for offline inspection. Tile captions stay with art.
+        if end - start > 24:
+            windows[tuple(box)] = (start, end if len(words) > 1 else box[4] - box[2])
 
     def save(box, image):
         name = key + '-' + '-'.join(map(str, box)) + '.webp'
         buffer = BytesIO()
-        # Keep the original dimensions for Flutter's crop and reading coordinates.
+        # The key identifies the source region. Match HannLayout in Flutter.
+        if tuple(box) in windows:
+            top, bottom = windows[tuple(box)]
+            image = image.crop((0, top, image.width, bottom))
         # Only quantize strictly monochrome clips. Preserve even subtle map colors.
         r, g, b = image.split()
         if not ImageChops.difference(r, g).getbbox() and not ImageChops.difference(g, b).getbbox():
